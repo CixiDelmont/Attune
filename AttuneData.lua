@@ -59,8 +59,8 @@ Attune_Data.attunes = 	{
     {ID="341",NAME=AttuneLang["Dire Maul"],SHORT="DM",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Horde",ICON="Interface\\Icons\\inv_jewelry_talisman_10", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="55-60"},
 	{ID="410",NAME=AttuneLang["Scholomance"],SHORT="Scholo",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_book_11", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
 	{ID="420",NAME=AttuneLang["Scholomance"],SHORT="Scholo",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_book_11", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
-    {ID="415",NAME=AttuneLang["The Shapers Terrace"],SHORT="TST",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_gem_crystal_02", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
-    {ID="417",NAME=AttuneLang["The Shapers Terrace"],SHORT="TST",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_gem_crystal_02", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
+    {ID="415",NAME=AttuneLang["The Shapers Terrace"],SHORT="ShT",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_gem_crystal_02", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
+    {ID="417",NAME=AttuneLang["The Shapers Terrace"],SHORT="ShT",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_gem_crystal_02", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
     {ID="360",NAME=AttuneLang["Stratholme"],SHORT="Strat",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_bone_skull_02", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
     {ID="361",NAME=AttuneLang["Stratholme"],SHORT="Strat",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_bone_skull_02", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="58-60"},
     {ID="365",NAME=AttuneLang["Upper Blackrock Spire"],SHORT="UBRS",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['DUNGEONS'], FACTION="Alliance",ICON="Interface\\Icons\\achievement_boss_generaldrakkisath", DESC=AttuneLang["DungeonQuest_Desc"], GROUPSIZE=5, LEVELS="59-60"},
@@ -76,7 +76,7 @@ Attune_Data.attunes = 	{
 	{ID="150",NAME=AttuneLang["Scholomance"],SHORT="Scholo Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_key_11", DESC=AttuneLang["OnlyOne_Desc"]},
 
     -- raids
-    {ID="20",NAME=AttuneLang["Molten Core"],SHORT="MC",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras", DESC=AttuneLang["MC_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
+    -- {ID="20",NAME=AttuneLang["Molten Core"],SHORT="MC",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras", DESC=AttuneLang["MC_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
 	{ID="30",NAME=AttuneLang["Onyxia's Lair"],SHORT="Ony",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_head_dragon_01", DESC=AttuneLang["Ony_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
 	{ID="40",NAME=AttuneLang["Onyxia's Lair"],SHORT="Ony",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_head_dragon_01", DESC=AttuneLang["Ony_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
 	{ID="50",NAME=AttuneLang["Blackwing Lair"],SHORT="BWL",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_misc_head_dragon_black", DESC=AttuneLang["BWL_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
@@ -1650,13 +1650,13 @@ Attune_Data.steps = 	{
 	-- SIDE reminders (inside dungeon) — left of End
 	{ID_ATTUNE="320",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2198",ICON="Interface\\Icons\\inv_jewelry_necklace_02",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: The Shattered Necklace (Inside)
 	{ID_ATTUNE="320",ID="800",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2278",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: The Platinum Discs (Inside)
-	{ID_ATTUNE="320",ID="780",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="760&660&560&460&380&260&160&158&810&800",STAGE="80"},
+	{ID_ATTUNE="320",ID="780",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="760&660&560&460&380&260&160&810&800",STAGE="80"},
 	{ID_ATTUNE="320",ID="790",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2279",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="800",STAGE="70",FOLLOW=true}, -- quest: The Platinum Discs (Inside)
 	{ID_ATTUNE="320",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="2199",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="810",STAGE="90",FOLLOW=true}, -- quest: Lore for a Price
 	{ID_ATTUNE="320",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2200",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="100",FOLLOW=true,MARKER="dungeon"}, -- quest: Back to Uldaman
 	{ID_ATTUNE="320",ID="1490",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2201",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1500",STAGE="110",FOLLOW=true,MARKER="dungeon"}, -- quest: Find the Gems
 	-- {ID_ATTUNE="320",ID="1480",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="3375",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1490",STAGE="120",FOLLOW=true}, -- quest: The Replacement Phial
-	{ID_ATTUNE="320",ID="1470",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2204",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1480",STAGE="130",FOLLOW=true,MARKER="dungeon"}, -- quest: Restoring the Necklace
+	{ID_ATTUNE="320",ID="1470",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2204",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1490",STAGE="130",FOLLOW=true,MARKER="dungeon"}, -- quest: Restoring the Necklace
 	{ID_ATTUNE="320",ID="1460",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="2361",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1470",STAGE="140",FOLLOW=true}, -- quest: Restoring the Necklace
 	{ID_ATTUNE="320",ID="1450",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="2439",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="790",STAGE="150",FOLLOW=true}, -- quest: The Platinum Discs
 	{ID_ATTUNE="320",ID="1440",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="2963",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1450",STAGE="160",FOLLOW=true}, -- quest: Portents of Uldum
@@ -2367,7 +2367,8 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="380",ID="1410",TYPE="Quest",STEP="",LOCATION=AttuneLang["Un'Goro Crater"],ID_WOWHEAD="4148",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="110",FOLLOW=true}, -- quest: Bloodpetal Zapper
 
 --vForever dungeon attune 390
-	-- Columns L→R: 20 Molten Core | 4262→4263 Incendius | 4123 Heart | 4022→4024 Taste of Flame | 3702→4363 Kharan/Princess | 4182→4241 Windsor | 4128→4126 Thunderbrew | 4136 Ribbly | 4286 Fanny Packs | 120 Shadowforge Key
+	-- Columns L→R: 4262→4263 Incendius | 4123 Heart | 4022→4024 Taste of Flame | 3702→4363 Kharan/Princess | 4182→4241 Windsor | 4128→4126 Thunderbrew | 4136 Ribbly | 4286 Fanny Packs | 120 Shadowforge Key
+	-- Molten Core attunement is not in the game yet. The column is commented out below.
 	{ID_ATTUNE="390",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 48",LOCATION="",ID_WOWHEAD="48",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	-- STAGE 20
 	{ID_ATTUNE="390",ID="1020",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Burning Steppes"],ID_WOWHEAD="4123",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: The Heart of the Mountain
@@ -2442,21 +2443,22 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="390",ID="290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="280",STAGE="90"},
 	{ID_ATTUNE="390",ID="1290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1280",STAGE="90"},
 	-- STAGE 20 attunes (standalone)
-	{ID_ATTUNE="390",ID="1320",TYPE="Attune",STEP=AttuneLang["Molten Core"],LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras",FOLLOWS="10",STAGE="20"},
+	-- Molten Core attunement (20) is not in the game yet.
+	-- {ID_ATTUNE="390",ID="1320",TYPE="Attune",STEP=AttuneLang["Molten Core"],LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras",FOLLOWS="10",STAGE="20"},
 	{ID_ATTUNE="390",ID="120",TYPE="Attune",STEP=AttuneLang["Blackrock Depths"],LOCATION="",ID_WOWHEAD="120",ICON="Interface\\Icons\\inv_misc_key_08",FOLLOWS="10",STAGE="20"},
-	{ID_ATTUNE="390",ID="1330",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1320",STAGE="30"},
+	-- {ID_ATTUNE="390",ID="1330",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1320",STAGE="30"},
 	{ID_ATTUNE="390",ID="130",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="120",STAGE="30"},
-	{ID_ATTUNE="390",ID="1340",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1330",STAGE="40"},
+	-- {ID_ATTUNE="390",ID="1340",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1330",STAGE="40"},
 	{ID_ATTUNE="390",ID="140",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="130",STAGE="40"},
-	{ID_ATTUNE="390",ID="1350",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1340",STAGE="50"},
+	-- {ID_ATTUNE="390",ID="1350",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1340",STAGE="50"},
 	{ID_ATTUNE="390",ID="150",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="140",STAGE="50"},
-	{ID_ATTUNE="390",ID="1360",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1350",STAGE="60"},
+	-- {ID_ATTUNE="390",ID="1360",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1350",STAGE="60"},
 	{ID_ATTUNE="390",ID="160",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="150",STAGE="60"},
-	{ID_ATTUNE="390",ID="1370",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1360",STAGE="70"},
+	-- {ID_ATTUNE="390",ID="1370",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1360",STAGE="70"},
 	{ID_ATTUNE="390",ID="170",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="160",STAGE="70"},
-	{ID_ATTUNE="390",ID="1380",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1370",STAGE="80"},
+	-- {ID_ATTUNE="390",ID="1380",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1370",STAGE="80"},
 	{ID_ATTUNE="390",ID="180",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="170",STAGE="80"},
-	{ID_ATTUNE="390",ID="1390",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1380",STAGE="90"},
+	-- {ID_ATTUNE="390",ID="1390",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1380",STAGE="90"},
 	{ID_ATTUNE="390",ID="190",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="180",STAGE="90"},
 	-- SIDE (inside dungeon)
 	{ID_ATTUNE="390",ID="1120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4201",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Love Potion (Inside)
@@ -2466,10 +2468,11 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="390",ID="1602",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4083",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Spectral Chalice (Inside)
 	{ID_ATTUNE="390",ID="1603",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="7604",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: A Binding Contract (Inside)
 	{ID_ATTUNE="390",ID="1604",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="9015",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Challenge (Inside)
-	{ID_ATTUNE="390",ID="1300",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1390&1290&1090&890&790&590&490&390&290&190&1120&1110&1100&1601&1602&1603&1604",STAGE="100"},
+	{ID_ATTUNE="390",ID="1300",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1290&1090&890&790&590&490&390&290&190&1120&1110&1100&1601&1602&1603&1604",STAGE="100"},
 
 --vForever dungeon attune 400
-	-- Columns L→R: 20 Molten Core | 97197 Fragment of the Firelands | 4081→4082 KOS | 7201 Last Element | 4022→4024 Taste of Flame | 4063 Argelmach | 3906→4004 Royal Rescue (longest) | 4136 Ribbly | 4134 Recipe | 4123 Heart | 120 Shadowforge Key
+	-- Columns L→R: 97197 Fragment of the Firelands | 4081→4082 KOS | 7201 Last Element | 4022→4024 Taste of Flame | 4063 Argelmach | 3906→4004 Royal Rescue (longest) | 4136 Ribbly | 4134 Recipe | 4123 Heart | 120 Shadowforge Key
+	-- Molten Core attunement is not in the game yet. The column is commented out below.
 	{ID_ATTUNE="400",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 48",LOCATION="",ID_WOWHEAD="48",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	-- STAGE 20
 	{ID_ATTUNE="400",ID="1320",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Mulgore"],ID_WOWHEAD="97197",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Fragment of the Firelands
@@ -2552,21 +2555,22 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="400",ID="1290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1280",STAGE="90"},
 	{ID_ATTUNE="400",ID="690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="680",STAGE="90"},
 
-    {ID_ATTUNE="400",ID="1620",TYPE="Attune",STEP=AttuneLang["Molten Core"],LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras",FOLLOWS="10",STAGE="20"},
+	-- Molten Core attunement (20) is not in the game yet.
+    -- {ID_ATTUNE="400",ID="1620",TYPE="Attune",STEP=AttuneLang["Molten Core"],LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras",FOLLOWS="10",STAGE="20"},
 	{ID_ATTUNE="400",ID="220",TYPE="Attune",STEP=AttuneLang["Blackrock Depths"],LOCATION="",ID_WOWHEAD="120",ICON="Interface\\Icons\\inv_misc_key_08",FOLLOWS="10",STAGE="20"},
-	{ID_ATTUNE="400",ID="1630",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1620",STAGE="30"},
+	-- {ID_ATTUNE="400",ID="1630",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1620",STAGE="30"},
 	{ID_ATTUNE="400",ID="230",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="220",STAGE="30"},
-	{ID_ATTUNE="400",ID="1640",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1630",STAGE="40"},
+	-- {ID_ATTUNE="400",ID="1640",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1630",STAGE="40"},
 	{ID_ATTUNE="400",ID="240",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="230",STAGE="40"},
-	{ID_ATTUNE="400",ID="1650",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1640",STAGE="50"},
+	-- {ID_ATTUNE="400",ID="1650",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1640",STAGE="50"},
 	{ID_ATTUNE="400",ID="250",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="240",STAGE="50"},
-	{ID_ATTUNE="400",ID="1660",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1650",STAGE="60"},
+	-- {ID_ATTUNE="400",ID="1660",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1650",STAGE="60"},
 	{ID_ATTUNE="400",ID="260",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="250",STAGE="60"},
-	{ID_ATTUNE="400",ID="1670",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1660",STAGE="70"},
+	-- {ID_ATTUNE="400",ID="1670",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1660",STAGE="70"},
 	{ID_ATTUNE="400",ID="270",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="260",STAGE="70"},
-	{ID_ATTUNE="400",ID="1680",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1670",STAGE="80"},
+	-- {ID_ATTUNE="400",ID="1680",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1670",STAGE="80"},
 	{ID_ATTUNE="400",ID="280",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="270",STAGE="80"},
-	{ID_ATTUNE="400",ID="1690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1680",STAGE="90"},
+	-- {ID_ATTUNE="400",ID="1690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1680",STAGE="90"},
 	{ID_ATTUNE="400",ID="290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="280",STAGE="90"},
     
 	{ID_ATTUNE="400",ID="1400",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4201",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Love Potion (Inside)
@@ -2577,7 +2581,7 @@ Attune_Data.steps = 	{
 	-- {ID_ATTUNE="400",ID="1505",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="4133",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="15"}, -- quest: Vivian Lagrave
 	{ID_ATTUNE="400",ID="1506",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4132",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1505",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Operation: Death to Angerforge (Inside)
 	{ID_ATTUNE="400",ID="1508",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="3982",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: What Is Going On? (Inside)
-	{ID_ATTUNE="400",ID="1100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1390&1290&1090&990&890&690&590&490&390&290&1400&1501&1502&1503&1504&1506&1690&1508",STAGE="100"},
+	{ID_ATTUNE="400",ID="1100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1390&1290&1090&990&890&690&590&490&390&290&1400&1501&1502&1503&1504&1506&1508",STAGE="100"},
 
 --vForever dungeon attune 410
 	-- Columns L→R: 5522→5531→4771 Dawn's Gambit | 5466 Ras | 5382→5384 Krastinov | blank | 5343→5344 Barov | blank | 5529 Hatchlings
@@ -3446,17 +3450,32 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="415",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_gem_crystal_02",FOLLOWS="10&160&150&140",STAGE="30"},
 
 	-- The Shaper's Terrace (Horde).
-	-- Crystalline Elements is picked up before you go. The other two are inside, with no follow-up.
+	-- All three quests are picked up before you enter. None is an inside quest.
+	-- Columns L→R (higher ID = left): The Dark Crystal | Essence of Seeping Slimes | spacer | Crystalline Elements.
+	-- Moist sits in the spacer column. Charged is under the Crystalline Elements pickup.
+	-- Noxious and Fiery are alone on the next row, shifted right by a spacer.
 	{ID_ATTUNE="417",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 55",LOCATION="",ID_WOWHEAD="55",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
+	-- STAGE 20. Pickups. A spacer keeps the gap over Moist Crystal.
+	{ID_ATTUNE="417",ID="530",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="95926",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: The Dark Crystal
+	{ID_ATTUNE="417",ID="520",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="97049",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Essence of Seeping Slimes
+	{ID_ATTUNE="417",ID="510",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
 	{ID_ATTUNE="417",ID="500",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Mulgore"],ID_WOWHEAD="95928",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Crystalline Elements
+	-- STAGE 30. Side-quest items, plus Moist and Charged.
+	{ID_ATTUNE="417",ID="460",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="271771",ICON="Interface\\Icons\\inv_jewelcrafting_taladitecrystal",FOLLOWS="530",STAGE="30",MARKER="dungeon"}, -- item: Drained Crystal Fragment
+	{ID_ATTUNE="417",ID="450",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="276235",ICON="Interface\\Icons\\inv_misc_slime_02",FOLLOWS="520",STAGE="30",COUNT=8,MARKER="dungeon"}, -- item: Seeping Slime Essence
 	{ID_ATTUNE="417",ID="440",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="271912",ICON="Interface\\Icons\\inv_jewelcrafting_empyreansapphire_01",FOLLOWS="500",STAGE="30",MARKER="dungeon"}, -- item: Moist Crystal
 	{ID_ATTUNE="417",ID="430",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="271898",ICON="Interface\\Icons\\inv_jewelcrafting_lionseye_01",FOLLOWS="500",STAGE="30",MARKER="dungeon"}, -- item: Charged Crystal
-	{ID_ATTUNE="417",ID="420",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="271902",ICON="Interface\\Icons\\inv_jewelcrafting_seasprayemerald_01",FOLLOWS="500",STAGE="30",MARKER="dungeon"}, -- item: Noxious Crystal
-	{ID_ATTUNE="417",ID="410",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="271894",ICON="Interface\\Icons\\inv_jewelcrafting_crimsonspinel_01",FOLLOWS="500",STAGE="30",MARKER="dungeon"}, -- item: Fiery Crystal
-	{ID_ATTUNE="417",ID="400",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Mulgore"],ID_WOWHEAD="95928",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="440&430&420&410",STAGE="40",MARKER="dungeon"}, -- quest: Crystalline Elements
-	{ID_ATTUNE="417",ID="160",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="97049",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="50",SIDE=true,MARKER="dungeon"}, -- quest: Essence of Seeping Slimes (Inside — Chemist Fuely)
-	{ID_ATTUNE="417",ID="150",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="95926",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="50",SIDE=true,MARKER="dungeon"}, -- quest: The Dark Crystal (Inside — Master Apothecary Faranell)
-	{ID_ATTUNE="417",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_gem_crystal_02",FOLLOWS="400&160&150",STAGE="60"},
+	-- STAGE 40. Noxious and Fiery only, shifted right.
+	{ID_ATTUNE="417",ID="425",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
+	{ID_ATTUNE="417",ID="420",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="271902",ICON="Interface\\Icons\\inv_jewelcrafting_seasprayemerald_01",FOLLOWS="500",STAGE="40",MARKER="dungeon"}, -- item: Noxious Crystal
+	{ID_ATTUNE="417",ID="410",TYPE="Item",STEP="",LOCATION=AttuneLang["The Shapers Terrace"],ID_WOWHEAD="271894",ICON="Interface\\Icons\\inv_jewelcrafting_crimsonspinel_01",FOLLOWS="500",STAGE="40",MARKER="dungeon"}, -- item: Fiery Crystal
+	-- STAGE 50. Turn-ins.
+	{ID_ATTUNE="417",ID="403",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="95926",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="460",STAGE="50",MARKER="dungeon"}, -- quest: The Dark Crystal
+	{ID_ATTUNE="417",ID="402",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="97049",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="450",STAGE="50",MARKER="dungeon"}, -- quest: Essence of Seeping Slimes
+	{ID_ATTUNE="417",ID="401",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
+	-- JOG="low": Moist Crystal is one column over, so its link drops beside the offset crystals and turns under that row.
+	{ID_ATTUNE="417",ID="400",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Mulgore"],ID_WOWHEAD="95928",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="440&430&420&410",STAGE="50",MARKER="dungeon",JOG="low"}, -- quest: Crystalline Elements
+	{ID_ATTUNE="417",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_gem_crystal_02",FOLLOWS="400&403&402",STAGE="60"},
 }
 
 -- Character trials. Most requirements read a statistic (GetStatistic):

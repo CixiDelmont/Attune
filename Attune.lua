@@ -8,7 +8,16 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-47
+--   - Fixed an issue preventing RFD and Uldaman (alliance) to complete
+--   - Added missing quests to Shaper's Terrace
+--   - Blackrock Depths no longer requires the Molten Core attunement while that attunement is not in the game.
+--   - Added a colorblind friendly option. In-progress steps and lines turn light blue, and dungeon steps turn purple.
+--
 -- 16001-46
+--   - Alliance Uldaman finishes once its steps are done. The End step required a step that does not exist.
+--   - Razorfen Downs closes when the Agamaggan's Blood quests are turned in. The completion check now accepts the same quest flag the step color uses.
+--   - Restoring the Necklace follows Find the Gems after the Replacement Phial was removed.
 --   - Fixed an issue where a Maraudon quest was wrongfully marked as 'Inside'.
 --   - Added the Fragment of the Firelands quest to BRD attunement.
 --   - Fixed a newline issue in the translations.
@@ -873,6 +882,18 @@ local attune_options = {
 					width = 2.5,
 					order = 8.7,
 				},
+				colorblindMode = {
+					type = "toggle",
+					name = AttuneLang["ColorblindMode_TEXT"],
+					desc = AttuneLang["ColorblindMode_DESC"],
+					get = function(info) return Attune_DB.colorblindMode end,
+					set = function(info, val)
+						Attune_DB.colorblindMode = val
+						Attune_ForceAttuneTabRefresh()
+					end,
+					width = 2.5,
+					order = 8.8,
+				},
 				treeScale = {
 					type = "select",
 					name = AttuneLang["TreeScale_TEXT"],
@@ -1287,6 +1308,7 @@ function Attune:OnEnable()
 	if Attune_DB.useFullMap == nil then Attune_DB.useFullMap = false end
 	if Attune_DB.playSounds == nil then Attune_DB.playSounds = true end
 	if Attune_DB.deadminesAsDM == nil then Attune_DB.deadminesAsDM = false end
+	if Attune_DB.colorblindMode == nil then Attune_DB.colorblindMode = false end
 	if Attune_DB.showAllClassQuests == nil then Attune_DB.showAllClassQuests = false end
 	if Attune_DB.showCharacterProgression == nil then
 		if Attune_DB.hideCharacterProgression == nil then
@@ -1914,7 +1936,11 @@ end
 -- The queue is global: this file is already at Lua's 200-local limit.
 Attune_GuildAnnounceQueue = Attune_GuildAnnounceQueue or {}
 Attune_GuildAnnounceDeadline = 0
+-- Stays set after Forever blocks one guild send. Later lines are printed locally.
 Attune_GuildSendBlocked = false
+-- True only while SendChatMessage is on the stack, so some other protected call
+-- does not turn guild chat off for the rest of the session.
+Attune_GuildSendAttempt = false
 
 local function Attune_RememberGuild()
 	if not GetGuildInfo then return end
@@ -1945,16 +1971,15 @@ local function Attune_ChatLocked()
 end
 
 local function Attune_GuildSendOk(msg)
-	if Attune_ChatLocked() then return false end
-	local info = C_ChatInfo
-	local send = (info and info.SendChatMessage) or SendChatMessage
-	if type(send) ~= "function" then return false end
-	-- Call it directly. pcall is an insecure caller, so Forever blocks the
-	-- guild send and reports the protected function as UNKNOWN().
-	-- A real block still fires ADDON_ACTION_BLOCKED and sets the flag below.
+	if Attune_ChatLocked() or Attune_GuildSendBlocked then return false end
+	if not (C_ChatInfo and C_ChatInfo.SendChatMessage) then return false end
+	-- Call the chat API directly. A local, pcall, or the deprecated
+	-- SendChatMessage wrapper is an insecure caller, so Forever blocks it
+	-- and reports UNKNOWN().
 	-- Classic returns nothing on success. false or a non-zero code means it did not go out.
-	Attune_GuildSendBlocked = false
-	local result = send(msg, "GUILD")
+	Attune_GuildSendAttempt = true
+	local result = C_ChatInfo.SendChatMessage(msg, "GUILD")
+	Attune_GuildSendAttempt = false
 	if Attune_GuildSendBlocked or result == false then return false end
 	if type(result) == "number" and result ~= 0 then return false end
 	return true
@@ -1967,6 +1992,8 @@ Attune_FlushGuildAnnouncements = function(_, elapsed)
 	if frame.wait > 0 then return end
 	frame.wait = 0
 	if #Attune_GuildAnnounceQueue == 0 then
+		-- A thrown send never reaches the line that clears this.
+		Attune_GuildSendAttempt = false
 		frame:Hide()
 		return
 	end
@@ -1989,7 +2016,7 @@ Attune_FlushGuildAnnouncements = function(_, elapsed)
 		frame.wait = 1
 		return
 	end
-	if Attune_ChatLocked() then
+	if Attune_ChatLocked() and not Attune_GuildSendBlocked then
 		frame.wait = 1
 		return
 	end
@@ -1998,9 +2025,10 @@ Attune_FlushGuildAnnouncements = function(_, elapsed)
 	local failed = false
 	local blocked = false
 	for _, msg in ipairs(pending) do
-		if blocked then
-			-- The client rejected an addon guild send. Do not call it again this flush.
+		if blocked or Attune_GuildSendBlocked then
+			-- Forever rejected an addon guild send. Do not call it again.
 			print("|cffff00ff[Attune]|r "..msg)
+			blocked = true
 		elseif failed or Attune_ChatLocked() then
 			Attune_GuildAnnounceQueue[#Attune_GuildAnnounceQueue + 1] = msg
 			failed = true
@@ -2029,7 +2057,7 @@ if Attune_GuildAnnounceFrame == nil then
 	Attune_GuildAnnounceFrame:RegisterEvent("ADDON_ACTION_BLOCKED")
 	Attune_GuildAnnounceFrame:RegisterEvent("ADDON_ACTION_FORBIDDEN")
 	Attune_GuildAnnounceFrame:SetScript("OnEvent", function(_, _, blockedAddon)
-		if blockedAddon == addonName then
+		if blockedAddon == addonName and Attune_GuildSendAttempt then
 			Attune_GuildSendBlocked = true
 		end
 	end)
@@ -2052,10 +2080,16 @@ local function Attune_QueueGuild(msg)
 end
 
 local function Attune_AnnounceGuild(msg)
-	-- The completion also pushes addon data in this same moment, and a
-	-- direct send is the one that gets dropped. The frame posts it once
-	-- that burst has gone out.
-	Attune_QueueGuild(msg)
+	-- Post while the turn-in is still the hardware event. The deferred frame
+	-- update is not one, so Forever blocks that send.
+	if Attune_ChatLocked() then
+		Attune_QueueGuild(msg)
+		return
+	end
+	if not Attune_InGuild() then return end
+	if C_ChatInfo and C_ChatInfo.SendChatMessage then
+		C_ChatInfo.SendChatMessage(msg, "GUILD")
+	end
 end
 
 function Attune:PLAYER_REGEN_ENABLED()
@@ -2826,7 +2860,8 @@ function Attune_ShowStatTooltip(step, fnode)
 					if skill >= skillGoal then
 						GameTooltip:AddLine(name .. ": " .. skill .. "/" .. skillGoal, 0.373, 0.729, 0.275, 1)
 					else
-						GameTooltip:AddLine(name .. ": " .. skill .. "/" .. skillGoal, 0.851, 0.608, 0.0, 1)
+						local pr, pg, pb = Attune_ProgressColor()
+						GameTooltip:AddLine(name .. ": " .. skill .. "/" .. skillGoal, pr, pg, pb, 1)
 					end
 				end
 			end
@@ -3236,17 +3271,27 @@ for qid, steps in pairs(Attune_RazorfenBloodSteps) do
 end
 
 -- true / false when the client can answer, nil when quest data is not ready.
+-- A false from C_QuestLog is not final. The step color falls through to
+-- IsQuestFlaggedCompleted, and this check has to agree or a finished chain stays open.
 local function Attune_QuestFlagKnown(qid)
 	qid = tonumber(qid)
 	if qid == nil then return nil end
+	local sawAnswer = false
 	if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
 		local ok, done = pcall(C_QuestLog.IsQuestFlaggedCompleted, qid)
-		if ok then return not not done end
+		if ok then
+			if done then return true end
+			sawAnswer = true
+		end
 	end
 	if IsQuestFlaggedCompleted then
 		local ok, done = pcall(IsQuestFlaggedCompleted, qid)
-		if ok then return not not done end
+		if ok then
+			if done then return true end
+			sawAnswer = true
+		end
 	end
+	if sawAnswer then return false end
 	return nil
 end
 
@@ -6362,7 +6407,8 @@ function Attune_DrawSideFeeder(endStep, sideSteps, colX, boxW, endX, endY)
 		line:SetColorTexture(0.388, 0.686, 0.388, 1)
 		line:SetDrawLayer("ARTWORK", 2)
 	elseif anyDone then
-		line:SetColorTexture(0.851, 0.608, 0.0, 1)
+		local pr, pg, pb = Attune_ProgressColor()
+		line:SetColorTexture(pr, pg, pb, 1)
 		line:SetDrawLayer("ARTWORK", 1)
 	else
 		line:SetColorTexture(0.45, 0.45, 0.45, 1)
@@ -6868,12 +6914,30 @@ local function Attune_StepLineState(step, seen)
 	return false, false
 end
 
+-- In-progress lines and steps: yellow by default, light blue in colorblind mode.
+-- Globals: this file is already at Lua's 200-local limit.
+function Attune_ProgressColor()
+	if Attune_DB and Attune_DB.colorblindMode then
+		return 0.30, 0.72, 1.0 -- light blue
+	end
+	return 0.851, 0.608, 0.0 -- yellow
+end
+
+-- Steps done inside a dungeon. Orange by default, purple in colorblind mode.
+function Attune_DungeonTintColor()
+	if Attune_DB and Attune_DB.colorblindMode then
+		return 0.68, 0.36, 0.95 -- purple
+	end
+	return 1, 0.5, 0.05 -- orange
+end
+
 local function Attune_ApplyLineColor(line, curComplete, srcComplete, srcReady)
 	if curComplete and srcComplete then
 		line:SetColorTexture(0.388, 0.686, 0.388, 1) -- green
 		line:SetDrawLayer("ARTWORK", 2)
 	elseif srcComplete or srcReady then
-		line:SetColorTexture(0.851, 0.608, 0.0, 1) -- yellow
+		local pr, pg, pb = Attune_ProgressColor()
+		line:SetColorTexture(pr, pg, pb, 1) -- yellow
 		line:SetDrawLayer("ARTWORK", 1)
 	else
 		line:SetColorTexture(0.45, 0.45, 0.45, 1)
@@ -6886,8 +6950,9 @@ local function Attune_SetNodeTone(fnode, tone)
 		fnode:SetBackdropColor(0.373, 0.729, 0.275, 0.3)
 		fnode:SetBackdropBorderColor(0.373, 0.729, 0.275)
 	elseif tone == "yellow" then
-		fnode:SetBackdropColor(0.851, 0.608, 0.0, 0.3)
-		fnode:SetBackdropBorderColor(0.851, 0.608, 0.0, 1)
+		local pr, pg, pb = Attune_ProgressColor()
+		fnode:SetBackdropColor(pr, pg, pb, 0.3)
+		fnode:SetBackdropBorderColor(pr, pg, pb, 1)
 	else
 		fnode:SetBackdropColor(0.1, 0.1, 0.1, 0.5)
 		fnode:SetBackdropBorderColor(0.4, 0.4, 0.4)
@@ -6913,7 +6978,7 @@ function Attune_ShowStepMarker(step, icon)
 	if oldIcon then oldIcon:Hide() end
 	if markerKind ~= "dungeon" and markerKind ~= "raid" then return end
 	local node = icon:GetParent()
-	local tr, tg, tb = 1, 0.5, 0.05
+	local tr, tg, tb = Attune_DungeonTintColor()
 	if markerKind == "raid" then
 		tr, tg, tb = 0.9, 0.15, 0.12
 	end
@@ -7119,7 +7184,8 @@ function Attune_CreateNode(step, parent, posX, posY)
 				if quest[2] == 1 then
 					GameTooltip:AddLine(AttuneLang["Solo quest"].."\n\n", 0.373, 0.729, 0.275, 1)
 				elseif quest[2] <= 5 then
-					GameTooltip:AddLine(AttuneLang["Party quest"]:gsub("##NB##", quest[2]).."\n\n", 0.851, 0.608, 0.0, 1)
+					local pr, pg, pb = Attune_ProgressColor()
+					GameTooltip:AddLine(AttuneLang["Party quest"]:gsub("##NB##", quest[2]).."\n\n", pr, pg, pb, 1)
 				else
 					GameTooltip:AddLine(AttuneLang["Raid quest"]:gsub("##NB##", quest[2]).."\n\n", 0.857, 0.055, 0.075, 1)
 				end
@@ -7195,7 +7261,9 @@ function Attune_CreateNode(step, parent, posX, posY)
 		if listSameStep ~= "" and Attune_DB.showList then GameTooltip:AddLine(listSameStep, 1, 1, 1, 1) end
 		local markerKind = Attune_StepMarker(step)
 		if markerKind == "dungeon" then
-			GameTooltip:AddLine(AttuneLang["Done inside the dungeon"], 0.65, 0.85, 1, 1)
+			local dr, dg, db = 0.65, 0.85, 1
+			if Attune_DB and Attune_DB.colorblindMode then dr, dg, db = Attune_DungeonTintColor() end
+			GameTooltip:AddLine(AttuneLang["Done inside the dungeon"], dr, dg, db, 1)
 		elseif markerKind == "raid" then
 			GameTooltip:AddLine(AttuneLang["Done inside the raid"], 0.85, 0.65, 1, 1)
 		end
@@ -7307,8 +7375,9 @@ function Attune_CreateNode(step, parent, posX, posY)
 			if step.FOLLOWS == "0" then next = true end
 
 			if next then
-				fnode:SetBackdropColor(0.851, 0.608, 0.0, 0.3) -- yellow
-				fnode:SetBackdropBorderColor(0.851, 0.608, 0.0, 1)
+				local pr, pg, pb = Attune_ProgressColor()
+				fnode:SetBackdropColor(pr, pg, pb, 0.3) -- yellow
+				fnode:SetBackdropBorderColor(pr, pg, pb, 1)
 			else
 				fnode:SetBackdropColor(0.1, 0.1, 0.1, 0.5) -- gray
 				fnode:SetBackdropBorderColor(0.4, 0.4, 0.4)
@@ -7555,6 +7624,10 @@ function Attune_CreateNode(step, parent, posX, posY)
 			local cur, _, _, curX, curY  = _G["Attune_Node_"..step.ID]:GetPoint()
 			local prev, _, _, prevX, prevY = prevNode:GetPoint()
 			local offset = (attunelocal_Line_Thickness/2)
+			-- Default elbow is half a gap under the parent. JOG="low" puts it half a gap above this node,
+			-- so a link that skips a row runs down the parent's column and turns underneath the row between.
+			local elbowY = prevY - curY - (attunelocal_Node_Height + (attunelocal_Node_VGap/2))
+			if step.JOG == "low" then elbowY = attunelocal_Node_VGap/2 end
 
 			local line
 			if exist then 	line = _G["Attune_Line1_"..step.ID.."_"..flw] --reuse
@@ -7564,7 +7637,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			Attune_ApplyLineColor(line, curComplete, srcComplete, srcReady)
 			line:SetThickness(attunelocal_Line_Thickness)
 			line:SetStartPoint("TOP", prevX - curX, prevY - curY - attunelocal_Node_Height)
-			line:SetEndPoint("TOP", prevX - curX, prevY - curY - (attunelocal_Node_Height + (attunelocal_Node_VGap/2)) - offset)
+			line:SetEndPoint("TOP", prevX - curX, elbowY - offset)
 			line:Show()
 
 
@@ -7579,7 +7652,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			end
 			Attune_ApplyLineColor(line, curComplete, srcComplete, srcReady)
 			line:SetThickness(attunelocal_Line_Thickness)
-			line:SetStartPoint("TOP", 0, prevY - curY - (attunelocal_Node_Height + (attunelocal_Node_VGap/2)) + offset)
+			line:SetStartPoint("TOP", 0, elbowY + offset)
 			line:SetEndPoint("TOP", 0, -2)
 			line:Show()
 
@@ -7598,8 +7671,8 @@ function Attune_CreateNode(step, parent, posX, posY)
 			line:SetThickness(attunelocal_Line_Thickness)
 
 			if prevX < 0 or curX < 0 then offset = -offset 	end -- need for the line thickness in corners
-			line:SetStartPoint("TOP", offset, prevY - curY - (attunelocal_Node_Height + (attunelocal_Node_VGap/2)))
-			line:SetEndPoint("TOP", prevX - curX + offset, prevY - curY - (attunelocal_Node_Height + (attunelocal_Node_VGap/2)))
+			line:SetStartPoint("TOP", offset, elbowY)
+			line:SetEndPoint("TOP", prevX - curX + offset, elbowY)
 			line:Show()
 
 			end -- prev node is on this graph

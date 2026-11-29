@@ -1480,10 +1480,12 @@ Attune_Data.rewardItems = {
 	[279892] = {"Wisdom of Ursol", "inv_misc_cape_05", 2},
 	[279893] = {"Nama's Cherished Necklace", "inv_misc_necklace_feather09", 2},
 	-- The Shaper's Terrace
+	[271771] = {"Drained Crystal Fragment", "inv_jewelcrafting_taladitecrystal", 1},
 	[271894] = {"Fiery Crystal", "inv_jewelcrafting_crimsonspinel_01", 1},
 	[271898] = {"Charged Crystal", "inv_jewelcrafting_lionseye_01", 1},
 	[271902] = {"Noxious Crystal", "inv_jewelcrafting_seasprayemerald_01", 1},
 	[271912] = {"Moist Crystal", "inv_jewelcrafting_empyreansapphire_01", 1},
+	[276235] = {"Seeping Slime Essence", "inv_misc_slime_02", 1},
 	[279901] = {"Expeditionary Legplates", "inv_pants_04", 3},
 	[279902] = {"Reinforced Muck Protectors", "inv_pants_04", 3},
 	[279903] = {"Diemetradon Scale Spaulders", "inv_shoulder_28", 3},

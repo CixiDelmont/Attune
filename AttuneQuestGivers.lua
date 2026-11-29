@@ -531,8 +531,8 @@ Attune_Data.questGivers = {
 	[95924] = {1455, 71.5, 15.7, "Curator Thorius"}, -- Curator Thorius (Ironforge)
 	-- The Shaper's Terrace (Horde).
 	[95928] = {1412, 34.9, 22.1, "Mayena Earthseeker"}, -- Mayena Earthseeker (Camp Gev'rek)
-	[97049] = {1458, 47.5, 73.3, "Chemist Fuely"}, -- Chemist Fuely (Undercity)
-	[95926] = {1458, 48.8, 69.3, "Master Apothecary Faranell"}, -- Master Apothecary Faranell (Undercity)
+	[97049] = {1458, 47.6, 73.0, "Chemist Fuely"}, -- Chemist Fuely (Undercity)
+	[95926] = {1458, 48.4, 69.4, "Master Apothecary Faranell"}, -- Master Apothecary Faranell (Undercity)
 	-- Razorfen Downs chain, Strange Pylons through Agamaggan's Blood. Shen'dralas is map 2652.
 	[92914] = {2652, 43.7, 34.4, "Shen'dralar Pylon"}, -- Shen'dralar Pylon (Valley of Bones); turn in to Mordent Evenshade (35.2, 46.6)
 	[96010] = {2652, 35.2, 46.6, "Mordent Evenshade"}, -- Mordent Evenshade (Evenshade's Overlook)
