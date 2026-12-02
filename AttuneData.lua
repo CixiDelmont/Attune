@@ -3396,8 +3396,6 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="356",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_key_04",FOLLOWS="910&810&710&140&130&125",STAGE="80"},
 	{ID_ATTUNE="356",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="95454",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="125",STAGE="90",FOLLOW=true}, -- quest: The Honor of the Kor'kron
 	{ID_ATTUNE="356",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="96369",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="100",FOLLOW=true}, -- quest: Bad News for Folkar
-	{ID_ATTUNE="356",ID="1490",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="96377",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1500",STAGE="110",FOLLOW=true}, -- quest: State Secrets
-	{ID_ATTUNE="356",ID="1480",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="95262",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1490",STAGE="120",FOLLOW=true}, -- quest: The Secret Prison
 
 	-- Blackmaw Hold (Alliance).
 	-- Beneath Nordrassil opens Get to the Roots of It.
@@ -3405,33 +3403,57 @@ Attune_Data.steps = 	{
 	-- The Legashi Threat and Neutral with Timbermaw Hold open Report to Rageroar.
 	-- That leads to Timbermaw Reinforcements, Chieftain Bloodmaw, Blackmaw Counter-Offensive, and Blackmaw Reclamation.
 	-- The Horde scouting quests between Report to Rageroar and Timbermaw Reinforcements are Horde only.
-	-- SIDE: dungeon quests that stand beside the chain.
+	-- Seven columns, higher id further left: a gap, Blackmaw Magic, Roots, the reclamation chain, Neutral with Timbermaw Hold, Pouches, Claws That Rend.
+	-- The blank column on the left keeps the reclamation chain in the middle, under the level step.
+	-- Neutral with Timbermaw Hold joins Report to Rageroar, and The Twin Bears sits directly under it.
+	-- Blackmaw Magic and Claws That Rend are picked up before you enter.
+	-- SIDE: Feeding Time and A Lost Memento, both picked up inside.
 	{ID_ATTUNE="405",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 45",LOCATION="",ID_WOWHEAD="45",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="405",ID="920",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92345",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Beneath Nordrassil
+	{ID_ATTUNE="405",ID="885",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92345",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Beneath Nordrassil
+	{ID_ATTUNE="405",ID="915",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="97173",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Blackmaw Magic (Archmage Timear)
+	{ID_ATTUNE="405",ID="920",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
 	{ID_ATTUNE="405",ID="860",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86746",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: The Legashi Threat
-	{ID_ATTUNE="405",ID="850",TYPE="Rep",STEP=AttuneLang["Neutral with"].." "..AttuneLang["Timbermaw Hold"],LOCATION="576",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_horn_01",FOLLOWS="10",STAGE="20",OFFSET=42000},
-	{ID_ATTUNE="405",ID="720",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Blackmaw Pouches
-	{ID_ATTUNE="405",ID="910",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Darnassus"],ID_WOWHEAD="92344",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="920",STAGE="30",MARKER="dungeon"}, -- quest: Get to the Roots of It
-	{ID_ATTUNE="405",ID="840",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86752",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="860&850",STAGE="30"}, -- quest: Report to Rageroar
-	{ID_ATTUNE="405",ID="710",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="273050",ICON="Interface\\Icons\\inv_misc_bag_03",FOLLOWS="720",STAGE="30",COUNT=5,MARKER="dungeon"}, -- item: Blackmaw Pouch
-	{ID_ATTUNE="405",ID="900",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="250773",ICON="Interface\\Icons\\inv_misc_herb_nightmarevine_stem",FOLLOWS="910",STAGE="40",COUNT=10,MARKER="dungeon"}, -- item: Nordrassil Root Cap
+	{ID_ATTUNE="405",ID="780",TYPE="Rep",STEP=AttuneLang["Neutral with"].." "..AttuneLang["Timbermaw Hold"],LOCATION="576",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_horn_01",FOLLOWS="10",STAGE="20",OFFSET=3000},
+	{ID_ATTUNE="405",ID="720",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92069",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Claws That Rend, Tusks that Gore (Ogtinc)
+	{ID_ATTUNE="405",ID="760",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="405",ID="872",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Darnassus"],ID_WOWHEAD="92344",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="885",STAGE="30",MARKER="dungeon"}, -- quest: Get to the Roots of It
+	{ID_ATTUNE="405",ID="905",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="915",STAGE="30"},
+	{ID_ATTUNE="405",ID="910",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
+	{ID_ATTUNE="405",ID="840",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86752",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="860&780",STAGE="30"}, -- quest: Report to Rageroar
+	{ID_ATTUNE="405",ID="715",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92066",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="780",STAGE="30",MARKER="dungeon"}, -- quest: The Twin Bears (Lorekeeper Nok; requires Neutral with Timbermaw Hold)
+	{ID_ATTUNE="405",ID="710",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="720",STAGE="30"},
+	{ID_ATTUNE="405",ID="712",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="273050",ICON="Interface\\Icons\\inv_misc_bag_03",FOLLOWS="760",STAGE="30",COUNT=5,MARKER="dungeon"}, -- item: Blackmaw Pouch
+	{ID_ATTUNE="405",ID="878",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="250773",ICON="Interface\\Icons\\inv_misc_herb_nightmarevine_stem",FOLLOWS="872",STAGE="40",COUNT=10,MARKER="dungeon"}, -- item: Nordrassil Root Cap
+	{ID_ATTUNE="405",ID="898",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="905",STAGE="40"},
+	{ID_ATTUNE="405",ID="900",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
 	{ID_ATTUNE="405",ID="830",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86798",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="840",STAGE="40"}, -- quest: Timbermaw Reinforcements
-	{ID_ATTUNE="405",ID="700",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="710",STAGE="40",MARKER="dungeon"}, -- quest: Blackmaw Pouches
-	{ID_ATTUNE="405",ID="890",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Darnassus"],ID_WOWHEAD="92344",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="900",STAGE="50",MARKER="dungeon"}, -- quest: Get to the Roots of It
+	{ID_ATTUNE="405",ID="745",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="715",STAGE="40"},
+	{ID_ATTUNE="405",ID="700",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="710",STAGE="40"},
+	{ID_ATTUNE="405",ID="735",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="712",STAGE="40",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="405",ID="868",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Darnassus"],ID_WOWHEAD="92344",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="878",STAGE="50",MARKER="dungeon"}, -- quest: Get to the Roots of It
+	{ID_ATTUNE="405",ID="888",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="898",STAGE="50"},
+	{ID_ATTUNE="405",ID="890",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	{ID_ATTUNE="405",ID="820",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="87346",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="830",STAGE="50"}, -- quest: Chieftain Bloodmaw
-	{ID_ATTUNE="405",ID="690",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="96246",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="700",STAGE="50",MARKER="dungeon"}, -- quest: Blackmaw Pouches
-	{ID_ATTUNE="405",ID="895",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="890",STAGE="60"},
+	{ID_ATTUNE="405",ID="725",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="745",STAGE="50"},
+	{ID_ATTUNE="405",ID="690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="700",STAGE="50"},
+	{ID_ATTUNE="405",ID="695",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="96246",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="735",STAGE="50",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="405",ID="825",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="868",STAGE="60"},
+	{ID_ATTUNE="405",ID="892",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="888",STAGE="60"},
+	{ID_ATTUNE="405",ID="895",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
 	{ID_ATTUNE="405",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86814",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="820",STAGE="60"}, -- quest: Blackmaw Counter-Offensive
+	{ID_ATTUNE="405",ID="728",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="725",STAGE="60"},
 	{ID_ATTUNE="405",ID="685",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="690",STAGE="60"},
-	{ID_ATTUNE="405",ID="894",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="895",STAGE="70"},
+	{ID_ATTUNE="405",ID="708",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="695",STAGE="60"},
+	{ID_ATTUNE="405",ID="808",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="825",STAGE="70"},
+	{ID_ATTUNE="405",ID="893",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="892",STAGE="70"},
+	{ID_ATTUNE="405",ID="894",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="70"},
 	{ID_ATTUNE="405",ID="800",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92065",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="810",STAGE="70",MARKER="dungeon"}, -- quest: Blackmaw Reclamation
+	{ID_ATTUNE="405",ID="765",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="728",STAGE="70"},
 	{ID_ATTUNE="405",ID="684",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="685",STAGE="70"},
-	{ID_ATTUNE="405",ID="160",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="97173",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: Blackmaw Magic (Archmage Timear; totem from Elder Shaman Bloodmane)
+	{ID_ATTUNE="405",ID="688",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="708",STAGE="70"},
 	{ID_ATTUNE="405",ID="150",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92070",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: A Lost Memento (Feathered Charm Necklace drops inside; turn in to Unele)
 	{ID_ATTUNE="405",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: Feeding Time! (Inside)
-	{ID_ATTUNE="405",ID="130",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92066",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: The Twin Bears (Lorekeeper Nok at Ursolan; totems are inside)
-	{ID_ATTUNE="405",ID="120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92069",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: Claws That Rend, Tusks that Gore (Ogtinc)
-	{ID_ATTUNE="405",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="894&800&684&160&150&140&130&120",STAGE="80"},
+	{ID_ATTUNE="405",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="808&893&800&684&765&688&150&140",STAGE="80"},
 
 	-- Blackmaw Hold (Horde).
 	-- Beneath Nordrassil opens Get to the Roots of It.
@@ -3439,44 +3461,98 @@ Attune_Data.steps = 	{
 	-- The Legashi Threat and Neutral with Timbermaw Hold open Report to Rageroar.
 	-- Missing Blackmaw Scouts then opens Thinning Their Forces, Master Feardred, and Later, Satyr together.
 	-- Those three open Return to Rageroar, then the same Timbermaw chain as Alliance, ending at Blackmaw Reclamation.
-	-- SIDE: dungeon quests that stand beside the chain.
+	-- Nine columns, higher id further left: a gap, Blackmaw Magic, Roots, Thinning Their Forces, the reclamation chain, Later, Satyr, Neutral with Timbermaw Hold, Pouches, Claws That Rend.
+	-- The blank column on the left keeps the reclamation chain in the middle, under the level step.
+	-- Neutral with Timbermaw Hold joins Report to Rageroar, and The Twin Bears sits directly under it.
+	-- Later, Satyr is one column to the left of that, on the row under Missing Blackmaw Scouts.
+	-- Thinning Their Forces only fills its column on that one row, then the line returns to the middle.
+	-- Blackmaw Magic and Claws That Rend are picked up before you enter.
+	-- SIDE: Feeding Time and A Lost Memento, both picked up inside.
 	{ID_ATTUNE="406",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 45",LOCATION="",ID_WOWHEAD="45",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="406",ID="920",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92346",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Beneath Nordrassil
+	{ID_ATTUNE="406",ID="905",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92346",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Beneath Nordrassil
+	{ID_ATTUNE="406",ID="915",TYPE="Quest",STEP="",LOCATION=AttuneLang["Mulgore"],ID_WOWHEAD="97198",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Blackmaw Magic (Muln Earthfury)
+	{ID_ATTUNE="406",ID="920",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
+	{ID_ATTUNE="406",ID="880",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
 	{ID_ATTUNE="406",ID="860",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86746",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: The Legashi Threat
-	{ID_ATTUNE="406",ID="850",TYPE="Rep",STEP=AttuneLang["Neutral with"].." "..AttuneLang["Timbermaw Hold"],LOCATION="576",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_horn_01",FOLLOWS="10",STAGE="20",OFFSET=42000},
-	{ID_ATTUNE="406",ID="720",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Blackmaw Pouches
-	{ID_ATTUNE="406",ID="910",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Thunder Bluff"],ID_WOWHEAD="92343",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="920",STAGE="30",MARKER="dungeon"}, -- quest: Get to the Roots of It
-	{ID_ATTUNE="406",ID="840",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86752",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="860&850",STAGE="30"}, -- quest: Report to Rageroar
-	{ID_ATTUNE="406",ID="710",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="273050",ICON="Interface\\Icons\\inv_misc_bag_03",FOLLOWS="720",STAGE="30",COUNT=5,MARKER="dungeon"}, -- item: Blackmaw Pouch
-	{ID_ATTUNE="406",ID="900",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="250773",ICON="Interface\\Icons\\inv_misc_herb_nightmarevine_stem",FOLLOWS="910",STAGE="40",COUNT=10,MARKER="dungeon"}, -- item: Nordrassil Root Cap
+	{ID_ATTUNE="406",ID="825",TYPE="Rep",STEP=AttuneLang["Neutral with"].." "..AttuneLang["Timbermaw Hold"],LOCATION="576",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_horn_01",FOLLOWS="10",STAGE="20",OFFSET=3000},
+	{ID_ATTUNE="406",ID="720",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92069",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Claws That Rend, Tusks that Gore (Ogtinc)
+	{ID_ATTUNE="406",ID="850",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
+	{ID_ATTUNE="406",ID="805",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="406",ID="885",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Thunder Bluff"],ID_WOWHEAD="92343",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="905",STAGE="30",MARKER="dungeon"}, -- quest: Get to the Roots of It
+	{ID_ATTUNE="406",ID="908",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="915",STAGE="30"},
+	{ID_ATTUNE="406",ID="910",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
+	{ID_ATTUNE="406",ID="870",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
+	{ID_ATTUNE="406",ID="840",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86752",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="860&825",STAGE="30"}, -- quest: Report to Rageroar
+	{ID_ATTUNE="406",ID="725",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92066",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="825",STAGE="30",MARKER="dungeon"}, -- quest: The Twin Bears (Lorekeeper Nok; requires Neutral with Timbermaw Hold)
+	{ID_ATTUNE="406",ID="710",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="720",STAGE="30"},
+	{ID_ATTUNE="406",ID="730",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
+	{ID_ATTUNE="406",ID="715",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="273050",ICON="Interface\\Icons\\inv_misc_bag_03",FOLLOWS="805",STAGE="30",COUNT=5,MARKER="dungeon"}, -- item: Blackmaw Pouch
+	{ID_ATTUNE="406",ID="878",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="250773",ICON="Interface\\Icons\\inv_misc_herb_nightmarevine_stem",FOLLOWS="885",STAGE="40",COUNT=10,MARKER="dungeon"}, -- item: Nordrassil Root Cap
+	{ID_ATTUNE="406",ID="898",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="908",STAGE="40"},
+	{ID_ATTUNE="406",ID="900",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
+	{ID_ATTUNE="406",ID="875",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
 	{ID_ATTUNE="406",ID="830",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86791",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="840",STAGE="40"}, -- quest: Missing Blackmaw Scouts
-	{ID_ATTUNE="406",ID="700",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="710",STAGE="40",MARKER="dungeon"}, -- quest: Blackmaw Pouches
-	{ID_ATTUNE="406",ID="890",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Thunder Bluff"],ID_WOWHEAD="92343",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="900",STAGE="50",MARKER="dungeon"}, -- quest: Get to the Roots of It
+	{ID_ATTUNE="406",ID="748",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="725",STAGE="40"},
+	{ID_ATTUNE="406",ID="700",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="710",STAGE="40"},
+	{ID_ATTUNE="406",ID="755",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
+	{ID_ATTUNE="406",ID="740",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="97327",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="715",STAGE="40",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="406",ID="868",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Thunder Bluff"],ID_WOWHEAD="92343",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="878",STAGE="50",MARKER="dungeon"}, -- quest: Get to the Roots of It
+	{ID_ATTUNE="406",ID="888",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="898",STAGE="50"},
+	{ID_ATTUNE="406",ID="890",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	{ID_ATTUNE="406",ID="820",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86792",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="830",STAGE="50"}, -- quest: Thinning Their Forces
 	{ID_ATTUNE="406",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86777",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="830",STAGE="50"}, -- quest: Master Feardred
+	{ID_ATTUNE="406",ID="690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="700",STAGE="50"},
+	{ID_ATTUNE="406",ID="795",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="748",STAGE="50"},
 	{ID_ATTUNE="406",ID="800",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86796",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="830",STAGE="50"}, -- quest: Later, Satyr
-	{ID_ATTUNE="406",ID="690",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="96246",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="700",STAGE="50",MARKER="dungeon"}, -- quest: Blackmaw Pouches
-	{ID_ATTUNE="406",ID="895",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="890",STAGE="60"},
+	{ID_ATTUNE="406",ID="785",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="96246",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="740",STAGE="50",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="406",ID="848",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="868",STAGE="60"},
+	{ID_ATTUNE="406",ID="887",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="888",STAGE="60"},
+	{ID_ATTUNE="406",ID="895",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
+	{ID_ATTUNE="406",ID="815",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
 	{ID_ATTUNE="406",ID="790",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86797",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="820&810&800",STAGE="60"}, -- quest: Return to Rageroar
+	{ID_ATTUNE="406",ID="698",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="795",STAGE="60"},
 	{ID_ATTUNE="406",ID="685",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="690",STAGE="60"},
-	{ID_ATTUNE="406",ID="894",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="895",STAGE="70"},
+	{ID_ATTUNE="406",ID="705",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
+	{ID_ATTUNE="406",ID="695",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="785",STAGE="60"},
+	{ID_ATTUNE="406",ID="872",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="848",STAGE="70"},
+	{ID_ATTUNE="406",ID="886",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="887",STAGE="70"},
+	{ID_ATTUNE="406",ID="894",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="70"},
+	{ID_ATTUNE="406",ID="865",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="70"},
 	{ID_ATTUNE="406",ID="780",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86798",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="790",STAGE="70"}, -- quest: Timbermaw Reinforcements
+	{ID_ATTUNE="406",ID="768",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="698",STAGE="70"},
 	{ID_ATTUNE="406",ID="684",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="685",STAGE="70"},
-	{ID_ATTUNE="406",ID="893",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="894",STAGE="80"},
+	{ID_ATTUNE="406",ID="775",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="70"},
+	{ID_ATTUNE="406",ID="758",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="695",STAGE="70"},
+	{ID_ATTUNE="406",ID="882",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="872",STAGE="80"},
+	{ID_ATTUNE="406",ID="884",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="886",STAGE="80"},
+	{ID_ATTUNE="406",ID="893",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="80"},
+	{ID_ATTUNE="406",ID="855",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="80"},
 	{ID_ATTUNE="406",ID="770",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="87346",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="780",STAGE="80"}, -- quest: Chieftain Bloodmaw
+	{ID_ATTUNE="406",ID="762",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="768",STAGE="80"},
 	{ID_ATTUNE="406",ID="683",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="684",STAGE="80"},
-	{ID_ATTUNE="406",ID="892",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="893",STAGE="90"},
+	{ID_ATTUNE="406",ID="765",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="80"},
+	{ID_ATTUNE="406",ID="752",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="758",STAGE="80"},
+	{ID_ATTUNE="406",ID="858",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="882",STAGE="90"},
+	{ID_ATTUNE="406",ID="889",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="884",STAGE="90"},
+	{ID_ATTUNE="406",ID="892",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="90"},
+	{ID_ATTUNE="406",ID="845",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="90"},
 	{ID_ATTUNE="406",ID="760",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86814",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="770",STAGE="90"}, -- quest: Blackmaw Counter-Offensive
+	{ID_ATTUNE="406",ID="742",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="762",STAGE="90"},
 	{ID_ATTUNE="406",ID="682",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="683",STAGE="90"},
-	{ID_ATTUNE="406",ID="891",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="892",STAGE="100"},
+	{ID_ATTUNE="406",ID="745",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="90"},
+	{ID_ATTUNE="406",ID="738",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="752",STAGE="90"},
+	{ID_ATTUNE="406",ID="839",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="858",STAGE="100"},
+	{ID_ATTUNE="406",ID="849",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="889",STAGE="100"},
+	{ID_ATTUNE="406",ID="891",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="100"},
+	{ID_ATTUNE="406",ID="835",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="100"},
 	{ID_ATTUNE="406",ID="750",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92065",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="760",STAGE="100",MARKER="dungeon"}, -- quest: Blackmaw Reclamation
+	{ID_ATTUNE="406",ID="732",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="742",STAGE="100"},
 	{ID_ATTUNE="406",ID="681",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="682",STAGE="100"},
-	{ID_ATTUNE="406",ID="160",TYPE="Quest",STEP="",LOCATION=AttuneLang["Mulgore"],ID_WOWHEAD="97198",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Blackmaw Magic (Muln Earthfury; totem from Elder Shaman Bloodmane)
+	{ID_ATTUNE="406",ID="735",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="100"},
+	{ID_ATTUNE="406",ID="728",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="738",STAGE="100"},
 	{ID_ATTUNE="406",ID="150",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92070",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: A Lost Memento (Feathered Charm Necklace drops inside; turn in to Unele)
 	{ID_ATTUNE="406",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Feeding Time! (Inside)
-	{ID_ATTUNE="406",ID="130",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92066",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Twin Bears (Lorekeeper Nok at Ursolan; totems are inside)
-	{ID_ATTUNE="406",ID="120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="92069",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Claws That Rend, Tusks that Gore (Ogtinc)
-	{ID_ATTUNE="406",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="891&750&681&160&150&140&130&120",STAGE="110"},
+	{ID_ATTUNE="406",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="839&849&750&681&732&728&150&140",STAGE="110"},
 
 	-- The Shaper's Terrace (Alliance).
 	-- Every listed quest is picked up inside, and none has a follow-up.
@@ -3789,9 +3865,9 @@ Attune_Data.quests = {
 	[7507]={60,1},			[7508]={60,1},			[7509]={60,40},			[7604]={60,1},			[7703]={56,5},			[9015]={60,5},
 	[78261]={60,1},			[78307]={60,1},			[78676]={60,5},			[78699]={60,1},
 	[92457]={24,5},			[94891]={38,1},			[94894]={38,5},			[94974]={40,1},			[94981]={40,1},
-	[95161]={15,1},			[95262]={48,1},			[95263]={48,5},			[95264]={48,1},
+	[95161]={15,1},			[95263]={48,5},			[95264]={48,1},
 	[95454]={48,1},			[95483]={48,5},			[96015]={38,1},
-	[96337]={48,5},			[96369]={48,1},			[96377]={48,1},			[96391]={9,1},
+	[96337]={48,5},			[96369]={48,1},			[96391]={9,1},
 	[96770]={45,5},			[96775]={42,5},			[96776]={43,5},			[97197]={46,5},
 	[97289]={16,1},			[97290]={16,1},			[97291]={16,1},			[97292]={16,1},
 }

@@ -9,7 +9,8 @@
 -------------------------------------------------------------------------
 
 -- 16001-48
---   - Added the Blackmaw Reclamation lead-in, from The Legashi Threat through Blackmaw Counter-Offensive. Neutral with Timbermaw Hold is required before the furbolgs at Ursolan will talk.
+--   - Added the Blackmaw Hold missing quests
+--   - Removed a couple quests from Alcaz Prison Horde
 --
 -- 16001-47
 --   - Horde Maraudon finishes once its steps are done. The pylon check was still aimed at the old step ids, so Meeting the Magister and Forlorn Gardens could not close the chain.
@@ -2575,10 +2576,17 @@ function Attune:UPDATE_FACTION(event)
 			toon.reps[s.LOCATION].earned = earnedValue or 0
 			toon.reps[s.LOCATION].name = name or AttuneLang["Unknown Reputation"]
 
-			if toon.reps[s.LOCATION].earned >= tonumber(s.ID_WOWHEAD) then
+			-- A missing read is stored as 0 for the tooltip. Neutral's goal is also 0,
+			-- so that stand-in must not count, and a later real value below the goal clears the step.
+			local key = s.ID_ATTUNE .. "-" .. s.ID
+			if earnedValue ~= nil and earnedValue >= tonumber(s.ID_WOWHEAD) then
 				if Attune_MarkStepDone(s, AttuneLang[s.TYPE], s.STEP, true) then
 					refreshNeeded = true
 				end
+			elseif earnedValue ~= nil and toon.done[key] then
+				toon.done[key] = nil
+				Attune_RecountAttune(s.ID_ATTUNE)
+				refreshNeeded = true
 			end
 		end
 	end
@@ -3040,9 +3048,13 @@ function Attune_CheckProgress()
 							--	factionIndex = factionIndex + 1
 							--until factionIndex > 200
 
-							if att.reps[s.LOCATION].earned >= tonumber(s.ID_WOWHEAD) then
+							-- Same rule as UPDATE_FACTION: 0 is Neutral, so a missing read must not complete it.
+							local key = a.ID .. "-" .. s.ID
+							if earnedValue ~= nil and earnedValue >= tonumber(s.ID_WOWHEAD) then
 								text = "|TInterface\\AddOns\\Attune\\Images\\success:16|t"
-								att.done[a.ID .. "-" .. s.ID] = 1
+								att.done[key] = 1
+							elseif earnedValue ~= nil then
+								att.done[key] = nil
 							end
 						end
 
