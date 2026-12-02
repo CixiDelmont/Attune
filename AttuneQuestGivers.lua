@@ -523,9 +523,22 @@ Attune_Data.questGivers = {
 	[92346] = {1447, 22.6, 51.4, "Jediga"}, -- Jediga (Valormok); turn in to Nara Wildmane (Elder Rise 75.7, 31.6)
 	[92343] = {1456, 75.7, 31.6, "Nara Wildmane"}, -- Nara Wildmane (Elder Rise)
 	[97198] = {1412, 33.4, 22.6, "Muln Earthfury"}, -- Muln Earthfury (Mulgore); totem drops from Elder Shaman Bloodmane
+	[86791] = {1447, 42.2, 20.2, "Gatekeeper Rageroar"}, -- Gatekeeper Rageroar (Ursolan); turn in to Korsa (63.0, 21.4)
+	[86792] = {1447, 63.0, 21.4, "Korsa"}, -- Korsa (east of Ursolan)
+	[86777] = {1447, 63.0, 21.4, "Korsa"}, -- Korsa (east of Ursolan)
+	[86796] = {1447, 65.0, 15.6, "Graal"}, -- Graal (Legashi Stronghold); turn in to Korsa (63.0, 21.4)
+	[86797] = {1447, 63.0, 21.4, "Korsa"}, -- Korsa; turn in to Gatekeeper Rageroar (42.2, 20.2)
 	-- Blackmaw Hold (both).
-	[97327] = {1447, 42.0, 38.9, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
-	[96246] = {1447, 42.0, 38.9, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
+	[97327] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
+	[96246] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
+	[86746] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
+	[86752] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal; turn in to Gatekeeper Rageroar (Ursolan 42.2, 20.2)
+	[86798] = {1447, 42.2, 20.2, "Gatekeeper Rageroar"}, -- Gatekeeper Rageroar; turn in to Gorn One Eye (65.2, 2.6)
+	[87346] = {1447, 65.2, 2.6, "Gorn One Eye"}, -- Gorn One Eye (Timbermaw Hold)
+	[86814] = {1447, 65.2, 2.6, "Gorn One Eye"}, -- Gorn One Eye; turn in to Gatekeeper Rageroar (42.2, 20.2)
+	[92065] = {1447, 42.2, 20.2, "Gatekeeper Rageroar"}, -- Gatekeeper Rageroar (Ursolan)
+	[92066] = {1447, 41.4, 20.0, "Lorekeeper Nok"}, -- Lorekeeper Nok (Ursolan)
+	[92070] = {1447, 43.2, 18.2, "Unele"}, -- Unele (Ursolan); started by the Feathered Charm Necklace inside Blackmaw Hold
 	-- The Shaper's Terrace (Alliance). Digestible Research has no start NPC.
 	[95925] = {1455, 71.5, 15.7, "Curator Thorius"}, -- Curator Thorius (Ironforge)
 	[95924] = {1455, 71.5, 15.7, "Curator Thorius"}, -- Curator Thorius (Ironforge)

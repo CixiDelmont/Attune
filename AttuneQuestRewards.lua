@@ -1014,6 +1014,16 @@ Attune_Data.questRewards = {
 	[97173] = {}, -- Blackmaw Magic
 	[97198] = {}, -- Blackmaw Magic
 	[97327] = {}, -- Blackmaw Pouches
+	[86746] = {}, -- The Legashi Threat
+	[86752] = {}, -- Report to Rageroar
+	[86777] = { choice = {{259892, 1}, {260166, 1}, {260167, 1}} }, -- Master Feardred
+	[86791] = {}, -- Missing Blackmaw Scouts
+	[86792] = {}, -- Thinning Their Forces
+	[86796] = {}, -- Later, Satyr
+	[86797] = {}, -- Return to Rageroar
+	[86798] = {}, -- Timbermaw Reinforcements
+	[86814] = { choice = {{260183, 1}, {260184, 1}, {260185, 1}} }, -- Blackmaw Counter-Offensive
+	[87346] = {}, -- Chieftain Bloodmaw
 	[92065] = { choice = {{260216, 1}, {260217, 1}, {260218, 1}, {260219, 1}} }, -- Blackmaw Reclamation
 	[92066] = { choice = {{279891, 1}, {279892, 1}} }, -- The Twin Bears
 	[92067] = { fixed = {{249900, 1}} }, -- Feeding Time!
@@ -1468,6 +1478,12 @@ Attune_Data.rewardItems = {
 	-- Blackmaw Hold
 	[249900] = {"Regurgitated Seed Pod", "inv_farm_goldenseed", 1},
 	[250773] = {"Nordrassil Root Cap", "inv_misc_herb_nightmarevine_stem", 1},
+	[259892] = {"Feardred's Cleansed Amulet", "inv_jewelry_amulet_07", 2},
+	[260166] = {"Rageroar's Best Club", "inv_hammer_2h_maul_a_01_hd", 2},
+	[260167] = {"Adventurer's Lost Boots", "inv_boots_chain_07", 2},
+	[260183] = {"Sacred Bangle", "inv_jewelry_ring_13", 3},
+	[260184] = {"Cliff Walker's Cinch", "inv_belt_49b", 3},
+	[260185] = {"Hippogryph Hide Boots", "inv_boots_chain_04", 3},
 	[260213] = {"Great Bear Claw", "inv_misc_monsterclaw_04", 2},
 	[260214] = {"Staff of Wild Beasts", "inv_staff_51", 2},
 	[260215] = {"Wild Malleus", "inv_mace_01", 2},

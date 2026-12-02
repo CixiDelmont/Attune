@@ -8,7 +8,11 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-48
+--   - Added the Blackmaw Reclamation lead-in, from The Legashi Threat through Blackmaw Counter-Offensive. Neutral with Timbermaw Hold is required before the furbolgs at Ursolan will talk.
+--
 -- 16001-47
+--   - Horde Maraudon finishes once its steps are done. The pylon check was still aimed at the old step ids, so Meeting the Magister and Forlorn Gardens could not close the chain.
 --   - Fixed an issue preventing RFD and Uldaman (alliance) to complete
 --   - Added missing quests to Shaper's Terrace
 --   - Blackrock Depths no longer requires the Molten Core attunement while that attunement is not in the game.
@@ -3363,9 +3367,9 @@ Attune_MaraudonPylonSteps = {
 		["92914"] = { "720" },
 		["96010"] = { "730" },
 		["96018"] = { "740" },
-		["93016"] = { "890" },
-		["93394"] = { "880" },
-		["93341"] = { "770" },
+		["93016"] = { "770" },
+		["93394"] = { "772" },
+		["93341"] = { "774" },
 		["93594"] = { "785" },
 		["93404"] = { "790", "795", "796" },
 	},
@@ -3387,9 +3391,9 @@ Attune_MaraudonPylonStepQuest = {
 		["720"] = "92914",
 		["730"] = "96010",
 		["740"] = "96018",
-		["890"] = "93016",
-		["880"] = "93394",
-		["770"] = "93341",
+		["770"] = "93016",
+		["772"] = "93394",
+		["774"] = "93341",
 		["785"] = "93594",
 		["790"] = "93404",
 		["795"] = "93404",
@@ -3397,9 +3401,29 @@ Attune_MaraudonPylonStepQuest = {
 	},
 }
 
+-- A turned-in Quest or Turn In step counts. The quest flag is the other way to know.
+-- Pick Up and the item between it and the turn-in do not.
+local function Attune_MaraudonPylonQuestRecorded(attuneId, stepIds, done)
+	if done == nil then return false end
+	for _, stepId in ipairs(stepIds) do
+		local s = Attune_FindStep(attuneId, stepId)
+		if s and (s.TYPE == "Quest" or s.TYPE == "Turn In") and done[attuneId .. "-" .. stepId] then
+			return true
+		end
+	end
+	return false
+end
+
 function Attune_MaraudonPylonChainDone()
-	for qid in pairs(Attune_MaraudonPylonSteps["300"]) do
-		if Attune_QuestFlagKnown(qid) ~= true then return false end
+	local faction = UnitFactionGroup("player")
+	local attuneId = "300"
+	if faction == "Horde" then attuneId = "310" end
+	local done = Attune_DB.toons[attunelocal_charKey] and Attune_DB.toons[attunelocal_charKey].done
+	local byQuest = Attune_MaraudonPylonSteps[attuneId]
+	for qid, stepIds in pairs(byQuest) do
+		if Attune_QuestFlagKnown(qid) ~= true and not Attune_MaraudonPylonQuestRecorded(attuneId, stepIds, done) then
+			return false
+		end
 	end
 	return true
 end
@@ -3439,32 +3463,31 @@ function Attune_ReopenMaraudonPylonChain()
 		if flag == nil then return end
 		known[qid] = flag
 	end
-	local chainDone = true
-	for _, flag in pairs(known) do
-		if not flag then chainDone = false end
-	end
+	-- Steps already recorded on the open chain are enough to finish. Clearing them
+	-- here would undo that on the next login, once the End step is saved.
+	if Attune_MaraudonPylonChainDone() then return end
 	for attuneId, endId in pairs(Attune_MaraudonPylonEnd) do
-		local changed = false
-		for qid, steps in pairs(Attune_MaraudonPylonSteps[attuneId]) do
-			if not known[qid] then
-				for _, stepId in ipairs(steps) do
-					local key = attuneId .. "-" .. stepId
-					if t.done[key] then
-						t.done[key] = nil
-						changed = true
+		local endKey = attuneId .. "-" .. endId
+		local wasFinished = t.done[endKey] or (t.attuned and t.attuned[attuneId] or 0) >= 100
+		if wasFinished then
+			local changed = false
+			for qid, steps in pairs(Attune_MaraudonPylonSteps[attuneId]) do
+				if not known[qid] then
+					for _, stepId in ipairs(steps) do
+						local key = attuneId .. "-" .. stepId
+						if t.done[key] then
+							t.done[key] = nil
+							changed = true
+						end
 					end
 				end
 			end
-		end
-		if not chainDone then
-			local endKey = attuneId .. "-" .. endId
 			if t.done[endKey] then
 				t.done[endKey] = nil
 				changed = true
 			end
-			if (t.attuned and t.attuned[attuneId] or 0) >= 100 then changed = true end
+			if changed then Attune_RecountAttune(attuneId) end
 		end
-		if changed then Attune_RecountAttune(attuneId) end
 	end
 end
 
