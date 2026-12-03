@@ -8,6 +8,11 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-50
+--   - Added the Dungeon Set Upgrade category
+--   - For eah class, horde and alliance, the Tier 0.5 (Dungeon Set 2) chain
+--   - The dungeon set upgrade are split into four parts for each class: bracers, belt/gloves, boots/legs/shoulder, helm/chest
+--
 -- 16001-49
 --   - Reworked the guild completion announcements to be user submitted
 --   - Added a setting to not get the announcement toast
@@ -1222,6 +1227,8 @@ end
 
 function Attune:OnEnable()
 	-- Called when the addon is enabled
+	-- Dungeon Set Upgrade names the other classes' parts once the player's class is known.
+	if Attune_DungeonSetForPlayer then Attune_DungeonSetForPlayer() end
 	-- Class quests are already merged; index them before any completion event.
 	Attune_BuildStepIndex()
 
@@ -1265,6 +1272,8 @@ function Attune:OnEnable()
 	pcall(self.RegisterEvent, self, "CRITERIA_UPDATE")
 	pcall(self.RegisterEvent, self, "SKILL_LINES_CHANGED")
 	pcall(self.RegisterEvent, self, "CHAT_MSG_MONEY")
+	-- Gold steps follow the money in the bags.
+	pcall(self.RegisterEvent, self, "PLAYER_MONEY")
 	pcall(self.RegisterEvent, self, "PLAYER_PVP_KILLS_CHANGED")
 	pcall(self.RegisterEvent, self, "PLAYER_ENTERING_WORLD")
 	pcall(self.RegisterEvent, self, "PLAYER_LEAVING_WORLD")
@@ -1935,12 +1944,12 @@ local function Attune_StepIsNext(s)
 	local fIDs = Attune_split(s.FOLLOWS, followOR and "|" or "&")
 	if followOR then
 		for _, f in pairs(fIDs) do
-			if done[s.ID_ATTUNE .. "-" .. f] then return true end
+			if Attune_FollowOpens(s.ID_ATTUNE, f, done) then return true end
 		end
 		return false
 	end
 	for _, f in pairs(fIDs) do
-		if done[s.ID_ATTUNE .. "-" .. f] == nil then return false end
+		if not Attune_FollowOpens(s.ID_ATTUNE, f, done) then return false end
 	end
 	return true
 end
@@ -2494,6 +2503,10 @@ function Attune:CHAT_MSG_MONEY()
 	Attune_QueueStatScan()
 end
 
+function Attune:PLAYER_MONEY()
+	Attune_QueueGoldScan()
+end
+
 function Attune:PLAYER_PVP_KILLS_CHANGED()
 	Attune_QueueStatScan()
 end
@@ -2514,6 +2527,8 @@ end
 function Attune:PLAYER_ENTERING_WORLD()
 	Attune_NoteWorldLoad()
 	Attune_RememberGuild()
+	-- The login scan can run before the client knows how much gold the character has.
+	Attune_QueueGoldScan()
 	if C_Timer and C_Timer.After then
 		C_Timer.After(2, Attune_RememberGuild)
 		-- Quest completion flags can be unread during OnEnable. Check the
@@ -2525,6 +2540,8 @@ function Attune:PLAYER_ENTERING_WORLD()
 			-- Quest flags are often unread during the first login scan.
 			-- Read them again so a follow-up turned in earlier still paints green.
 			Attune_SyncQuestDoneFlags()
+			-- A fee that was already paid shows up through those same quest flags.
+			Attune_ScanGoldSteps()
 			if attunelocal_frame and attunelocal_frame:IsShown() and Attune_ReloadAttuneTree then
 				Attune_ReloadAttuneTree()
 			end
@@ -3353,6 +3370,15 @@ function Attune_CheckProgress()
 								att.done[a.ID .. "-" .. s.ID] = 1
 							end
 						end
+
+						--get GOLD in the bags (or already paid)
+						if s.TYPE == "Gold" then
+							if Attune_GoldStepMet(s) then
+								att.done[a.ID .. "-" .. s.ID] = 1
+							else
+								att.done[a.ID .. "-" .. s.ID] = nil
+							end
+						end
 					end
 				end
 			end
@@ -3813,6 +3839,41 @@ function Attune_FillCompletedAttune(att)
 end
 
 -------------------------------------------------------------------------
+-- A finished attunement closes the steps that need it (TYPE="Attune")
+-------------------------------------------------------------------------
+
+-- The login scan already does this. Here it runs as soon as the earlier attunement
+-- completes, so the next part of a chain opens without a reload.
+function Attune_SyncLinkedAttuneSteps(att)
+	local links = Attune_Data.stepsByType and Attune_Data.stepsByType["Attune"]
+	if links == nil or att == nil or att.done == nil or att.attuned == nil then return false end
+	local changed = false
+	for _, s in ipairs(links) do
+		local key = s.ID_ATTUNE .. "-" .. s.ID
+		if att.done[key] == nil and showPatchStep(s) and (att.attuned[s.ID_WOWHEAD] or 0) >= 100
+			and Attune_MayRecordAttuneProgress(att, s.ID_ATTUNE) then
+			att.done[key] = 1
+			Attune_SendPushInfo(key)
+			changed = true
+		end
+	end
+	return changed
+end
+
+-- True while this attunement waits on an earlier part (an open TYPE="Attune" step with GATE=true).
+-- The Next window lists the earlier part and leaves this one out.
+function Attune_WaitsOnEarlierPart(attuneId, done)
+	local chain = Attune_Data.stepsByAttune and Attune_Data.stepsByAttune[attuneId]
+	if chain == nil or done == nil then return false end
+	for _, s in ipairs(chain) do
+		if s.TYPE == "Attune" and s.GATE and showPatchStep(s) and not done[attuneId .. "-" .. s.ID] then
+			return true
+		end
+	end
+	return false
+end
+
+-------------------------------------------------------------------------
 -- Check full Attune completion
 -------------------------------------------------------------------------
 
@@ -3895,7 +3956,7 @@ function Attune_CheckComplete(newComplete, quiet)
 	if newComplete then 
 		for i, s in Attune_spairs(Attune_Data.steps, function(t,a,b) 	return tonumber(t[b].ID) > tonumber(t[a].ID) end) do
 			if showPatchStep(s) then
-				if att.done[s.ID_ATTUNE .. "-" .. s.ID] then
+				if att.done[s.ID_ATTUNE .. "-" .. s.ID] and Attune_StepProvesEarlier(s) then
 					-- recurse into earlier steps to mark them as done too
 					C_Timer.After(0.01, function() Attune_recursePreviousSteps(attunelocal_charKey, s.ID_ATTUNE, s.FOLLOWS) end)
 				end
@@ -3904,6 +3965,8 @@ function Attune_CheckComplete(newComplete, quiet)
 	end
 	-- Close every step on an attunement that is already finished, including branches the recurse does not walk.
 	Attune_FillCompletedAttune(att)
+	-- Open the next part of a chain that waited on one of those.
+	Attune_SyncLinkedAttuneSteps(att)
 	Attune_CheckIsNext(attunelocal_charKey)
 end
 
@@ -3954,13 +4017,13 @@ function Attune_CheckIsNext(who)
 				if followOR then
 					next = false
 					for fi, flw in pairs(fIDs) do
-						if  att.done[step.ID_ATTUNE .. "-" .. flw] then next = true end
+						if Attune_FollowOpens(step.ID_ATTUNE, flw, att.done) then next = true end
 					end
 
 				else
 					next = true
 					for fi, flw in pairs(fIDs) do
-						if  att.done[step.ID_ATTUNE .. "-" .. flw] == nil or att.done[step.ID_ATTUNE .. "-" .. flw] == false then next = false end
+						if not Attune_FollowOpens(step.ID_ATTUNE, flw, att.done) then next = false end
 					end
 		
 				end
@@ -4028,6 +4091,14 @@ end
 -------------------------------------------------------------------------
 -- Recurse through previous steps (following the FOLLOWS path)
 -------------------------------------------------------------------------
+
+-- A done step normally proves the steps above it, and the recurse marks those done.
+-- Gold never proves anything. Neither does a step with ANYTIME=true: something the
+-- character can have before starting, such as trade goods, reputation, or armor to trade in.
+-- {..., TYPE="Item", ID_WOWHEAD="16735", FOLLOWS="20", ANYTIME=true}
+function Attune_StepProvesEarlier(s)
+	return s ~= nil and s.TYPE ~= "Gold" and not s.ANYTIME
+end
 
 function Attune_recursePreviousSteps(who, aID, follows, race)
 
@@ -4133,6 +4204,7 @@ Attune_CategoryKeyList = {
 	"CHARACTER",
 	"DUNGEONS",
 	"KEYS",
+	"DUNGEONSET",
 	"RAIDS",
 	"MISC",
 	"HEROICS",
@@ -4262,7 +4334,11 @@ end
 function Attune_GroupVisible(a)
 	if a == nil then return true end
 	local key = Attune_GroupKey(a.GROUP)
-	if (a.CLASS ~= nil and a.CLASS ~= "") or (type(key) == "string" and key:sub(1, 6) == "CLASS_") then
+	if type(key) == "string" and key:sub(1, 6) == "CLASS_" then
+		return Attune_CategoryShown("CLASSES")
+	end
+	-- Dungeon Set Upgrade is per class too, but it has its own checkbox.
+	if key ~= "DUNGEONSET" and a.CLASS ~= nil and a.CLASS ~= "" then
 		return Attune_CategoryShown("CLASSES")
 	end
 	return Attune_CategoryShown(key)
@@ -4344,13 +4420,14 @@ function Attune_IsSkipped(attuneId)
 end
 
 -- True when this character has finished the attune, or done a step besides the level gate.
+-- Gold in the bags, or something the character can own beforehand, is not a start either.
 function Attune_AttuneAlreadyStarted(toon, attuneId)
 	if toon == nil then return false end
 	if toon.attuned and (toon.attuned[attuneId] or 0) >= 100 then return true end
 	local chain = Attune_Data.stepsByAttune and Attune_Data.stepsByAttune[attuneId]
 	if chain == nil or toon.done == nil then return false end
 	for _, s in ipairs(chain) do
-		if s.TYPE ~= "Level" and s.TYPE ~= "Spacer" and not s.FOLLOW and toon.done[attuneId .. "-" .. s.ID] then
+		if s.TYPE ~= "Level" and s.TYPE ~= "Spacer" and Attune_StepProvesEarlier(s) and not s.FOLLOW and toon.done[attuneId .. "-" .. s.ID] then
 			return true
 		end
 	end
@@ -6564,6 +6641,31 @@ function Attune_FollowSatisfied(attuneId, followId, done)
 	return done[attuneId .. "-" .. followId] and true or false
 end
 
+-- For "which step is next": a done step opens the steps under it.
+-- Gold and ANYTIME steps can be done before the chain reaches them (see Attune_StepProvesEarlier),
+-- so they only open the steps under them once their own FOLLOWS are open too.
+-- Without this, owning the belt and gloves would mark the hand-in quest as the next step.
+function Attune_FollowOpens(attuneId, followId, done, depth)
+	if done == nil or not done[attuneId .. "-" .. followId] then return false end
+	local s = Attune_FindStep(attuneId, followId)
+	if s == nil or Attune_StepProvesEarlier(s) then return true end
+	local follows = s.FOLLOWS
+	if follows == nil or follows == "0" or follows == 0 then return true end
+	depth = (depth or 0) + 1
+	if depth > 20 then return true end
+	follows = tostring(follows)
+	if string.find(follows, "|", 1, true) then
+		for _, id in pairs(Attune_split(follows, "|")) do
+			if Attune_FollowOpens(attuneId, id, done, depth) then return true end
+		end
+		return false
+	end
+	for _, id in pairs(Attune_split(follows, "&")) do
+		if not Attune_FollowOpens(attuneId, id, done, depth) then return false end
+	end
+	return true
+end
+
 function Attune_IsSideStep(attuneId, stepId)
 	local s = Attune_FindStep(attuneId, stepId)
 	return s ~= nil and s.SIDE
@@ -7047,6 +7149,7 @@ local function Attune_StepsShareQuest(a, b)
 end
 
 -- Pick Up and Turn In of the same quest, with every item between them fully collected.
+-- Second return: false when one of those items is ANYTIME, so having them does not show the quest was picked up.
 local function Attune_SplitItemsReady(step)
 	if step.TYPE ~= "Pick Up" and step.TYPE ~= "Turn In" then return false end
 
@@ -7066,12 +7169,19 @@ local function Attune_SplitItemsReady(step)
 	if not hasPickUp or #turnIns == 0 then return false end
 
 	local items, seen = {}, {}
+	local goldShort = false
+	local provesPickUp = true
 	local function walk(id)
 		if id == nil or id == "" or id == "0" or seen[id] or pickUpIds[id] then return end
 		seen[id] = true
 		local s = Attune_FindStep(step.ID_ATTUNE, id)
 		if not s then return end
-		if s.TYPE == "Item" then items[#items + 1] = s end
+		if s.TYPE == "Item" then
+			items[#items + 1] = s
+			if s.ANYTIME then provesPickUp = false end
+		end
+		-- A quest fee counts like an item: the turn-in is not ready without it.
+		if s.TYPE == "Gold" and not Attune_GoldStepMet(s) then goldShort = true end
 		for _, flw in ipairs(Attune_FollowIDs(s.FOLLOWS)) do
 			walk(flw)
 		end
@@ -7081,14 +7191,14 @@ local function Attune_SplitItemsReady(step)
 			walk(flw)
 		end
 	end
-	if #items == 0 then return false end
+	if #items == 0 or goldShort then return false end
 
 	for _, item in ipairs(items) do
 		local need = 1
 		if item.COUNT ~= nil then need = item.COUNT end
 		if Attune_OwnedItemCount(item.ID_WOWHEAD) < need then return false end
 	end
-	return true
+	return true, provesPickUp
 end
 
 local function Attune_QuestCellTone(step)
@@ -7102,7 +7212,9 @@ local function Attune_QuestCellTone(step)
 	-- Completed quests are green on Pick Up, Quest, and Turn In alike.
 	if completed then return "green" end
 	-- Required items are in hand: Pick Up is done, Turn In is ready.
-	if Attune_SplitItemsReady(step) then
+	-- Items that can be owned beforehand only count once the quest is in the log.
+	local ready, provesPickUp = Attune_SplitItemsReady(step)
+	if ready and (provesPickUp or active) then
 		if step.TYPE == "Turn In" then return "yellow" end
 		return "green"
 	end
@@ -7151,6 +7263,116 @@ local function Attune_ItemCellTone(step, countNeeded)
 	return "grey"
 end
 
+-------------------------------------------------------------------------
+-- Gold steps: a quest fee or a vendor price.
+-- ID_WOWHEAD is the amount in copper. STEP is a short note under the amount.
+-- PAYS is the item the gold buys, when it buys one.
+-- {..., TYPE="Gold", STEP=AttuneLang["Gold_VendorPrice"], ID_WOWHEAD="400000", PAYS="21939", ...}
+-- Globals: this file is already at Lua's 200-local limit.
+-------------------------------------------------------------------------
+
+function Attune_GoldStepAmount(step)
+	return tonumber(step and step.ID_WOWHEAD) or 0
+end
+
+-- "20g 50s", with coin icons when the client can draw them.
+function Attune_GoldText(copper)
+	copper = math.floor(tonumber(copper) or 0)
+	if GetCoinTextureString then return GetCoinTextureString(copper) end
+	local gold = math.floor(copper / 10000)
+	local silver = math.floor((copper % 10000) / 100)
+	local text = gold .. "g"
+	if silver > 0 then text = text .. " " .. silver .. "s" end
+	return text
+end
+
+-- The gold is spent: the purchase is in the bags, or a quest it leads into is complete.
+function Attune_GoldStepPaid(step)
+	local toon = Attune_DB and Attune_DB.toons and attunelocal_charKey and Attune_DB.toons[attunelocal_charKey]
+	if toon and toon.attuned and (toon.attuned[step.ID_ATTUNE] or 0) >= 100 then return true end
+	if step.PAYS ~= nil and Attune_OwnedItemCount(step.PAYS) >= 1 then return true end
+	return Attune_ItemQuestCompleted(step)
+end
+
+-- Paid, or enough gold in the bags right now.
+function Attune_GoldStepMet(step)
+	if Attune_GoldStepPaid(step) then return true end
+	local have = GetMoney and GetMoney() or 0
+	return have >= Attune_GoldStepAmount(step)
+end
+
+-- Green when met. Otherwise nil, so the step is highlighted like any other current step.
+function Attune_GoldCellTone(step)
+	if Attune_GoldStepMet(step) then return "green" end
+	return nil
+end
+
+-- Gold comes and goes, so these steps are set and cleared without a chat line.
+function Attune_ScanGoldSteps()
+	local golds = Attune_Data and Attune_Data.stepsByType and Attune_Data.stepsByType["Gold"]
+	if golds == nil or Attune_DB == nil or Attune_DB.toons == nil or attunelocal_charKey == nil then return false end
+	local toon = Attune_DB.toons[attunelocal_charKey]
+	if toon == nil or toon.done == nil then return false end
+	local faction = UnitFactionGroup("player")
+	local changed = false
+	for _, s in ipairs(golds) do
+		local a = Attune_Data.attuneById and Attune_Data.attuneById[s.ID_ATTUNE]
+		if a and showPatchStep(s) and (a.DEPRECATED == nil or Attune_DB.showDeprecatedAttunes)
+			and (a.FACTION == faction or a.FACTION == "Both") and Attune_MayRecordAttuneProgress(toon, a.ID) then
+			local key = s.ID_ATTUNE .. "-" .. s.ID
+			local met = Attune_GoldStepMet(s)
+			if (met and toon.done[key] == nil) or (not met and toon.done[key] ~= nil) then
+				toon.done[key] = met and 1 or nil
+				if toon.attuned == nil or (toon.attuned[a.ID] or 0) < 100 then
+					Attune_RecountAttune(a.ID)
+				end
+				changed = true
+			end
+		end
+	end
+	if changed then
+		Attune_CheckIsNext(attunelocal_charKey)
+		Attune_ForceAttuneTabRefresh()
+	end
+	return changed
+end
+
+-- Money events arrive in bursts (loot, vendor, mail). One scan a second is enough.
+function Attune_QueueGoldScan()
+	if Attune_GoldScanQueued then return end
+	if not (C_Timer and C_Timer.After) then
+		Attune_ScanGoldSteps()
+		return
+	end
+	Attune_GoldScanQueued = true
+	C_Timer.After(1, function()
+		Attune_GoldScanQueued = false
+		Attune_ScanGoldSteps()
+	end)
+end
+
+function Attune_ShowGoldTooltip(step, fnode)
+	local amount = Attune_GoldStepAmount(step)
+	GameTooltip:SetOwner(fnode, "ANCHOR_NONE")
+	GameTooltip:SetPoint("TOPLEFT", fnode, "TOPRIGHT", 10, 0)
+	GameTooltip:SetText(AttuneLang["Gold_Required"] .. ": " .. Attune_GoldText(amount))
+	local note = step.STEP or ""
+	if step.PAYS ~= nil then
+		local item = AttuneLang["I_" .. step.PAYS]
+		if note ~= "" then note = note .. ": " end
+		note = note .. item
+	end
+	if note ~= "" then GameTooltip:AddLine(note, 0.5, 0.5, 0.5, 1) end
+	if Attune_GoldStepPaid(step) then
+		GameTooltip:AddLine(AttuneLang["Gold_Paid"], 0.373, 0.729, 0.275, 1)
+	else
+		local have = GetMoney and GetMoney() or 0
+		local r, g, b = 1, 0.055, 0.075
+		if have >= amount then r, g, b = 0.373, 0.729, 0.275 end
+		GameTooltip:AddLine(AttuneLang["Gold_YouHave"] .. ": " .. Attune_GoldText(have), r, g, b, 1)
+	end
+end
+
 local function Attune_CellTone(step)
 	if step.TYPE == "Quest" or step.TYPE == "Pick Up" or step.TYPE == "Turn In" then
 		return Attune_QuestCellTone(step)
@@ -7158,6 +7380,8 @@ local function Attune_CellTone(step)
 		local countNeeded = 1
 		if step.COUNT ~= nil then countNeeded = step.COUNT end
 		return Attune_ItemCellTone(step, countNeeded)
+	elseif step.TYPE == "Gold" then
+		return Attune_GoldCellTone(step)
 	end
 	return nil
 end
@@ -7429,6 +7653,10 @@ function Attune_CreateNode(step, parent, posX, posY)
 			GameTooltip:SetPoint("TOPLEFT", fnode,"TOPRIGHT", 10, 0)
 			GameTooltip:SetText(AttuneLang["Minimum Level"])
 
+		elseif step.TYPE == "Gold" then
+			attunelocal_frame:SetStatusText(Attune_NextStepLabel(step))
+			Attune_ShowGoldTooltip(step, fnode)
+
 		elseif step.TYPE == "Rep" then
 			GameTooltip:SetOwner(fnode,"ANCHOR_NONE")
 			GameTooltip:SetPoint("TOPLEFT", fnode,"TOPRIGHT", 10, 0)
@@ -7620,6 +7848,8 @@ function Attune_CreateNode(step, parent, posX, posY)
 			tone = Attune_QuestCellTone(step)
 		elseif step.TYPE == "Item" then
 			tone = Attune_ItemCellTone(step, countNeeded)
+		elseif step.TYPE == "Gold" then
+			tone = Attune_GoldCellTone(step)
 		end
 		if not tracksProgress then
 			fnode:SetBackdropColor(0.1, 0.1, 0.1, 0.5) -- gray; not this class
@@ -7747,6 +7977,8 @@ function Attune_CreateNode(step, parent, posX, posY)
 				local value = Attune_StatDisplayValue(step)
 				if goal > 0 and value > goal then value = goal end
 				ftitle:SetText(value .. "/" .. goal)
+			elseif step.TYPE == "Gold" then
+				ftitle:SetText(Attune_GoldText(Attune_GoldStepAmount(step)))
 			else
 				ftitle:SetText(step.STEP)
 			end
@@ -7766,6 +7998,11 @@ function Attune_CreateNode(step, parent, posX, posY)
 				type = "|cffffd100"..(AttuneLang["Inside"] or "Inside").."|r"
 				if step.LOCATION ~= "" then type = type .. "|c60808080 ".. AttuneLang["in"].." "..AttuneLang[step.LOCATION].."|r" end
 			elseif step.TYPE == "Level" then type = "|cffffd100"..AttuneLang["Required level"].."|r"
+			-- The note (quest fee, vendor price) says what the gold is for.
+			elseif step.TYPE == "Gold" then
+				if step.STEP ~= nil and step.STEP ~= "" then type = "|cffffd100"..step.STEP.."|r" end
+			-- GATE marks an earlier part of the same chain.
+			elseif step.TYPE == "Attune" and step.GATE then type = "|c60808080"..AttuneLang["Previous part"].."|r"
 			elseif step.TYPE == "Attune" then type = "|c60808080"..AttuneLang["Attunement or key"].."|r"
 			elseif step.TYPE == "Rep" then type = "|cffffd100"..AttuneLang["Reputation"].."|r"
 			elseif step.TYPE == "Stat" or step.TYPE == "Prof" then type = "|cffffd100"..(step.STEP or "").."|r"
@@ -10031,7 +10268,7 @@ function Attune_HandleRequestResults(response)
 		if tag == 'SILENTDONE' then 
 			--print("Received ".. data[3] .. " from " .. player.name)
 			local s = Attune_Data.stepsByKey and Attune_Data.stepsByKey[data[3]]
-			if s and Attune_StepShownForRace(s, player.race) then
+			if s and Attune_StepProvesEarlier(s) and Attune_StepShownForRace(s, player.race) then
 				-- recurse into earlier steps to mark them as done too
 				local senderRace = player.race
 				C_Timer.After(0.01, function() Attune_recursePreviousSteps(name, s.ID_ATTUNE, s.FOLLOWS, senderRace) end)
@@ -12987,6 +13224,9 @@ function Attune_NextStepLabel(step)
 		local value = Attune_StatDisplayValue(step)
 		if goal > 0 and value > goal then value = goal end
 		label = (step.STEP or "") .. " " .. value .. "/" .. goal
+	elseif step.TYPE == "Gold" then
+		label = Attune_GoldText(Attune_GoldStepAmount(step))
+		if step.STEP ~= nil and step.STEP ~= "" then label = label .. " " .. step.STEP end
 	else
 		label = step.STEP
 	end
@@ -13005,12 +13245,12 @@ function Attune_NextStepIsCurrent(step, done)
 	local ids = Attune_split(follows, followOR and "|" or "&")
 	if followOR then
 		for _, id in pairs(ids) do
-			if done[step.ID_ATTUNE .. "-" .. id] then return true end
+			if Attune_FollowOpens(step.ID_ATTUNE, id, done) then return true end
 		end
 		return false
 	end
 	for _, id in pairs(ids) do
-		if not done[step.ID_ATTUNE .. "-" .. id] then return false end
+		if not Attune_FollowOpens(step.ID_ATTUNE, id, done) then return false end
 	end
 	return true
 end
@@ -13057,6 +13297,7 @@ function Attune_NextFrameCollect()
 			and not Attune_IsSkipped(a.ID)
 			and Attune_MayRecordAttuneProgress(toon, a.ID)
 			and (toon.attuned == nil or (toon.attuned[a.ID] or 0) < 100)
+			and not Attune_WaitsOnEarlierPart(a.ID, toon.done)
 		then
 			local chain = Attune_Data.stepsByAttune and Attune_Data.stepsByAttune[a.ID]
 			if chain then

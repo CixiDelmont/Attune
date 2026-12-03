@@ -3729,7 +3729,7 @@ do
 
 	-- ID, level, kills, times camped, skill, quests, honor kills, dungeons
 	addTier("500", 20, 750, 10, 100, 100, 5, 5)
-	addTier("510", 40, 3000, 25, 214, 300, 50, 15)
+	addTier("510", 40, 3000, 25, 200, 300, 50, 15)
 	addTier("520", 60, 7500, 60, 300, 600, 500, 50)
 end
 
