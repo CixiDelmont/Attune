@@ -1109,24 +1109,24 @@ local attune_options = {
 					order = 21,
 				},
 ]]--
-				showList = {
-					type = "toggle",
-					name = AttuneLang["ShowGuildies_TEXT"],
-					desc = AttuneLang["ShowGuildies_DESC"],
-					get = function(info) return Attune_DB.showList end,
-					set = function(info, val) Attune_DB.showList = val end,
-					width = 2.8,
-					order = 23,
-				},
-				maxListSize = {
-					type = "input",
-					name = "",
-					desc = "",
-					get = function(info) return Attune_DB.maxListSize end,
-					set = function(info, val) Attune_DB.maxListSize = val end,
-					width = 0.5,
-					order = 24,
-				},
+				-- showList = {
+				-- 	type = "toggle",
+				-- 	name = AttuneLang["ShowGuildies_TEXT"],
+				-- 	desc = AttuneLang["ShowGuildies_DESC"],
+				-- 	get = function(info) return Attune_DB.showList end,
+				-- 	set = function(info, val) Attune_DB.showList = val end,
+				-- 	width = 2.8,
+				-- 	order = 23,
+				-- },
+				-- maxListSize = {
+				-- 	type = "input",
+				-- 	name = "",
+				-- 	desc = "",
+				-- 	get = function(info) return Attune_DB.maxListSize end,
+				-- 	set = function(info, val) Attune_DB.maxListSize = val end,
+				-- 	width = 0.5,
+				-- 	order = 24,
+				-- },
 				spacerDelete = {
 					type = "description",
 					name = " ",
@@ -7288,6 +7288,8 @@ function Attune_CreateNode(step, parent, posX, posY)
 		insets = { left = 3, right = 3, top = 3, bottom = 3 }
 	}
 
+	-- Guild-member and alt lists for step tooltips and count badges.
+	--[[
 	local countSameStep = 0
 	local countCompleted = 0
 	local listSameStep = ""
@@ -7369,6 +7371,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			listCompleted = "\n\n|cff00ff00"..AttuneLang["Attuned guild members"]..":|r" .. listCompleted
 		end
 	end
+	]]
 
 
 
@@ -7419,7 +7422,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			GameTooltip:SetOwner(fnode,"ANCHOR_NONE")
 			GameTooltip:SetPoint("TOPLEFT", fnode,"TOPRIGHT", 10, 0)
 			GameTooltip:SetText(AttuneLang["AttuneColors"])
-			if listCompleted ~= "" and Attune_DB.showList then GameTooltip:AddLine(listCompleted, 1, 1, 1, 1) end
+			-- if listCompleted ~= "" and Attune_DB.showList then GameTooltip:AddLine(listCompleted, 1, 1, 1, 1) end
 
 		elseif step.TYPE == "Level" then
 			GameTooltip:SetOwner(fnode,"ANCHOR_NONE")
@@ -7542,7 +7545,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			end
 		end
 
-		if listSameStep ~= "" and Attune_DB.showList then GameTooltip:AddLine(listSameStep, 1, 1, 1, 1) end
+		-- if listSameStep ~= "" and Attune_DB.showList then GameTooltip:AddLine(listSameStep, 1, 1, 1, 1) end
 		local markerKind = Attune_StepMarker(step)
 		if markerKind == "dungeon" then
 			local dr, dg, db = 0.65, 0.85, 1
@@ -7786,6 +7789,8 @@ function Attune_CreateNode(step, parent, posX, posY)
 		end
 
 
+		-- Guild-member count badges on steps (same step, or completed on the End node).
+		--[[
 		if (countSameStep > 0 or countCompleted > 0) and not step.SIDE then
 
 			--notification text
@@ -7825,6 +7830,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			notif:Disable()
 			notif:Show()
 		end
+		]]
 
 	else
 		--make spacer transparent
