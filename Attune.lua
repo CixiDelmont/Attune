@@ -12,6 +12,8 @@
 --   - Added the Dungeon Set Upgrade category
 --   - For eah class, horde and alliance, the Tier 0.5 (Dungeon Set 2) chain
 --   - The dungeon set upgrade are split into four parts for each class: bracers, belt/gloves, boots/legs/shoulder, helm/chest
+--   - Ctrl-clicking a reward shows it in the dressing room 
+--   - shift-clicking a reward links it in chat
 --
 -- 16001-49
 --   - Reworked the guild completion announcements to be user submitted
@@ -12023,6 +12025,45 @@ function rewardUi.Attune_SetSpellFrame(row, show)
 	row.spellFrame:Show()
 end
 
+-- Same modified clicks as an item step: Ctrl dresses the item, Shift links it.
+function rewardUi.Attune_ClickReward(row)
+	if not row then return end
+	if row.itemID then
+		local _, link = GetItemInfo(row.itemID)
+		if link then
+			HandleModifiedItemClick(link)
+		elseif C_Item and C_Item.RequestLoadItemDataByID then
+			pcall(C_Item.RequestLoadItemDataByID, row.itemID)
+		end
+		return
+	end
+	if not row.spellID or not IsModifiedClick("CHATLINK") then return end
+	local link
+	if C_Spell and C_Spell.GetSpellLink then
+		local ok, spellLink = pcall(C_Spell.GetSpellLink, row.spellID)
+		if ok and type(spellLink) == "string" and spellLink ~= "" then link = spellLink end
+	end
+	if not link and GetSpellLink then
+		local ok, spellLink = pcall(GetSpellLink, row.spellID)
+		if ok and type(spellLink) == "string" and spellLink ~= "" then link = spellLink end
+	end
+	if not link then
+		local name = spellReward.Resolve(row.spellID)
+		if type(name) == "string" and name ~= "" then
+			link = "|cff71d5ff|Hspell:" .. row.spellID .. "|h[" .. name .. "]|h|r"
+		end
+	end
+	if link then
+		if ChatFrameUtil and ChatFrameUtil.InsertLink then
+			ChatFrameUtil.InsertLink(link)
+		elseif ChatEdit_InsertLink then
+			ChatEdit_InsertLink(link)
+		end
+	elseif C_Spell and C_Spell.RequestLoadSpellData then
+		pcall(C_Spell.RequestLoadSpellData, row.spellID)
+	end
+end
+
 function rewardUi.Attune_CreateRewardRow(parent)
 	local row = CreateFrame("Button", nil, parent)
 	row:SetHeight(36)
@@ -12048,6 +12089,10 @@ function rewardUi.Attune_CreateRewardRow(parent)
 	end)
 	row:SetScript("OnLeave", function()
 		GameTooltip:Hide()
+	end)
+	row:RegisterForClicks("LeftButtonUp")
+	row:SetScript("OnClick", function(self)
+		rewardUi.Attune_ClickReward(self)
 	end)
 	return row
 end
@@ -12623,6 +12668,10 @@ function rewardUi.Attune_DetailRewardRow(parent)
 		end
 	end)
 	row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	row:RegisterForClicks("LeftButtonUp")
+	row:SetScript("OnClick", function(self)
+		rewardUi.Attune_ClickReward(self)
+	end)
 	return row
 end
 
