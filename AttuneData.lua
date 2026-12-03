@@ -1589,13 +1589,13 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="310",ID="780",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="796&696&596&396&296&196&830&820&810&1120",STAGE="130"},
 
 --vForever dungeon attune 320
-	-- Columns L→R: 2398→2240 Dwarves | 1139 Tablets | 2500→17 Fungus | 720→722 Hope/Amulet | 2418 Stones | 1360 Treasures | 709 Solution
+	-- Columns L→R: 2398→2240 Dwarves | 2500→17 Fungus | 720→762→1139 Tablets | 2418 Stones | (gap) | 1360 Treasures | 709 Solution
+	-- The Lost Tablets of Will requires 720→721→722→723→724→725→726→762.
 	-- Row 30 is only Dentrium ‖ An'Alleum. Other chains skip this row.
 	-- SIDE (beside End): 2198 The Shattered Necklace (Inside), 2278 The Platinum Discs (Inside)
 	{ID_ATTUNE="320",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 30",LOCATION="",ID_WOWHEAD="30",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	-- STAGE 20
 	{ID_ATTUNE="320",ID="720",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="2398",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER='dungeon'}, -- quest: The Lost Dwarves
-	{ID_ATTUNE="320",ID="620",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="1139",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: The Lost Tablets of Will
 	{ID_ATTUNE="320",ID="520",TYPE="Quest",STEP="",LOCATION=AttuneLang["Loch Modan"],ID_WOWHEAD="2500",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Badlands Reagent Run (prereq)
 	{ID_ATTUNE="320",ID="420",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="720",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: A Sign of Hope (prereq)
 	{ID_ATTUNE="320",ID="320",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="2418",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Power Stones
@@ -1609,7 +1609,6 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="320",ID="330",TYPE="Item",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="8009",ICON="Interface\\Icons\\inv_misc_gem_diamond_01",FOLLOWS="320",STAGE="30",COUNT=8}, -- item: Dentrium Power Stone
 	-- STAGE 40
 	{ID_ATTUNE="320",ID="730",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2240",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="720",STAGE="40",MARKER="dungeon"}, -- quest: The Hidden Chamber
-	{ID_ATTUNE="320",ID="630",TYPE="Item",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="5824",ICON="Interface\\Icons\\inv_misc_rune_01",FOLLOWS="620",STAGE="40",MARKER="dungeon"}, -- item: Tablet of Will
 	{ID_ATTUNE="320",ID="530",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Loch Modan"],ID_WOWHEAD="17",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="520",STAGE="40",MARKER="dungeon"}, -- quest: Uldaman Reagent Run
 	{ID_ATTUNE="320",ID="430",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="721",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="420",STAGE="40",MARKER="dungeon"}, -- quest: A Sign of Hope
 	{ID_ATTUNE="320",ID="350",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="2418",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="340&330",STAGE="40"}, -- quest: Power Stones
@@ -1619,7 +1618,6 @@ Attune_Data.steps = 	{
 	
 	-- STAGE 50
 	{ID_ATTUNE="320",ID="740",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="730",STAGE="50"},
-	{ID_ATTUNE="320",ID="640",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="1139",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="630",STAGE="50",MARKER="dungeon"}, -- quest: The Lost Tablets of Will
 	{ID_ATTUNE="320",ID="540",TYPE="Item",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="8047",ICON="Interface\\Icons\\inv_mushroom_01",FOLLOWS="530",STAGE="50",COUNT=12,MARKER="dungeon"}, -- item: Magenta Fungus Cap
 	{ID_ATTUNE="320",ID="440",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="722",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="430",STAGE="50",MARKER="dungeon"}, -- quest: Amulet of Secrets
 	{ID_ATTUNE="320",ID="360",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="350",STAGE="50"},
@@ -1629,7 +1627,6 @@ Attune_Data.steps = 	{
 	
 	-- STAGE 60
 	{ID_ATTUNE="320",ID="750",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="740",STAGE="60"},
-	{ID_ATTUNE="320",ID="650",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="640",STAGE="60"},
 	{ID_ATTUNE="320",ID="550",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Loch Modan"],ID_WOWHEAD="17",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="540",STAGE="60",MARKER="dungeon"}, -- quest: Uldaman Reagent Run
 	{ID_ATTUNE="320",ID="450",TYPE="Item",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="4635",ICON="Interface\\Icons\\inv_jewelry_amulet_03",FOLLOWS="440",STAGE="60",MARKER="dungeon"}, -- item: Hammertoe's Amulet
 	{ID_ATTUNE="320",ID="370",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="360",STAGE="60"},
@@ -1639,18 +1636,83 @@ Attune_Data.steps = 	{
 	
 	-- STAGE 70
 	{ID_ATTUNE="320",ID="760",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="750",STAGE="70"},
-	{ID_ATTUNE="320",ID="660",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="650",STAGE="70"},
 	{ID_ATTUNE="320",ID="560",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="550",STAGE="70"},
 	{ID_ATTUNE="320",ID="460",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="722",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="450",STAGE="70",MARKER="dungeon"}, -- quest: Amulet of Secrets
 	{ID_ATTUNE="320",ID="380",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="370",STAGE="70"},
     {ID_ATTUNE="320",ID="262",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="70"},
 	{ID_ATTUNE="320",ID="260",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="250",STAGE="70"},
 	{ID_ATTUNE="320",ID="160",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="150",STAGE="70"},
-	
+
+	-- 720→762, then The Lost Tablets of Will. Other columns drop beside that chain.
+	-- STAGE 80
+	{ID_ATTUNE="320",ID="1600",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="760",STAGE="80"},
+	{ID_ATTUNE="320",ID="1590",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="560",STAGE="80"},
+	{ID_ATTUNE="320",ID="1390",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="723",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="460",STAGE="80",MARKER="dungeon"}, -- quest: Prospect of Faith (Hammertoe Grez)
+	{ID_ATTUNE="320",ID="1340",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="380",STAGE="80"},
+	{ID_ATTUNE="320",ID="1330",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="80"},
+	{ID_ATTUNE="320",ID="1320",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="260",STAGE="80"},
+	{ID_ATTUNE="320",ID="1310",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="160",STAGE="80"},
+	-- STAGE 90
+	{ID_ATTUNE="320",ID="1580",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1600",STAGE="90"},
+	{ID_ATTUNE="320",ID="1570",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1590",STAGE="90"},
+	{ID_ATTUNE="320",ID="1380",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="724",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1390",STAGE="90"}, -- quest: Prospect of Faith
+	{ID_ATTUNE="320",ID="1300",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1340",STAGE="90"},
+	{ID_ATTUNE="320",ID="1290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="90"},
+	{ID_ATTUNE="320",ID="1280",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1320",STAGE="90"},
+	{ID_ATTUNE="320",ID="1270",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1310",STAGE="90"},
+	-- STAGE 100
+	{ID_ATTUNE="320",ID="1560",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1580",STAGE="100"},
+	{ID_ATTUNE="320",ID="1550",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1570",STAGE="100"},
+	{ID_ATTUNE="320",ID="1370",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="725",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1380",STAGE="100"}, -- quest: Passing Word of a Threat
+	{ID_ATTUNE="320",ID="1260",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1300",STAGE="100"},
+	{ID_ATTUNE="320",ID="1250",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="100"},
+	{ID_ATTUNE="320",ID="1240",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1280",STAGE="100"},
+	{ID_ATTUNE="320",ID="1230",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1270",STAGE="100"},
+	-- STAGE 110
+	{ID_ATTUNE="320",ID="1540",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1560",STAGE="110"},
+	{ID_ATTUNE="320",ID="1530",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1550",STAGE="110"},
+	{ID_ATTUNE="320",ID="1360",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="726",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1370",STAGE="110"}, -- quest: Passing Word of a Threat
+	{ID_ATTUNE="320",ID="1220",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1260",STAGE="110"},
+	{ID_ATTUNE="320",ID="1210",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="110"},
+	{ID_ATTUNE="320",ID="1200",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1240",STAGE="110"},
+	{ID_ATTUNE="320",ID="1190",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1230",STAGE="110"},
+	-- STAGE 120
+	{ID_ATTUNE="320",ID="1520",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1540",STAGE="120"},
+	{ID_ATTUNE="320",ID="1515",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1530",STAGE="120"},
+	{ID_ATTUNE="320",ID="1350",TYPE="Quest",STEP="",LOCATION=AttuneLang["Searing Gorge"],ID_WOWHEAD="762",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1360",STAGE="120"}, -- quest: An Ambassador of Evil
+	{ID_ATTUNE="320",ID="1180",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1220",STAGE="120"},
+	{ID_ATTUNE="320",ID="1170",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="120"},
+	{ID_ATTUNE="320",ID="1160",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1200",STAGE="120"},
+	{ID_ATTUNE="320",ID="1150",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1190",STAGE="120"},
+	-- STAGE 130
+	{ID_ATTUNE="320",ID="1140",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1520",STAGE="130"},
+	{ID_ATTUNE="320",ID="1130",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1515",STAGE="130"},
+	{ID_ATTUNE="320",ID="620",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="1139",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1350",STAGE="130",MARKER="dungeon"}, -- quest: The Lost Tablets of Will
+	{ID_ATTUNE="320",ID="610",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1180",STAGE="130"},
+	{ID_ATTUNE="320",ID="600",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="130"},
+	{ID_ATTUNE="320",ID="590",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1160",STAGE="130"},
+	{ID_ATTUNE="320",ID="580",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1150",STAGE="130"},
+	-- STAGE 140
+	{ID_ATTUNE="320",ID="1120",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1140",STAGE="140"},
+	{ID_ATTUNE="320",ID="1110",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1130",STAGE="140"},
+	{ID_ATTUNE="320",ID="630",TYPE="Item",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="5824",ICON="Interface\\Icons\\inv_misc_rune_01",FOLLOWS="620",STAGE="140",MARKER="dungeon"}, -- item: Tablet of Will
+	{ID_ATTUNE="320",ID="500",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="610",STAGE="140"},
+	{ID_ATTUNE="320",ID="490",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="140"},
+	{ID_ATTUNE="320",ID="480",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="590",STAGE="140"},
+	{ID_ATTUNE="320",ID="470",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="580",STAGE="140"},
+	-- STAGE 150
+	{ID_ATTUNE="320",ID="1100",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1120",STAGE="150"},
+	{ID_ATTUNE="320",ID="1090",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="1110",STAGE="150"},
+	{ID_ATTUNE="320",ID="640",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="1139",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="630",STAGE="150",MARKER="dungeon"}, -- quest: The Lost Tablets of Will
+	{ID_ATTUNE="320",ID="410",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="500",STAGE="150"},
+	{ID_ATTUNE="320",ID="400",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="150"},
+	{ID_ATTUNE="320",ID="390",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="480",STAGE="150"},
+	{ID_ATTUNE="320",ID="385",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="470",STAGE="150"},
+
 	-- SIDE reminders (inside dungeon) — left of End
 	{ID_ATTUNE="320",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2198",ICON="Interface\\Icons\\inv_jewelry_necklace_02",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: The Shattered Necklace (Inside)
 	{ID_ATTUNE="320",ID="800",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2278",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: The Platinum Discs (Inside)
-	{ID_ATTUNE="320",ID="780",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="760&660&560&460&380&260&160&810&800",STAGE="80"},
+	{ID_ATTUNE="320",ID="780",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1100&1090&640&410&390&385&810&800",STAGE="160"},
 	{ID_ATTUNE="320",ID="790",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2279",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="800",STAGE="70",FOLLOW=true}, -- quest: The Platinum Discs (Inside)
 	{ID_ATTUNE="320",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="2199",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="810",STAGE="90",FOLLOW=true}, -- quest: Lore for a Price
 	{ID_ATTUNE="320",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Uldaman"],ID_WOWHEAD="2200",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="100",FOLLOW=true,MARKER="dungeon"}, -- quest: Back to Uldaman
@@ -1664,11 +1726,6 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="320",ID="1420",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tanaris"],ID_WOWHEAD="2954",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1430",STAGE="180",FOLLOW=true}, -- quest: The Stone Watcher
 	{ID_ATTUNE="320",ID="1410",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="2977",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1420",STAGE="190",FOLLOW=true}, -- quest: Return to Ironforge
 	{ID_ATTUNE="320",ID="1400",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="2964",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1410",STAGE="200",FOLLOW=true}, -- quest: A Future Task
-	{ID_ATTUNE="320",ID="1390",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="723",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="460",STAGE="210",FOLLOW=true}, -- quest: Prospect of Faith (Hammertoe Grez)
-	{ID_ATTUNE="320",ID="1380",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="724",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1390",STAGE="220",FOLLOW=true}, -- quest: Prospect of Faith
-	{ID_ATTUNE="320",ID="1370",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="725",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1380",STAGE="230",FOLLOW=true}, -- quest: Passing Word of a Threat
-	{ID_ATTUNE="320",ID="1360",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="726",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1370",STAGE="240",FOLLOW=true}, -- quest: Passing Word of a Threat
-	{ID_ATTUNE="320",ID="1350",TYPE="Quest",STEP="",LOCATION=AttuneLang["Searing Gorge"],ID_WOWHEAD="762",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1360",STAGE="250",FOLLOW=true}, -- quest: An Ambassador of Evil
 
 --vForever dungeon attune 330
 	-- Columns L→R: 2342 Treasures | 2258→2202 Fungus | 2418 Stones | 2283 Necklace | 709 Tablet
@@ -3349,23 +3406,30 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="296",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="94974",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="790",STAGE="190",FOLLOW=true}, -- quest: Key Ingredients
 
 	-- Alcaz Prison (Alliance).
-	-- Our Man in Theramore → Watch Yer Back → The Return of the King? → A Bit of Wet Work.
+	-- Our Man in Theramore → Watch Yer Back → The Return of the King? → The Secret Prison → Somber News.
+	-- A Bit of Wet Work also follows The Return of the King?.
 	-- The Dragon's Journal stands alone.
-	-- SIDE: The Man in the Iron Chains (first quest picked up inside).
+	-- SIDE: The Man in the Iron Chains and More Valuable Than Gold (picked up inside).
 	{ID_ATTUNE="355",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 46",LOCATION="",ID_WOWHEAD="46",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	{ID_ATTUNE="355",ID="920",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="95194",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Our Man in Theramore
-	{ID_ATTUNE="355",ID="910",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="95196",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="920",STAGE="30"}, -- quest: Watch Yer Back
-	{ID_ATTUNE="355",ID="900",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="95198",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="910",STAGE="40"}, -- quest: The Return of the King?
-	{ID_ATTUNE="355",ID="890",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="96381",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="900",STAGE="50",MARKER="dungeon"}, -- quest: A Bit of Wet Work
+	{ID_ATTUNE="355",ID="850",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
 	{ID_ATTUNE="355",ID="720",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="96772",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: The Dragon's Journal
+	{ID_ATTUNE="355",ID="910",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="95196",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="920",STAGE="30"}, -- quest: Watch Yer Back
+	{ID_ATTUNE="355",ID="840",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
 	{ID_ATTUNE="355",ID="710",TYPE="Item",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="276890",ICON="Interface\\Icons\\inv_10_specialization_professionbook_jewelcrafting_color1",FOLLOWS="720",STAGE="30",MARKER="dungeon"}, -- item: Zarla's Journal (Blazeroar)
+	{ID_ATTUNE="355",ID="900",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="95198",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="910",STAGE="40"}, -- quest: The Return of the King?
+	{ID_ATTUNE="355",ID="830",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
 	{ID_ATTUNE="355",ID="700",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="96772",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="710",STAGE="40",MARKER="dungeon"}, -- quest: The Dragon's Journal
+	{ID_ATTUNE="355",ID="895",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="95262",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="900",STAGE="50",MARKER="dungeon"}, -- quest: The Secret Prison
+	{ID_ATTUNE="355",ID="890",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="96381",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="900",STAGE="50",MARKER="dungeon"}, -- quest: A Bit of Wet Work
 	{ID_ATTUNE="355",ID="690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="700",STAGE="50"},
-	{ID_ATTUNE="355",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="96335",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="50",SIDE=true,MARKER="dungeon"}, -- quest: The Man in the Iron Chains (Inside — Mason Connery)
-	{ID_ATTUNE="355",ID="130",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="95263",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="50",SIDE=true,MARKER="dungeon"}, -- quest: Somber News (Inside)
-	{ID_ATTUNE="355",ID="120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="96337",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="50",SIDE=true,MARKER="dungeon"}, -- quest: More Valuable Than Gold (Inside)
-	{ID_ATTUNE="355",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_key_04",FOLLOWS="890&690&140&130&120",STAGE="60"},
-	{ID_ATTUNE="355",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="95264",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="130",STAGE="70",FOLLOW=true}, -- quest: Shaw Needs To Know
+	{ID_ATTUNE="355",ID="130",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="95263",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="895",STAGE="60"}, -- quest: Somber News
+	{ID_ATTUNE="355",ID="125",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="890",STAGE="60"},
+	{ID_ATTUNE="355",ID="115",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="690",STAGE="60"},
+	{ID_ATTUNE="355",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="96335",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Man in the Iron Chains (Inside — Mason Connery)
+	{ID_ATTUNE="355",ID="120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alcaz Prison"],ID_WOWHEAD="96337",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: More Valuable Than Gold (Inside)
+	{ID_ATTUNE="355",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_key_04",FOLLOWS="130&125&115&140&120",STAGE="70"},
+	{ID_ATTUNE="355",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="95264",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="130",STAGE="80",FOLLOW=true}, -- quest: Shaw Needs To Know
 
 	-- Alcaz Prison (Horde). 356, not 360: 360 is Stratholme Alliance.
 	-- The Missing Kor'kron → The Elite of the Elite → Right Place, Wrong Time.
@@ -3665,7 +3729,7 @@ do
 
 	-- ID, level, kills, times camped, skill, quests, honor kills, dungeons
 	addTier("500", 20, 750, 10, 100, 100, 5, 5)
-	addTier("510", 40, 3000, 25, 200, 300, 50, 15)
+	addTier("510", 40, 3000, 25, 214, 300, 50, 15)
 	addTier("520", 60, 7500, 60, 300, 600, 500, 50)
 end
 
@@ -3762,7 +3826,7 @@ Attune_Data.quests = {
 	[5463]={57,5},			[5466]={57,5},			[5515]={55,5},			[5522]={57,1},			[5526]={56,5},			[5529]={55,5},
 	[5531]={57,1},			[4771]={57,5},
 	[5848]={52,5},			[6141]={34,1},			[6521]={28,1},			[6522]={28,1},			[6561]={18,5},
-	[6562]={17,1},			[6563]={17,1},			[6564]={17,1},			[6565]={17,5},			[6626]={28,1},
+	[6562]={17,1},			[6563]={17,1},			[6564]={17,1},			[6565]={17,5},			[6626]={28,5},
 	[6627]={26,1},			[6628]={26,1},			[6921]={21,5},			[6922]={21,5},			[6981]={15,5},			[7028]={41,5},			[7029]={41,5},			[7041]={41,5},
 	[7044]={41,5},			[7046]={41,5},			[7064]={45,5},			[7065]={45,5},			[7066]={39,1},
 	[7067]={39,5},			[7068]={39,1},			[7070]={39,1},			[7441]={54,5},			[7461]={56,5},
@@ -3823,7 +3887,7 @@ Attune_Data.quests = {
 	[93394]={35,1},			[93341]={35,1},			[93594]={35,1},			[93601]={35,1},
 	[93404]={35,5},			[93604]={35,5},
 	-- Alcaz Prison (Alliance)
-	[95194]={48,1},			[95196]={48,1},			[95198]={48,1},			[96381]={48,5},
+	[95194]={48,1},			[95196]={48,1},			[95198]={48,1},			[95262]={48,5},			[96381]={48,5},
 	[96772]={46,5},			[96335]={48,5},
 	-- Alcaz Prison (Horde)
 	[95283]={48,1},			[95284]={48,1},			[95285]={48,1},

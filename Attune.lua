@@ -8,6 +8,11 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-49
+--   - Reworked the guild completion announcements to be user submitted
+--   - Added a setting to not get the announcement toast
+--   - Added missing quests in Alcaz Prison 
+-- 
 -- 16001-48
 --   - Added the Blackmaw Hold missing quests
 --   - Removed a couple quests from Alcaz Prison Horde
@@ -864,12 +869,18 @@ local attune_options = {
 					width = 2.5,
 					order = 8.65,
 				},
-				announceAttuneCompleted = {
+				showCompleteToast = {
 					type = "toggle",
-					name = AttuneLang["AnnounceToGuild_TEXT"],
-					desc = AttuneLang["AnnounceToGuild_DESC"],
-					get = function(info) return Attune_DB.announceAttuneCompleted end,
-					set = function(info, val) Attune_DB.announceAttuneCompleted = val end,
+					name = AttuneLang["ShowCompleteToast_TEXT"],
+					desc = AttuneLang["ShowCompleteToast_DESC"],
+					get = function(info) return Attune_DB.showCompleteToast ~= false end,
+					set = function(info, val)
+						Attune_DB.showCompleteToast = val
+						if val == false then
+							Attune_GuildAnnounceQueue = {}
+							if Attune_HideGuildSendButton then Attune_HideGuildSendButton() end
+						end
+					end,
 					width = 2.5,
 					order = 8.66,
 				},
@@ -1286,7 +1297,7 @@ function Attune:OnEnable()
 	if Attune_DB.showSurveyed == nil then Attune_DB.showSurveyed = false end
 	if Attune_DB.showResponses == nil then Attune_DB.showResponses = true end
 	if Attune_DB.showStepReached == nil then Attune_DB.showStepReached = true end
-	if Attune_DB.announceAttuneCompleted == nil then Attune_DB.announceAttuneCompleted = false end
+	if Attune_DB.showCompleteToast == nil then Attune_DB.showCompleteToast = true end
 	if Attune_DB.showDeprecatedAttunes == nil then Attune_DB.showDeprecatedAttunes = true end
 		
 	
@@ -1934,18 +1945,17 @@ local function Attune_StepIsNext(s)
 	return true
 end
 
--- Midnight blocks addon chat for the whole encounter, not just while
--- InCombatLockdown() is true. A line sent in that window is discarded.
--- C_Timer callbacks are ForceTaint_Strong, and a guild send from one of
--- those callbacks is blocked, so the queue flushes from a frame update.
+-- Forever blocks SendChatMessage from addon code, including the completion
+-- scan and a later click or cast. The toast asks, and Yes is a secure /g
+-- button. That click is the hardware event, and the macro is the client's own send.
 -- The queue is global: this file is already at Lua's 200-local limit.
 Attune_GuildAnnounceQueue = Attune_GuildAnnounceQueue or {}
 Attune_GuildAnnounceDeadline = 0
--- Stays set after Forever blocks one guild send. Later lines are printed locally.
+-- Set when a hardware-event send is blocked. Later lines use the button only,
+-- so a rejected call is not repeated on every click and cast.
 Attune_GuildSendBlocked = false
--- True only while SendChatMessage is on the stack, so some other protected call
--- does not turn guild chat off for the rest of the session.
 Attune_GuildSendAttempt = false
+Attune_GuildMacroBusy = false
 
 local function Attune_RememberGuild()
 	if not GetGuildInfo then return end
@@ -1975,19 +1985,234 @@ local function Attune_ChatLocked()
 	return false
 end
 
-local function Attune_GuildSendOk(msg)
-	if Attune_ChatLocked() or Attune_GuildSendBlocked then return false end
-	if not (C_ChatInfo and C_ChatInfo.SendChatMessage) then return false end
-	-- Call the chat API directly. A local, pcall, or the deprecated
-	-- SendChatMessage wrapper is an insecure caller, so Forever blocks it
-	-- and reports UNKNOWN().
-	-- Classic returns nothing on success. false or a non-zero code means it did not go out.
-	Attune_GuildSendAttempt = true
-	local result = C_ChatInfo.SendChatMessage(msg, "GUILD")
-	Attune_GuildSendAttempt = false
-	if Attune_GuildSendBlocked or result == false then return false end
-	if type(result) == "number" and result ~= 0 then return false end
+-- Slash commands split on newline and semicolon. Names and translations stay
+-- readable; they cannot add a second macro command.
+Attune_GuildMacroLine = function(msg)
+	msg = tostring(msg or "")
+	msg = msg:gsub("|", ""):gsub(";", ","):gsub("[\r\n]", " ")
+	if #msg > 240 then msg = msg:sub(1, 240) end
+	return msg
+end
+
+Attune_ArmGuildMacro = function()
+	local btn = Attune_GuildSendButton
+	local item = Attune_GuildAnnounceQueue and Attune_GuildAnnounceQueue[1]
+	local msg = type(item) == "table" and item.msg or item
+	if btn == nil or msg == nil or msg == "" then return false end
+	if Attune_ChatLocked() then return false end
+	local macro = "/g " .. Attune_GuildMacroLine(msg)
+	if #macro > 255 then macro = macro:sub(1, 255) end
+	btn.attuneCount = 1
+	if btn.attuneMacro == macro then return true end
+	btn:SetAttribute("type", "macro")
+	btn:SetAttribute("macrotext", macro)
+	btn.attuneMacro = macro
 	return true
+end
+
+-- true, false, or nil when Forever hides the answer behind a secret value.
+Attune_GuildKnown = function()
+	Attune_RememberGuild()
+	if attunelocal_myguild ~= "" then return true end
+	if not IsInGuild then return nil end
+	local ok, inGuild = pcall(IsInGuild)
+	if not ok or inGuild == nil then return nil end
+	if issecretvalue and issecretvalue(inGuild) then return nil end
+	if inGuild == true then return true end
+	if inGuild == false then return false end
+	return nil
+end
+
+Attune_GuildToastText = function(key, fallback)
+	local lang = AttuneLang and AttuneLang[key]
+	if lang and lang ~= "" then return lang end
+	return fallback
+end
+
+Attune_StyleToastButton = function(btn)
+	btn:SetHeight(22)
+	btn:SetWidth(72)
+	btn:RegisterForClicks("LeftButtonUp")
+	btn:SetNormalTexture("Interface\\Buttons\\UI-Panel-Button-Up")
+	btn:SetPushedTexture("Interface\\Buttons\\UI-Panel-Button-Down")
+	btn:SetHighlightTexture("Interface\\Buttons\\UI-Panel-Button-Highlight", "ADD")
+	for _, getter in ipairs({ "GetNormalTexture", "GetPushedTexture", "GetHighlightTexture" }) do
+		local texture = btn[getter](btn)
+		if texture and texture.SetTexCoord then
+			texture:SetTexCoord(0, 0.625, 0, 0.6875)
+		end
+	end
+	local label = btn:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+	label:SetPoint("CENTER", 0, 1)
+	label:SetWordWrap(false)
+	btn.attuneLabel = label
+end
+
+Attune_SizeToastButton = function(btn, text)
+	local label = btn and btn.attuneLabel
+	if label == nil then return end
+	label:SetText(text or "")
+	local width = label:GetStringWidth() or 0
+	if width < 16 then width = #tostring(text or "") * 8 end
+	btn:SetWidth(math.max(64, math.min(160, width + 28)))
+end
+
+-- False while a boss lockdown still owns the secure button. The caller keeps
+-- the frame ticking and tries again once combat has lifted.
+Attune_HideGuildSendButton = function()
+	local btn = Attune_GuildSendButton
+	local toast = Attune_GuildToast
+	if InCombatLockdown and InCombatLockdown() then return false end
+	if btn then
+		btn.attuneMacro = nil
+		btn.attuneCount = 0
+		btn.attuneRan = nil
+		btn:SetAttribute("type", nil)
+		btn:SetAttribute("macrotext", "")
+		btn:EnableMouse(false)
+	end
+	if toast then
+		toast.attuneHandled = true
+		if ClearOverrideBindings then ClearOverrideBindings(toast) end
+		toast:Hide()
+		toast.attuneHandled = nil
+	elseif btn then
+		btn:Hide()
+	end
+	return true
+end
+
+Attune_UpdateGuildToast = function()
+	local toast = Attune_GuildToast
+	local item = Attune_GuildAnnounceQueue and Attune_GuildAnnounceQueue[1]
+	if toast == nil or item == nil then return end
+	local name = type(item) == "table" and item.name or ""
+	local title = Attune_GuildToastText("CompleteToast_TITLE", "##NAME## Complete !")
+	toast.attuneTitle:SetText(title:gsub("##NAME##", name))
+	toast.attuneAsk:SetText(Attune_GuildToastText("CompleteToast_ASK", "Tell the guild?"))
+	Attune_SizeToastButton(Attune_GuildSendButton, Attune_GuildToastText("CompleteToast_YES", "Yes"))
+	Attune_SizeToastButton(toast.attuneNo, Attune_GuildToastText("CompleteToast_NO", "No"))
+	local titleW = toast.attuneTitle:GetStringWidth() or 0
+	local askW = toast.attuneAsk:GetStringWidth() or 0
+	local yesW = Attune_GuildSendButton and Attune_GuildSendButton:GetWidth() or 64
+	local noW = toast.attuneNo and toast.attuneNo:GetWidth() or 64
+	toast:SetWidth(math.min(520, math.max(240, titleW + 40, askW + 40, yesW + noW + 52)))
+end
+
+Attune_BindGuildToastEscape = function()
+	local toast = Attune_GuildToast
+	if toast == nil then return end
+	-- UISpecialFrames is the game's Escape list. The override clicks No when it can.
+	if not toast.attuneEscape then
+		toast.attuneEscape = true
+		tinsert(UISpecialFrames, "AttuneGuildToast")
+	end
+	if SetOverrideBindingClick then
+		SetOverrideBindingClick(toast, true, "ESCAPE", "AttuneGuildToastNoButton", "LeftButton")
+	end
+end
+
+-- Drop the attunement currently on the toast. Escape and No both come here.
+-- Escape can arrive twice in one frame: the override click and UISpecialFrames.
+Attune_DeclineGuildToast = function()
+	local now = GetTime and GetTime() or 0
+	if Attune_GuildToastDeclinedAt == now then return end
+	Attune_GuildToastDeclinedAt = now
+	local queue = Attune_GuildAnnounceQueue
+	if queue and #queue > 0 then table.remove(queue, 1) end
+	local btn = Attune_GuildSendButton
+	if btn and not (InCombatLockdown and InCombatLockdown()) then
+		btn.attuneMacro = nil
+		btn.attuneCount = 0
+		btn.attuneRan = nil
+		btn:SetAttribute("type", nil)
+		btn:SetAttribute("macrotext", "")
+	end
+	if queue and #queue > 0 and not Attune_ChatLocked() then
+		Attune_ArmGuildMacro()
+		Attune_UpdateGuildToast()
+		local toast = Attune_GuildToast
+		if toast and not toast:IsShown() then toast:Show() end
+		Attune_BindGuildToastEscape()
+		return
+	end
+	local frame = Attune_GuildAnnounceFrame
+	if Attune_HideGuildSendButton() then
+		if frame then frame:Hide() end
+	elseif frame then
+		frame.wait = 0.5
+		frame:Show()
+	end
+end
+
+Attune_ShowGuildSendButton = function()
+	local toast = Attune_GuildToast
+	local btn = Attune_GuildSendButton
+	if toast == nil or btn == nil or Attune_ChatLocked() then return end
+	if Attune_GuildAnnounceQueue == nil or #Attune_GuildAnnounceQueue == 0 then return end
+	Attune_UpdateGuildToast()
+	btn:EnableMouse(true)
+	btn:Show()
+	if toast.attuneNo then
+		toast.attuneNo:EnableMouse(true)
+		toast.attuneNo:Show()
+	end
+	toast:Show()
+	Attune_BindGuildToastEscape()
+end
+
+Attune_BuildGuildToast = function(yesButton)
+	local toast = CreateFrame("Frame", "AttuneGuildToast", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+	toast:SetSize(280, 100)
+	toast:SetPoint("CENTER", UIParent, "CENTER", 0, 180)
+	toast:SetFrameStrata("FULLSCREEN_DIALOG")
+	toast:SetFrameLevel(100)
+	toast:EnableMouse(true)
+	toast:SetBackdrop({
+		bgFile = "Interface\\ChatFrame\\ChatFrameBackground",
+		edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+		tile = true, tileSize = 16, edgeSize = 16,
+		insets = { left = 4, right = 4, top = 4, bottom = 4 }
+	})
+	toast:SetBackdropColor(0.05, 0.05, 0.07, 0.92)
+	toast:SetBackdropBorderColor(0.85, 0.7, 0.2, 0.95)
+	toast:Hide()
+	toast:SetScript("OnHide", function(self)
+		-- Yes and No hide the frame themselves. Escape hides it through UISpecialFrames.
+		if self.attuneHandled then
+			self.attuneHandled = nil
+			return
+		end
+		Attune_DeclineGuildToast()
+	end)
+
+	local title = toast:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+	title:SetPoint("TOP", 0, -16)
+	title:SetJustifyH("CENTER")
+	title:SetWordWrap(false)
+	title:SetTextColor(1, 0.82, 0)
+	toast.attuneTitle = title
+
+	local ask = toast:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	ask:SetPoint("TOP", title, "BOTTOM", 0, -4)
+	ask:SetJustifyH("CENTER")
+	ask:SetTextColor(1, 1, 1)
+	toast.attuneAsk = ask
+
+	yesButton:SetParent(toast)
+	yesButton:ClearAllPoints()
+	yesButton:SetPoint("BOTTOMRIGHT", toast, "BOTTOM", -8, 14)
+	yesButton:SetFrameLevel(toast:GetFrameLevel() + 2)
+
+	local noButton = CreateFrame("Button", "AttuneGuildToastNoButton", toast)
+	Attune_StyleToastButton(noButton)
+	noButton:SetPoint("BOTTOMLEFT", toast, "BOTTOM", 8, 14)
+	noButton:SetFrameLevel(toast:GetFrameLevel() + 2)
+	noButton:SetScript("OnClick", function()
+		Attune_DeclineGuildToast()
+	end)
+	toast.attuneNo = noButton
+	Attune_GuildToast = toast
 end
 
 Attune_FlushGuildAnnouncements = function(_, elapsed)
@@ -1995,65 +2220,29 @@ Attune_FlushGuildAnnouncements = function(_, elapsed)
 	if frame == nil then return end
 	frame.wait = (frame.wait or 0) - (elapsed or 0)
 	if frame.wait > 0 then return end
-	frame.wait = 0
+	frame.wait = 0.25
 	if #Attune_GuildAnnounceQueue == 0 then
-		-- A thrown send never reaches the line that clears this.
-		Attune_GuildSendAttempt = false
-		frame:Hide()
+		if Attune_HideGuildSendButton() then frame:Hide() else frame.wait = 0.5 end
 		return
 	end
 	if GetTime() > (Attune_GuildAnnounceDeadline or 0) then
 		Attune_GuildAnnounceQueue = {}
-		frame:Hide()
+		if Attune_HideGuildSendButton() then frame:Hide() else frame.wait = 1 end
 		return
 	end
-	-- Guild name is often nil for a few seconds after login or a loading screen.
-	-- A player who is not in a guild will not grow into one during this wait.
-	if not Attune_InGuild() then
-		if IsInGuild then
-			local known, inGuild = pcall(IsInGuild)
-			if known and not inGuild then
-				Attune_GuildAnnounceQueue = {}
-				frame:Hide()
-				return
-			end
-		end
-		frame.wait = 1
+	-- A secret guild query is not "not in a guild". Only an explicit false drops
+	-- the line. Unknown still shows the button; /g itself reports a missing guild.
+	if Attune_GuildKnown() == false then
+		Attune_GuildAnnounceQueue = {}
+		if Attune_HideGuildSendButton() then frame:Hide() else frame.wait = 1 end
 		return
 	end
-	if Attune_ChatLocked() and not Attune_GuildSendBlocked then
-		frame.wait = 1
+	if Attune_ChatLocked() then
+		frame.wait = 0.5
 		return
 	end
-	local pending = Attune_GuildAnnounceQueue
-	Attune_GuildAnnounceQueue = {}
-	local failed = false
-	local blocked = false
-	for _, msg in ipairs(pending) do
-		if blocked or Attune_GuildSendBlocked then
-			-- Forever rejected an addon guild send. Do not call it again.
-			print("|cffff00ff[Attune]|r "..msg)
-			blocked = true
-		elseif failed or Attune_ChatLocked() then
-			Attune_GuildAnnounceQueue[#Attune_GuildAnnounceQueue + 1] = msg
-			failed = true
-		elseif not Attune_GuildSendOk(msg) then
-			-- Outside lockdown, another attempt will be blocked the same way.
-			-- Keep the line in the local chat instead of calling the protected function again.
-			if Attune_GuildSendBlocked and not Attune_ChatLocked() then
-				print("|cffff00ff[Attune]|r "..msg)
-				blocked = true
-			else
-				Attune_GuildAnnounceQueue[#Attune_GuildAnnounceQueue + 1] = msg
-				failed = true
-			end
-		end
-	end
-	if #Attune_GuildAnnounceQueue == 0 then
-		frame:Hide()
-	elseif failed then
-		frame.wait = 1.5
-	end
+	Attune_ArmGuildMacro()
+	Attune_ShowGuildSendButton()
 end
 
 if Attune_GuildAnnounceFrame == nil then
@@ -2061,45 +2250,96 @@ if Attune_GuildAnnounceFrame == nil then
 	Attune_GuildAnnounceFrame:Hide()
 	Attune_GuildAnnounceFrame:RegisterEvent("ADDON_ACTION_BLOCKED")
 	Attune_GuildAnnounceFrame:RegisterEvent("ADDON_ACTION_FORBIDDEN")
-	Attune_GuildAnnounceFrame:SetScript("OnEvent", function(_, _, blockedAddon)
-		if blockedAddon == addonName and Attune_GuildSendAttempt then
+	Attune_GuildAnnounceFrame:SetScript("OnEvent", function(_, event, blockedAddon)
+		if (event == "ADDON_ACTION_BLOCKED" or event == "ADDON_ACTION_FORBIDDEN")
+			and blockedAddon == addonName and Attune_GuildSendAttempt then
 			Attune_GuildSendBlocked = true
+			if Attune_GuildAnnounceFrame then Attune_GuildAnnounceFrame.sawBlock = true end
 		end
 	end)
 	Attune_GuildAnnounceFrame:SetScript("OnUpdate", Attune_FlushGuildAnnouncements)
 end
 
-local function Attune_QueueGuild(msg)
-	for _, pending in ipairs(Attune_GuildAnnounceQueue) do
-		if pending == msg then return end
+if Attune_GuildSendButton == nil and not (InCombatLockdown and InCombatLockdown()) then
+	local created, btn = pcall(CreateFrame, "Button", "AttuneGuildSendButton", UIParent, "SecureActionButtonTemplate")
+	if created and btn then
+		Attune_GuildSendButton = btn
+		btn:SetAttribute("useOnKeyDown", false)
+		Attune_StyleToastButton(btn)
+		Attune_BuildGuildToast(btn)
+		btn:SetScript("OnEnter", function(self)
+			local item = Attune_GuildAnnounceQueue and Attune_GuildAnnounceQueue[1]
+			local pending = type(item) == "table" and item.msg or item
+			if not pending or pending == "" or not GameTooltip then return end
+			GameTooltip:SetOwner(self, "ANCHOR_TOP")
+			GameTooltip:SetText(pending, 1, 1, 1, 1, true)
+			GameTooltip:Show()
+		end)
+		btn:SetScript("OnLeave", function()
+			if GameTooltip then GameTooltip:Hide() end
+		end)
+		-- PreClick runs on the player's click, before the secure macro.
+		btn:SetScript("PreClick", function(self)
+			self.attuneRan = nil
+			-- Attribute changes are locked in combat. Leave the macro alone then;
+			-- clearing it from here is the same protected call this button avoids.
+			if Attune_ChatLocked() or not Attune_ArmGuildMacro() then return end
+			self.attuneRan = true
+		end)
+		btn:SetScript("PostClick", function(self)
+			if not self.attuneRan then return end
+			self.attuneRan = nil
+			local queue = Attune_GuildAnnounceQueue
+			local n = self.attuneCount or 0
+			for _ = 1, n do
+				if queue == nil or #queue == 0 then break end
+				table.remove(queue, 1)
+			end
+			self.attuneMacro = nil
+			self.attuneCount = 0
+			if queue == nil or #queue == 0 then
+				local frame = Attune_GuildAnnounceFrame
+				if Attune_HideGuildSendButton() then
+					if frame then frame:Hide() end
+				elseif frame then
+					frame.wait = 0.5
+					frame:Show()
+				end
+				return
+			end
+			Attune_ArmGuildMacro()
+			Attune_ShowGuildSendButton()
+		end)
+		btn:EnableMouse(false)
+		btn:Hide()
 	end
-	Attune_GuildAnnounceQueue[#Attune_GuildAnnounceQueue + 1] = msg
+end
+
+local function Attune_QueueGuild(name, msg)
+	for _, pending in ipairs(Attune_GuildAnnounceQueue) do
+		local pendingMsg = type(pending) == "table" and pending.msg or pending
+		if pendingMsg == msg then return end
+	end
+	Attune_GuildAnnounceQueue[#Attune_GuildAnnounceQueue + 1] = { name = name or "", msg = msg }
 	-- Boss lockdown and a late guild roster both outlast a few quick retries.
 	Attune_GuildAnnounceDeadline = GetTime() + 600
 	local frame = Attune_GuildAnnounceFrame
 	if frame and not frame:IsShown() then
-		-- Leave the addon-data push that rides along with the completion.
-		frame.wait = 0.4
+		frame.wait = 0.1
 		frame:Show()
 	end
 end
 
-local function Attune_AnnounceGuild(msg)
-	-- Post while the turn-in is still the hardware event. The deferred frame
-	-- update is not one, so Forever blocks that send.
-	if Attune_ChatLocked() then
-		Attune_QueueGuild(msg)
-		return
-	end
-	if not Attune_InGuild() then return end
-	if C_ChatInfo and C_ChatInfo.SendChatMessage then
-		C_ChatInfo.SendChatMessage(msg, "GUILD")
-	end
+local function Attune_AnnounceGuild(name, msg)
+	-- Never call SendChatMessage here. This runs from the completion scan,
+	-- which Forever blocks. Yes on the toast posts the line.
+	if not msg or msg == "" then return end
+	Attune_QueueGuild(name, msg)
 end
 
 function Attune:PLAYER_REGEN_ENABLED()
 	if #Attune_GuildAnnounceQueue == 0 then return end
-	-- Combat lockdown is still on during this event. Send once it has lifted.
+	-- Combat lockdown is still on during this event. The button shows once it has lifted.
 	local frame = Attune_GuildAnnounceFrame
 	if frame == nil then return end
 	if frame.wait == nil or frame.wait < 0.5 then frame.wait = 0.5 end
@@ -2118,10 +2358,11 @@ function Attune:PLAYER_GUILD_UPDATE()
 end
 
 local function Attune_AnnounceAttuneComplete(name)
-	if not (Attune_DB and Attune_DB.announceAttuneCompleted and name) then return end
+	if not name or name == "" then return end
+	if Attune_DB and Attune_DB.showCompleteToast == false then return end
 	local template = AttuneLang["AttuneCompleteGuild"]
 	if not template then return end
-	Attune_AnnounceGuild("[Attune] "..template:gsub("##NAME##", name))
+	Attune_AnnounceGuild(name, "[Attune] "..template:gsub("##NAME##", name))
 end
 
 -- Plays an Attune cue when Play sounds is on.
@@ -2132,6 +2373,8 @@ local function Attune_PlaySound(sound)
 end
 
 local function Attune_CelebrateAttuneComplete(name)
+	-- A reset restores progress the client already knows. That is not a new finish.
+	if Attune_SuppressCompleteAnnounce then return end
 	if not name or name == "" then return end
 	Attune_PlaySound(5275) -- AuctionWindowClose
 	if Attune_DB and Attune_DB.showStepReached and AttuneLang["AttuneComplete"] then
@@ -2906,17 +3149,18 @@ function Attune_ScanStatSteps(silent)
 				local key = s.ID_ATTUNE .. "-" .. s.ID
 				local value, known = Attune_StatValue(s)
 				local goal = Attune_StatGoal(s)
-				-- A hearth loads the world before cooking, fishing, and the
-				-- other skills. Those reads come back as 0, which used to
-				-- clear the step and then announce it again once the real
-				-- rank returned. Ignore a drop until this stay has seen the
-				-- goal met, and ignore every drop in the first seconds after
-				-- the load even if a good read already slipped through.
+				-- A hearth reports 0 until cooking, fishing, and the other skills
+				-- load. That 0 is not a real drop. A real rank below the goal
+				-- is: 200 fishing against a 205 step reopens it.
 				local loading = Attune_WorldEnteredAt and (GetTime() - Attune_WorldEnteredAt) < 10
+				local trusted = Attune_StatTrusted and Attune_StatTrusted[key]
 				if known and goal > 0 and value >= goal then
 					if not Attune_StatTrusted then Attune_StatTrusted = {} end
 					Attune_StatTrusted[key] = true
-				elseif known and toon.done[key] and value < goal and (loading or not (Attune_StatTrusted and Attune_StatTrusted[key])) then
+				elseif known and goal > 0 and toon.done[key] and value <= 0 and (loading or not trusted) then
+					-- A hearth reports 0 until the profession book loads. That is
+					-- not a real drop. A rank that is actually below the goal
+					-- (200 fishing against a 205 step) reopens the step.
 					known = false
 				end
 				if known then
@@ -3161,7 +3405,12 @@ function Attune_ResetThisToon()
 		end
 	end
 
-	Attune_CheckProgress()
+	-- The rescan puts back steps the client can still see. Keep that quiet:
+	-- a trial that closes again is old progress, not a new completion.
+	Attune_SuppressCompleteAnnounce = true
+	local progressOk, progressErr = pcall(Attune_CheckProgress)
+	Attune_SuppressCompleteAnnounce = nil
+	if not progressOk then error(progressErr, 0) end
 	if Attune_Data and Attune_Data.attunes then
 		for _, a in pairs(Attune_Data.attunes) do
 			Attune_RecountAttune(a.ID)

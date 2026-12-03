@@ -58,7 +58,7 @@ Attune_Data.questRewards = {
 	[1102] = { choice = {{4197, 1}, {6742, 1}, {6725, 1}} },
 	[1109] = {},
 	[1113] = {},
-	[1139] = { fixed = {{6723, 1}} },
+	[1139] = { choice = {{6723, 1}, {270095, 1}} },
 	[1142] = { choice = {{6752, 1}} },
 	[1144] = { choice = {{6748, 1}, {6750, 1}} },
 	[1149] = {},
@@ -444,6 +444,10 @@ Attune_Data.questRewards = {
 	[1956] = {},
 	[3765] = {}, -- The Corruption Abroad; experience only
 	[723] = {}, -- Prospect of Faith; experience and reputation only
+	[724] = {}, -- Prospect of Faith; experience and reputation only
+	[725] = {}, -- Passing Word of a Threat; experience and reputation only
+	[726] = {}, -- Passing Word of a Threat; experience and reputation only
+	[762] = { fixed = {{4987, 1}} }, -- An Ambassador of Evil
 	[1957] = {},
 	[1958] = { choice = {{7515, 1}, {9517, 1}} },
 	[8250] = {},
@@ -996,6 +1000,8 @@ Attune_Data.questRewards = {
 	[95194] = {}, -- Our Man in Theramore
 	[95196] = {}, -- Watch Yer Back
 	[95198] = {}, -- The Return of the King?
+	[95262] = {}, -- The Secret Prison; gold, experience, and reputation only
+	[95263] = {}, -- Somber News; experience and reputation only
 	[95283] = {}, -- The Missing Kor'kron
 	[95284] = {}, -- The Elite of the Elite
 	[95285] = {}, -- Right Place, Wrong Time
@@ -1064,6 +1070,8 @@ Attune_Data.rewardItems = {
 	[4534] = {"Steel-clasped Bracers", "inv_bracer_06", 3},
 	[4746] = {"Doomsayer's Robe", "inv_chest_cloth_19", 3},
 	[6723] = {"Medal of Courage", "inv_jewelry_amulet_03", 3},
+	[270095] = {"Medal of Valor", "inv_jewelry_necklace_03", 2},
+	[4987] = {"Dwarf Captain's Sword", "inv_sword_25", 2},
 	[7673] = {"Talvash's Enhancing Necklace", "inv_jewelry_necklace_02", 3},
 	[5342] = {"Raptor Punch", "inv_drink_04", 1},
 	[5343] = {"Barkeeper's Cloak", "inv_misc_cape_03", 2},
