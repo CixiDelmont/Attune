@@ -1016,7 +1016,6 @@ Attune_Data.questRewards = {
 	[92344] = {}, -- Get to the Roots of It
 	[92345] = {}, -- Beneath Nordrassil
 	[92346] = {}, -- Beneath Nordrassil
-	[96246] = {}, -- Blackmaw Pouches
 	[97173] = {}, -- Blackmaw Magic
 	[97198] = {}, -- Blackmaw Magic
 	[97327] = {}, -- Blackmaw Pouches

@@ -2,6 +2,9 @@
 -- Quest list: Wowhead Classic class filters (Season of Discovery excluded).
 -- Chain order and objectives: CMaNGOS classic-db 1.12.1.
 
+-- Same table as the global. The merge loops below then read this local instead of Attune_Data on every insert.
+local Attune_Data = Attune_Data
+
 local classAttunes = {
     -- DRUID
 	{ID="5103",NAME="Bear Form",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang["CLASS_DRUID"], CLASS="DRUID", FACTION="Alliance",ICON="Interface\\Icons\\ability_racial_bearform", DESC=AttuneLang["ClassQuest_Desc"], GROUPSIZE=1, LEVELS="10"},

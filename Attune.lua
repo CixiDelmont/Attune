@@ -8,6 +8,12 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-51
+--   - Removed the repeatable quests from the Blackmaw Hold
+--   - Removed a couple BRD and Dire Maul quests that were not available
+--   - Fixed a couple of tainted calls
+--   - Fixed a typo about lockpicking in BRD
+-- 
 -- 16001-50
 --   - Added the Dungeon Set Upgrade category
 --   - For eah class, horde and alliance, the Tier 0.5 (Dungeon Set 2) chain
@@ -735,6 +741,9 @@ local attunelocal_inactivity = 60*60*24*30		-- number of seconds to account for 
 --local attunelocal_achieveDelayDone = false		-- Wait a few seconds to avoid the barrage of achieves when one first logs in
 
 local patch = 0
+
+-- Assigned further down. A local keeps the step loops off the global, which is what the taint log records.
+local showPatchStep
 
 -- This is to work around the fact that xpcall is quite costly and drops framerate when spammed for lots of little events
 -- Thanks @RoadBlock for this

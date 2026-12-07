@@ -537,7 +537,6 @@ Attune_Data.questGivers = {
 	[86797] = {1447, 63.0, 21.4, "Korsa"}, -- Korsa; turn in to Gatekeeper Rageroar (42.2, 20.2)
 	-- Blackmaw Hold (both).
 	[97327] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
-	[96246] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
 	[86746] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal (Ruins of Eldarath)
 	[86752] = {1447, 42.0, 38.8, "Ekkal"}, -- Ekkal; turn in to Gatekeeper Rageroar (Ursolan 42.2, 20.2)
 	[86798] = {1447, 42.2, 20.2, "Gatekeeper Rageroar"}, -- Gatekeeper Rageroar; turn in to Gorn One Eye (65.2, 2.6)

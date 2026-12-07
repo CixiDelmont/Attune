@@ -1780,12 +1780,25 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="330",ID="1440",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="2968",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1450",STAGE="160",FOLLOW=true}, -- quest: A Future Task
 
 --vForever dungeon attune 340 (Alliance)
-	-- Columns L→R: 7494→7488 Web | 7441 Pusillin | 5526 Felvine | 7482 Elven | 7461 Madness (Inside)
+	-- Columns L→R: 7494→7488 Web | 7441 Pusillin | 5527→5526 Felvine | 7482 Elven | 7461 Madness (Inside)
 	{ID_ATTUNE="340",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 54",LOCATION="",ID_WOWHEAD="54",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
+	-- STAGE 12-14: A Reliquary of Purity, then Shards of the Felvine
+	{ID_ATTUNE="340",ID="412",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="12"},
+	{ID_ATTUNE="340",ID="312",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="12"},
+	{ID_ATTUNE="340",ID="212",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5527",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="12"}, -- quest: A Reliquary of Purity
+	{ID_ATTUNE="340",ID="112",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="12"},
+	{ID_ATTUNE="340",ID="413",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="13"},
+	{ID_ATTUNE="340",ID="313",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="13"},
+	{ID_ATTUNE="340",ID="213",TYPE="Item",STEP="",LOCATION=AttuneLang["Silithus"],ID_WOWHEAD="22201",ICON="Interface\\Icons\\inv_box_02",FOLLOWS="212",STAGE="13"}, -- item: Reliquary of Purity
+	{ID_ATTUNE="340",ID="113",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="13"},
+	{ID_ATTUNE="340",ID="414",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="14"},
+	{ID_ATTUNE="340",ID="314",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="14"},
+	{ID_ATTUNE="340",ID="214",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5527",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="213",STAGE="14"}, -- quest: A Reliquary of Purity
+	{ID_ATTUNE="340",ID="114",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="14"},
 	-- STAGE 20
 	{ID_ATTUNE="340",ID="420",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="7494",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Feathermoon Stronghold
 	{ID_ATTUNE="340",ID="320",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7441",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Pusillin and the Elder Azj'Tordin
-	{ID_ATTUNE="340",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5526",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Shards of the Felvine
+	{ID_ATTUNE="340",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5526",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="214",STAGE="20",MARKER="dungeon"}, -- quest: Shards of the Felvine
 	{ID_ATTUNE="340",ID="120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7482",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Elven Legends
 	-- STAGE 30
 	{ID_ATTUNE="340",ID="430",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7488",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="420",STAGE="30",MARKER="dungeon"}, -- quest: Lethtendris's Web
@@ -1803,15 +1816,15 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="340",ID="250",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="240",STAGE="50"},
 	{ID_ATTUNE="340",ID="150",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="140",STAGE="50"},
 	{ID_ATTUNE="340",ID="610",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7461",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Madness Within (Inside)
-	{ID_ATTUNE="340",ID="801",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="1193",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: A Broken Trap (Inside)
-	{ID_ATTUNE="340",ID="802",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5525",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Free Knot! (Inside)
-	{ID_ATTUNE="340",ID="808",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5518",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit (Inside)
+	-- {ID_ATTUNE="340",ID="801",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="1193",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: A Broken Trap (Inside)
+	-- {ID_ATTUNE="340",ID="802",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5525",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Free Knot! (Inside)
+	-- {ID_ATTUNE="340",ID="808",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5518",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit (Inside)
 	{ID_ATTUNE="340",ID="809",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5528",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Gordok Taste Test (Inside)
-	{ID_ATTUNE="340",ID="811",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7703",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Unfinished Gordok Business (Inside)
+	-- {ID_ATTUNE="340",ID="811",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7703",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Unfinished Gordok Business (Inside)
 	{ID_ATTUNE="340",ID="812",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="1318",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Unfinished Gordok Business (Inside)
-	{ID_ATTUNE="340",ID="460",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="450&350&250&150&610&801&802&808&809&811&812",STAGE="60"},
-	{ID_ATTUNE="340",ID="901",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7429",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="802",STAGE="70",FOLLOW=true,MARKER="dungeon"}, -- quest: Free Knot!
-	{ID_ATTUNE="340",ID="902",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5519",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="808",STAGE="80",FOLLOW=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit
+	{ID_ATTUNE="340",ID="460",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="450&350&250&150&610&809&812",STAGE="60"},
+	-- {ID_ATTUNE="340",ID="901",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7429",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="802",STAGE="70",FOLLOW=true,MARKER="dungeon"}, -- quest: Free Knot!
+	-- {ID_ATTUNE="340",ID="902",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5519",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="808",STAGE="80",FOLLOW=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit
 	-- {ID_ATTUNE="340",ID="903",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7483",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="90",FOLLOW=true}, -- quest: Libram of Rapidity
 	-- {ID_ATTUNE="340",ID="904",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7484",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",FOLLOW=true}, -- quest: Libram of Focus
 	-- {ID_ATTUNE="340",ID="905",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7485",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",FOLLOW=true}, -- quest: Libram of Protection
@@ -1821,12 +1834,25 @@ Attune_Data.steps = 	{
 
 
 --vForever dungeon attune 341 (Horde)
-	-- Columns L→R: 7492→7489 Web | 7441 Pusillin | 5526 Felvine | 7481 Elven | 7461 Madness (Inside)
+	-- Columns L→R: 7492→7489 Web | 7441 Pusillin | 5527→5526 Felvine | 7481 Elven | 7461 Madness (Inside)
 	{ID_ATTUNE="341",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 54",LOCATION="",ID_WOWHEAD="54",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
+	-- STAGE 12-14: A Reliquary of Purity, then Shards of the Felvine
+	{ID_ATTUNE="341",ID="412",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="12"},
+	{ID_ATTUNE="341",ID="312",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="12"},
+	{ID_ATTUNE="341",ID="212",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5527",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="12"}, -- quest: A Reliquary of Purity
+	{ID_ATTUNE="341",ID="112",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="12"},
+	{ID_ATTUNE="341",ID="413",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="13"},
+	{ID_ATTUNE="341",ID="313",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="13"},
+	{ID_ATTUNE="341",ID="213",TYPE="Item",STEP="",LOCATION=AttuneLang["Silithus"],ID_WOWHEAD="22201",ICON="Interface\\Icons\\inv_box_02",FOLLOWS="212",STAGE="13"}, -- item: Reliquary of Purity
+	{ID_ATTUNE="341",ID="113",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="13"},
+	{ID_ATTUNE="341",ID="414",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="14"},
+	{ID_ATTUNE="341",ID="314",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="14"},
+	{ID_ATTUNE="341",ID="214",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5527",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="213",STAGE="14"}, -- quest: A Reliquary of Purity
+	{ID_ATTUNE="341",ID="114",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="14"},
 	-- STAGE 20
 	{ID_ATTUNE="341",ID="420",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="7492",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Camp Mojache
 	{ID_ATTUNE="341",ID="320",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7441",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Pusillin and the Elder Azj'Tordin
-	{ID_ATTUNE="341",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5526",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Shards of the Felvine
+	{ID_ATTUNE="341",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Moonglade"],ID_WOWHEAD="5526",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="214",STAGE="20",MARKER="dungeon"}, -- quest: Shards of the Felvine
 	{ID_ATTUNE="341",ID="120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7481",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Elven Legends
 	-- STAGE 30
 	{ID_ATTUNE="341",ID="430",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7489",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="420",STAGE="30",MARKER="dungeon"}, -- quest: Lethtendris's Web
@@ -1844,15 +1870,15 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="341",ID="250",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="240",STAGE="50"},
 	{ID_ATTUNE="341",ID="150",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="140",STAGE="50"},
 	{ID_ATTUNE="341",ID="610",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7461",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Madness Within (Inside)
-	{ID_ATTUNE="341",ID="801",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="1193",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: A Broken Trap (Inside)
-	{ID_ATTUNE="341",ID="802",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5525",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Free Knot! (Inside)
-	{ID_ATTUNE="341",ID="808",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5518",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit (Inside)
+	-- {ID_ATTUNE="341",ID="801",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="1193",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: A Broken Trap (Inside)
+	-- {ID_ATTUNE="341",ID="802",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5525",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Free Knot! (Inside)
+	-- {ID_ATTUNE="341",ID="808",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5518",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit (Inside)
 	{ID_ATTUNE="341",ID="809",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5528",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: The Gordok Taste Test (Inside)
-	{ID_ATTUNE="341",ID="811",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7703",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Unfinished Gordok Business (Inside)
+	-- {ID_ATTUNE="341",ID="811",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7703",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Unfinished Gordok Business (Inside)
 	{ID_ATTUNE="341",ID="812",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="1318",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="60",SIDE=true,MARKER="dungeon"}, -- quest: Unfinished Gordok Business (Inside)
-	{ID_ATTUNE="341",ID="460",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="450&350&250&150&610&801&802&808&809&811&812",STAGE="60"},
-	{ID_ATTUNE="341",ID="901",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7429",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="802",STAGE="70",FOLLOW=true,MARKER="dungeon"}, -- quest: Free Knot!
-	{ID_ATTUNE="341",ID="902",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5519",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="808",STAGE="80",FOLLOW=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit
+	{ID_ATTUNE="341",ID="460",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="450&350&250&150&610&809&812",STAGE="60"},
+	-- {ID_ATTUNE="341",ID="901",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7429",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="802",STAGE="70",FOLLOW=true,MARKER="dungeon"}, -- quest: Free Knot!
+	-- {ID_ATTUNE="341",ID="902",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="5519",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="808",STAGE="80",FOLLOW=true,MARKER="dungeon"}, -- quest: The Gordok Ogre Suit
 	-- {ID_ATTUNE="341",ID="903",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7483",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="90",FOLLOW=true}, -- quest: Libram of Rapidity
 	-- {ID_ATTUNE="341",ID="904",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7484",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",FOLLOW=true}, -- quest: Libram of Focus
 	-- {ID_ATTUNE="341",ID="905",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="7485",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",FOLLOW=true}, -- quest: Libram of Protection
@@ -2521,11 +2547,8 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="390",ID="1120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4201",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Love Potion (Inside)
 	{ID_ATTUNE="390",ID="1110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4242",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Abandoned Hope (Inside)
 	{ID_ATTUNE="390",ID="1100",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4264",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: A Crumpled Up Note (Inside)
-	{ID_ATTUNE="390",ID="1601",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4295",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Rocknot's Ale (Inside)
-	{ID_ATTUNE="390",ID="1602",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4083",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Spectral Chalice (Inside)
-	{ID_ATTUNE="390",ID="1603",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="7604",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: A Binding Contract (Inside)
-	{ID_ATTUNE="390",ID="1604",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="9015",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Challenge (Inside)
-	{ID_ATTUNE="390",ID="1300",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1290&1090&890&790&590&490&390&290&190&1120&1110&1100&1601&1602&1603&1604",STAGE="100"},
+	-- {ID_ATTUNE="390",ID="1604",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="9015",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Challenge (Inside)
+	{ID_ATTUNE="390",ID="1300",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1290&1090&890&790&590&490&390&290&190&1120&1110&1100",STAGE="100"},
 
 --vForever dungeon attune 400
 	-- Columns L→R: 97197 Fragment of the Firelands | 4081→4082 KOS | 7201 Last Element | 4022→4024 Taste of Flame | 4063 Argelmach | 3906→4004 Royal Rescue (longest) | 4136 Ribbly | 4134 Recipe | 4123 Heart | 120 Shadowforge Key
@@ -2631,14 +2654,10 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="400",ID="290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="280",STAGE="90"},
     
 	{ID_ATTUNE="400",ID="1400",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4201",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Love Potion (Inside)
-	{ID_ATTUNE="400",ID="1501",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4295",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Rocknot's Ale (Inside)
-	{ID_ATTUNE="400",ID="1502",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4083",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Spectral Chalice (Inside)
-	{ID_ATTUNE="400",ID="1503",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="7604",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: A Binding Contract (Inside)
-	{ID_ATTUNE="400",ID="1504",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="9015",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Challenge (Inside)
+	-- {ID_ATTUNE="400",ID="1504",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="9015",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Challenge (Inside)
 	-- {ID_ATTUNE="400",ID="1505",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="4133",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="15"}, -- quest: Vivian Lagrave
-	{ID_ATTUNE="400",ID="1506",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="4132",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1505",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Operation: Death to Angerforge (Inside)
 	{ID_ATTUNE="400",ID="1508",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackrock Depths"],ID_WOWHEAD="3982",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: What Is Going On? (Inside)
-	{ID_ATTUNE="400",ID="1100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1390&1290&1090&990&890&690&590&490&390&290&1400&1501&1502&1503&1504&1506&1508",STAGE="100"},
+	{ID_ATTUNE="400",ID="1100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="1390&1290&1090&990&890&690&590&490&390&290&1400&1508",STAGE="100"},
 
 --vForever dungeon attune 410
 	-- Columns L→R: 5522→5531→4771 Dawn's Gambit | 5466 Ras | 5382→5384 Krastinov | blank | 5343→5344 Barov | blank | 5529 Hatchlings
@@ -3463,7 +3482,6 @@ Attune_Data.steps = 	{
 
 	-- Blackmaw Hold (Alliance).
 	-- Beneath Nordrassil opens Get to the Roots of It.
-	-- Blackmaw Pouches is the follow-up of the same name.
 	-- The Legashi Threat and Neutral with Timbermaw Hold open Report to Rageroar.
 	-- That leads to Timbermaw Reinforcements, Chieftain Bloodmaw, Blackmaw Counter-Offensive, and Blackmaw Reclamation.
 	-- The Horde scouting quests between Report to Rageroar and Timbermaw Reinforcements are Horde only.
@@ -3500,7 +3518,7 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="405",ID="820",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="87346",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="830",STAGE="50"}, -- quest: Chieftain Bloodmaw
 	{ID_ATTUNE="405",ID="725",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="745",STAGE="50"},
 	{ID_ATTUNE="405",ID="690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="700",STAGE="50"},
-	{ID_ATTUNE="405",ID="695",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="96246",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="735",STAGE="50",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="405",ID="695",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="735",STAGE="50"},
 	{ID_ATTUNE="405",ID="825",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="868",STAGE="60"},
 	{ID_ATTUNE="405",ID="892",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="888",STAGE="60"},
 	{ID_ATTUNE="405",ID="895",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
@@ -3516,12 +3534,11 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="405",ID="684",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="685",STAGE="70"},
 	{ID_ATTUNE="405",ID="688",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="708",STAGE="70"},
 	{ID_ATTUNE="405",ID="150",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92070",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: A Lost Memento (Feathered Charm Necklace drops inside; turn in to Unele)
-	{ID_ATTUNE="405",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: Feeding Time! (Inside)
-	{ID_ATTUNE="405",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="808&893&800&684&765&688&150&140",STAGE="80"},
+	-- {ID_ATTUNE="405",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: Feeding Time! (Inside)
+	{ID_ATTUNE="405",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="808&893&800&684&765&688&150",STAGE="80"},
 
 	-- Blackmaw Hold (Horde).
 	-- Beneath Nordrassil opens Get to the Roots of It.
-	-- Blackmaw Pouches is the follow-up of the same name.
 	-- The Legashi Threat and Neutral with Timbermaw Hold open Report to Rageroar.
 	-- Missing Blackmaw Scouts then opens Thinning Their Forces, Master Feardred, and Later, Satyr together.
 	-- Those three open Return to Rageroar, then the same Timbermaw chain as Alliance, ending at Blackmaw Reclamation.
@@ -3568,7 +3585,7 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="406",ID="690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="700",STAGE="50"},
 	{ID_ATTUNE="406",ID="795",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="748",STAGE="50"},
 	{ID_ATTUNE="406",ID="800",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="86796",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="830",STAGE="50"}, -- quest: Later, Satyr
-	{ID_ATTUNE="406",ID="785",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="96246",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="740",STAGE="50",MARKER="dungeon"}, -- quest: Blackmaw Pouches
+	{ID_ATTUNE="406",ID="785",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="740",STAGE="50"},
 	{ID_ATTUNE="406",ID="848",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="868",STAGE="60"},
 	{ID_ATTUNE="406",ID="887",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="888",STAGE="60"},
 	{ID_ATTUNE="406",ID="895",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
@@ -3615,8 +3632,8 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="406",ID="735",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="100"},
 	{ID_ATTUNE="406",ID="728",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="738",STAGE="100"},
 	{ID_ATTUNE="406",ID="150",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92070",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: A Lost Memento (Feathered Charm Necklace drops inside; turn in to Unele)
-	{ID_ATTUNE="406",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Feeding Time! (Inside)
-	{ID_ATTUNE="406",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="839&849&750&681&732&728&150&140",STAGE="110"},
+	-- {ID_ATTUNE="406",ID="140",TYPE="Quest",STEP="",LOCATION=AttuneLang["Blackmaw Hold"],ID_WOWHEAD="92067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: Feeding Time! (Inside)
+	{ID_ATTUNE="406",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_druid_demoralizingroar",FOLLOWS="839&849&750&681&732&728&150",STAGE="110"},
 
 	-- The Shaper's Terrace (Alliance).
 	-- Every listed quest is picked up inside, and none has a follow-up.
@@ -3894,7 +3911,7 @@ Attune_Data.quests = {
 	[96332]={48,5},			[96334]={48,5},			[95309]={48,5},
 	-- Blackmaw Hold
 	[92345]={45,1},			[92344]={45,5},			[92346]={45,1},			[92343]={45,5},
-	[97327]={55,5},			[96246]={55,5},
+	[97327]={55,5},
 	[97173]={52,5},			[97198]={52,5},
 	[92070]={47,5},			[92067]={45,5},			[92066]={47,5},
 	[92069]={45,5},			[92065]={47,5},
@@ -3920,13 +3937,13 @@ Attune_Data.quests = {
 	[2967]={40,1},			[2968]={40,1},			[2977]={40,1},
 	[2988]={40,1},			[2989]={40,1},			[2990]={40,1},			[2992]={45,1},			[2993]={45,1},			[2994]={45,5},
 	[3301]={16,1},			[3370]={15,1},			[3375]={37,1},			[3765]={18,1},
-	[3982]={48,5},			[4083]={50,1},			[4132]={50,5},			[4133]={48,1},
+	[3982]={48,5},			[4133]={48,1},
 	[4141]={47,1},			[4142]={47,1},			[4143]={47,5},			[4144]={47,1},
 	[4145]={47,1},			[4146]={47,5},			[4147]={47,1},			[4148]={47,1},
-	[4295]={50,1},			[5126]={60,1},			[5127]={60,5},			[5306]={60,5},
+	[5126]={60,1},			[5127]={60,5},			[5306]={60,5},
 	[5518]={56,5},			[5519]={56,5},			[5525]={56,5},			[5528]={56,1},
 	[7429]={56,5},			[7463]={60,5},			[7483]={60,5},			[7484]={60,5},			[7485]={60,5},
-	[7507]={60,1},			[7508]={60,1},			[7509]={60,40},			[7604]={60,1},			[7703]={56,5},			[9015]={60,5},
+	[7507]={60,1},			[7508]={60,1},			[7509]={60,40},			[7703]={56,5},			[9015]={60,5},
 	[78261]={60,1},			[78307]={60,1},			[78676]={60,5},			[78699]={60,1},
 	[92457]={24,5},			[94891]={38,1},			[94894]={38,5},			[94974]={40,1},			[94981]={40,1},
 	[95161]={15,1},			[95263]={48,5},			[95264]={48,1},
