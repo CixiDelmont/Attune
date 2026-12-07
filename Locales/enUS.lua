@@ -2345,7 +2345,7 @@ Lang["N2_260326"] = "Relic Guardian is the final boss of the Excavation Site: We
 
 -- Excavation Site: Wetlands quests / items
 Lang["Q1_275"] = "Blisters on The Land"
-Lang["Q2_275"] = "Kill 8 Fen Creepers, then return to Rethiel the Greenwarden in the Wetlands."
+Lang["Q2_275"] = "Kill 12 Fen Creepers, then return to Rethiel the Greenwarden in the Wetlands."
 Lang["Q1_276"] = "Tramping Paws"
 Lang["Q2_276"] = "Kill 15 Mosshide Gnolls and 10 Mosshide Mongrels for Rethiel the Greenwarden in the Wetlands."
 Lang["Q1_277"] = "Fire Taboo"
