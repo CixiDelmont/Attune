@@ -57,8 +57,8 @@ Lang["StartAutoGuildSurvey"] = "Envoi automatique d'un sondage de guilde discret
 Lang["SendingDataTo"] = "Envoi d'informations Attune à |cffffd100##NAME##|r"
 Lang["NewVersionAvailable"] = "Une |cffffd100nouvelle version|r d'Attune est disponible, n'oubliez pas de le mettre à jour !"
 Lang["CompletedStep"] = "Fin de l'étape ##TYPE## |cffe4e400##STEP##|r pour l'accès |cffe4e400##NAME##|r."
-Lang["AttuneComplete"] = "Accès |cffe4e400##NAME##|r débloqué !"
-Lang["AttuneCompleteGuild"] = "Accès ##NAME## débloqué !"
+Lang["AttuneComplete"] = "|cffe4e400##NAME##|r terminé !"
+Lang["AttuneCompleteGuild"] = "##NAME## terminé !"
 Lang["SendingSurveyWhat"] = "Envoi du sondage ##WHAT##"
 Lang["SendingGuildSilentSurvey"] = "Envoi d'un sondage discret de guilde"
 Lang["ReceivedDataFromName"] = "Infos reçues de |cffffd100##NAME##|r"
@@ -160,6 +160,7 @@ Lang["Netherwing_Desc"] = "L'Aile-du-néant est une faction de dragons située e
 --v247
 Lang["Tirisfal Glades"] = "Clairières de Tirisfal"
 Lang["Scholomance"] = "Scholomance"
+Lang["Scholomance Key"] = "Clé de Scholomance"
 --v248
 Lang["Target"] = "Cible"
 Lang["SendingSurveyTo"] = "Envoi d'un sondage discret à ##TO## "

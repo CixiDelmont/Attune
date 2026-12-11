@@ -72,8 +72,8 @@ Attune_Data.attunes = 	{
     {ID="155",NAME=AttuneLang["Dalaran Sewer Key"],SHORT="Dal Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_key_02", DESC=AttuneLang["Dal_Desc"]},
 	{ID="125",NAME=AttuneLang["Scarlet Key"],SHORT="SM Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Both",ICON="Interface\\Icons\\inv_misc_key_01", DESC=AttuneLang["SK_Desc"]},
 	{ID="120",NAME=AttuneLang["Blackrock Depths"],SHORT="BRD Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Both",ICON="Interface\\Icons\\inv_misc_key_08", DESC=AttuneLang["OnlyOne_Desc"]},
-	{ID="140",NAME=AttuneLang["Scholomance"],SHORT="Scholo Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_key_11", DESC=AttuneLang["OnlyOne_Desc"]},
-	{ID="150",NAME=AttuneLang["Scholomance"],SHORT="Scholo Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_key_11", DESC=AttuneLang["OnlyOne_Desc"]},
+	{ID="140",NAME=AttuneLang["Scholomance Key"],SHORT="Scholo Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_key_11", DESC=AttuneLang["OnlyOne_Desc"]},
+	{ID="150",NAME=AttuneLang["Scholomance Key"],SHORT="Scholo Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_key_11", DESC=AttuneLang["OnlyOne_Desc"]},
 
     -- raids
     -- {ID="20",NAME=AttuneLang["Molten Core"],SHORT="MC",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras", DESC=AttuneLang["MC_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},

@@ -57,8 +57,8 @@ Lang["StartAutoGuildSurvey"] = "Enviando sondeo automático oculto a canal Herma
 Lang["SendingDataTo"] = "Enviando datos de Attune a |cffffd100##NAME##|r"
 Lang["NewVersionAvailable"] = "Una |cffffd100new version|r of Attune está disponible, asegúrate de actualizar!"
 Lang["CompletedStep"] = "Completado ##TYPE## |cffe4e400##STEP##|r para la armonización de |cffe4e400##NAME##|r."
-Lang["AttuneComplete"] = "¡Armonización |cffe4e400##NAME##|r completada!"
-Lang["AttuneCompleteGuild"] = "¡##NAME## ha completado una Amornización!"
+Lang["AttuneComplete"] = "¡|cffe4e400##NAME##|r completado!"
+Lang["AttuneCompleteGuild"] = "¡##NAME## completado!"
 Lang["SendingSurveyWhat"] = "Enviando sondeo ##WHAT##"
 Lang["SendingGuildSilentSurvey"] = "Enviando sondeo oculto a canal Hermandad"
 Lang["ReceivedDataFromName"] = "Recibiendo datos de |cffffd100##NAME##|r"
@@ -160,6 +160,7 @@ Lang["Netherwing_Desc"] = "El Ala Abisal es una facción de dragones ubicada en 
 --v247
 Lang["Tirisfal Glades"] = "Claros de Tirisfal"
 Lang["Scholomance"] = "Scholomance"
+Lang["Scholomance Key"] = "Llave de Scholomance"
 --v248
 Lang["Target"] = "Objetivo"
 Lang["SendingSurveyTo"] = "Enviando encuesta a ##TO## "

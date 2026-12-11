@@ -57,8 +57,8 @@ Lang["StartAutoGuildSurvey"] = "Sending automatic Guild silent survey"
 Lang["SendingDataTo"] = "Sending Attune data to |cffffd100##NAME##|r"
 Lang["NewVersionAvailable"] = "A |cffffd100new version|r of Attune is available, make sure to update it!"
 Lang["CompletedStep"] = "Completed ##TYPE## |cffe4e400##STEP##|r for attunement |cffe4e400##NAME##|r."
-Lang["AttuneComplete"] = "Attunement |cffe4e400##NAME##|r complete!"
-Lang["AttuneCompleteGuild"] = "##NAME## attunement complete!"
+Lang["AttuneComplete"] = "|cffe4e400##NAME##|r complete!"
+Lang["AttuneCompleteGuild"] = "##NAME## complete!"
 Lang["SendingSurveyWhat"] = "Sending ##WHAT## survey"
 Lang["SendingGuildSilentSurvey"] = "Sending Guild silent survey"
 Lang["ReceivedDataFromName"] = "Received data from |cffffd100##NAME##|r"
@@ -192,6 +192,7 @@ Lang["Netherwing_Desc"] = "The Netherwing is a faction of dragons located in Out
 --v247
 Lang["Tirisfal Glades"] = "Tirisfal Glades"
 Lang["Scholomance"] = "Scholomance"
+Lang["Scholomance Key"] = "Scholomance Key"
 --v248
 Lang["Target"] = "Target"
 Lang["SendingSurveyTo"] = "Sending survey to ##TO##"

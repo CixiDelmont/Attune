@@ -57,8 +57,8 @@ Lang["StartAutoGuildSurvey"] = "Отправка автоматического 
 Lang["SendingDataTo"] = "Отправка данных аддона |cffffd100##NAME##|r"
 Lang["NewVersionAvailable"] = "|cffffd100Новая версия|r аддона доступна, требуется обновление!"
 Lang["CompletedStep"] = "Завершено ##TYPE## |cffe4e400##STEP##|r для достижения |cffe4e400##NAME##|r."
-Lang["AttuneComplete"] = "Достижение |cffe4e400##NAME##|r получено!"
-Lang["AttuneCompleteGuild"] = "##NAME## достижение получено!"
+Lang["AttuneComplete"] = "|cffe4e400##NAME##|r завершено!"
+Lang["AttuneCompleteGuild"] = "##NAME## завершено!"
 Lang["SendingSurveyWhat"] = "Отправка отчета \"##WHAT##\"."
 Lang["SendingGuildSilentSurvey"] = "Отправка отчета гильдии."
 Lang["ReceivedDataFromName"] = "Получение данных от |cffffd100##NAME##|r"
@@ -160,6 +160,7 @@ Lang["Netherwing_Desc"] = "Крылья Пустоты - это фракция �
 --v247
 Lang["Tirisfal Glades"] = "Тирисфальские леса"
 Lang["Scholomance"] = "Некроситет"
+Lang["Scholomance Key"] = "Ключ от Некроситета"
 --v248
 Lang["Target"] = "Цель"
 Lang["SendingSurveyTo"] = "Отправка опроса ##TO##"

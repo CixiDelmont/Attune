@@ -57,8 +57,8 @@ Lang["StartAutoGuildSurvey"] = "Starte automatische Gildenumfrage im Hintergrund
 Lang["SendingDataTo"] = "Sende Attune Daten zu |cffffd100##NAME##|r"
 Lang["NewVersionAvailable"] = "eine |cffffd100neue Version|r von Attune ist verfügbar, bitte aktualisiere das Addon!"
 Lang["CompletedStep"] = "Schritt ##TYPE## |cffe4e400##STEP##|r für Zugang |cffe4e400##NAME##|r abgeschlossen."
-Lang["AttuneComplete"] = "Zugang zu |cffe4e400##NAME##|r gewährt!"
-Lang["AttuneCompleteGuild"] = "##NAME## Zugang erfolgreich!"
+Lang["AttuneComplete"] = "|cffe4e400##NAME##|r abgeschlossen!"
+Lang["AttuneCompleteGuild"] = "##NAME## abgeschlossen!"
 Lang["SendingSurveyWhat"] = "Sende ##WHAT## Umfrage"
 Lang["SendingGuildSilentSurvey"] = "Sende Gildenumfrage im Hintergrund"
 Lang["ReceivedDataFromName"] = "Daten von |cffffd100##NAME##|r erhalten"
@@ -160,6 +160,7 @@ Lang["Netherwing_Desc"] = "Die Netherwing ist eine Drachenfraktion in der Scherb
 --v247
 Lang["Tirisfal Glades"] = "Tirisfal"
 Lang["Scholomance"] = "Scholomance"
+Lang["Scholomance Key"] = "Schlüssel zur Scholomance"
 --v248
 Lang["Target"] = "Ziel"
 Lang["SendingSurveyTo"] = "Umfrage wird an ##TO## gesendet"

@@ -57,8 +57,8 @@ Lang["StartAutoGuildSurvey"] = "조용히 길드 자동 조회"
 Lang["SendingDataTo"] = "|cffffd100##NAME##|r 자료 전송 중"
 Lang["NewVersionAvailable"] = "|cffffd100new version|r 애드온 버전업이 되었으니 업데이트!"
 Lang["CompletedStep"] = "완료됨 ##TYPE## |cffe4e400##STEP##|r 현 단계 |cffe4e400##NAME##|r."
-Lang["AttuneComplete"] = "입장퀘 |cffe4e400##NAME##|r 완료!"
-Lang["AttuneCompleteGuild"] = "##NAME## 입장퀘 완료!"
+Lang["AttuneComplete"] = "|cffe4e400##NAME##|r 완료!"
+Lang["AttuneCompleteGuild"] = "##NAME## 완료!"
 Lang["SendingSurveyWhat"] = "##WHAT## 를 조회 중"
 Lang["SendingGuildSilentSurvey"] = "길드대화로 조회 중"
 Lang["ReceivedDataFromName"] = "|cffffd100##NAME##|r 자료 받음"
@@ -160,6 +160,7 @@ Lang["Netherwing_Desc"] = "황천의 용군단은 아웃랜드에 위치한 드�
 --v247
 Lang["Tirisfal Glades"] = "티리스팔 숲"
 Lang["Scholomance"] = "스칼로맨스"
+Lang["Scholomance Key"] = "스칼로맨스 열쇠"
 --v248
 Lang["Target"] = "대상"
 Lang["SendingSurveyTo"] = "##TO## 에게 설문조사 보내기"
