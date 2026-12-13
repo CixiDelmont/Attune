@@ -626,16 +626,22 @@ local classSteps = {
 	{ID_ATTUNE="5156",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="7639",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- To Show Due Judgment
 	{ID_ATTUNE="5156",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7640",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Exorcising Terrordale
 	{ID_ATTUNE="5156",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7641",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Work of Grimand Elmore
+
+    {ID_ATTUNE="5156",ID="69",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="70"},
 	{ID_ATTUNE="5156",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7642",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70"}, -- Collection of Goods
+    {ID_ATTUNE="5156",ID="71",TYPE="Rep",STEP=AttuneLang["Friendly with"].." "..AttuneLang["Argent Dawn"],LOCATION="529",ID_WOWHEAD="3000",ICON="Interface\\Icons\\inv_jewelry_talisman_07",FOLLOWS="0",STAGE="70"},
+	
     {ID_ATTUNE="5156",ID="79",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="80"},
 	{ID_ATTUNE="5156",ID="81",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7648",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- Grimand's Finest Work
-	{ID_ATTUNE="5156",ID="83",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="7645",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="80"}, -- Manna-Enriched Horse Feed
+	{ID_ATTUNE="5156",ID="83",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="7645",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="71",STAGE="80"}, -- Manna-Enriched Horse Feed
     {ID_ATTUNE="5156",ID="85",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7643",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="83&81",STAGE="87",MARKER='dungeon'}, -- Ancient Equine Spirit
 	{ID_ATTUNE="5156",ID="90",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7644",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="85",STAGE="90"}, -- Blessed Arcanite Barding
 	{ID_ATTUNE="5156",ID="100",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7646",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="90",STAGE="100"}, -- The Divination Scryer
-	{ID_ATTUNE="5156",ID="110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="7647",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="100",STAGE="110",MARKER='dungeon'}, -- Judgment and Redemption
+	{ID_ATTUNE="5156",ID="110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Scholomance"],ID_WOWHEAD="7647",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="100",STAGE="110",MARKER='dungeon'}, -- Judgment and Redemption
 	-- {ID_ATTUNE="5156",ID="120",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7666",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="110",STAGE="120"}, -- Again Into the Great Ossuary
 	{ID_ATTUNE="5156",ID="130",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_mount_charger",FOLLOWS="110",STAGE="130"},
+
+
 
 	{ID_ATTUNE="5157",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 60",LOCATION="",ID_WOWHEAD="60",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	{ID_ATTUNE="5157",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="97174",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- A Worthy Endeavor
@@ -643,12 +649,16 @@ local classSteps = {
 	{ID_ATTUNE="5157",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="97177",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Acts of Mercy
 	{ID_ATTUNE="5157",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Eastern Plaguelands"],ID_WOWHEAD="97176",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Exorcising Terrordale
 	{ID_ATTUNE="5157",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="97178",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- Ott of Tarren Mill
+
+    {ID_ATTUNE="5157",ID="69",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="70"},   
 	{ID_ATTUNE="5157",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="97179",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70",MARKER='dungeon'}, -- Collection of Goods
+    {ID_ATTUNE="5157",ID="71",TYPE="Rep",STEP=AttuneLang["Friendly with"].." "..AttuneLang["Argent Dawn"],LOCATION="529",ID_WOWHEAD="3000",ICON="Interface\\Icons\\inv_jewelry_talisman_07",FOLLOWS="0",STAGE="70"},
+	
+    {ID_ATTUNE="5157",ID="79",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="80"},
 	{ID_ATTUNE="5157",ID="81",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="97180",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- Ott's Finest Work
-	{ID_ATTUNE="5157",ID="79",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="87"},
-	{ID_ATTUNE="5157",ID="83",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="97182",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="81",STAGE="87",MARKER='dungeon'}, -- An Offering of Vengeance
-	{ID_ATTUNE="5157",ID="85",TYPE="Quest",STEP="",LOCATION=AttuneLang["Eastern Plaguelands"],ID_WOWHEAD="97186",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="81",STAGE="87"}, -- Manna-Enriched Horse Feed
-	{ID_ATTUNE="5157",ID="90",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="97183",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="83&85",STAGE="90"}, -- Blessed Arcanite Barding
+    {ID_ATTUNE="5157",ID="83",TYPE="Quest",STEP="",LOCATION=AttuneLang["Eastern Plaguelands"],ID_WOWHEAD="97186",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="71",STAGE="80"}, -- Manna-Enriched Horse Feed
+    {ID_ATTUNE="5157",ID="85",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="97182",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="83&81",STAGE="87",MARKER='dungeon'}, -- An Offering of Vengeance
+	{ID_ATTUNE="5157",ID="90",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="97183",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="85",STAGE="90"}, -- Blessed Arcanite Barding
 	{ID_ATTUNE="5157",ID="100",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="97184",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="90",STAGE="100"}, -- The Divination Scryer
 	{ID_ATTUNE="5157",ID="110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Scholomance"],ID_WOWHEAD="97185",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="100",STAGE="110",MARKER='dungeon'}, -- Justice and Retribution
 	{ID_ATTUNE="5157",ID="130",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_mount_charger",FOLLOWS="110",STAGE="130"},

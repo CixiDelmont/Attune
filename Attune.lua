@@ -8,6 +8,10 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-52
+--   - Fixed various issues with attunes quests
+--   - Brought back the guild progress badges
+
 -- 16001-51
 --   - Removed the repeatable quests from the Blackmaw Hold
 --   - Removed a couple BRD and Dire Maul quests that were not available
@@ -1125,24 +1129,32 @@ local attune_options = {
 					order = 21,
 				},
 ]]--
-				-- showList = {
-				-- 	type = "toggle",
-				-- 	name = AttuneLang["ShowGuildies_TEXT"],
-				-- 	desc = AttuneLang["ShowGuildies_DESC"],
-				-- 	get = function(info) return Attune_DB.showList end,
-				-- 	set = function(info, val) Attune_DB.showList = val end,
-				-- 	width = 2.8,
-				-- 	order = 23,
-				-- },
-				-- maxListSize = {
-				-- 	type = "input",
-				-- 	name = "",
-				-- 	desc = "",
-				-- 	get = function(info) return Attune_DB.maxListSize end,
-				-- 	set = function(info, val) Attune_DB.maxListSize = val end,
-				-- 	width = 0.5,
-				-- 	order = 24,
-				-- },
+				showList = {
+					type = "toggle",
+					name = AttuneLang["ShowGuildies_TEXT"],
+					desc = AttuneLang["ShowGuildies_DESC"],
+					get = function(info) return Attune_DB.showList end,
+					set = function(info, val)
+						Attune_DB.showList = val
+						Attune_ForceAttuneTabRefresh()
+					end,
+					width = 2.8,
+					order = 23,
+				},
+				maxListSize = {
+					type = "input",
+					name = "",
+					desc = "",
+					get = function(info) return tostring(Attune_DB.maxListSize or "20") end,
+					set = function(info, val)
+						local n = tonumber(val)
+						if n == nil or n < 0 then n = 20 end
+						Attune_DB.maxListSize = tostring(math.floor(n))
+						Attune_ForceAttuneTabRefresh()
+					end,
+					width = 0.5,
+					order = 24,
+				},
 				spacerDelete = {
 					type = "description",
 					name = " ",
@@ -2043,6 +2055,34 @@ Attune_GuildKnown = function()
 	return nil
 end
 
+function Attune_StampThisToon()
+	local t = Attune_DB and attunelocal_charKey and Attune_DB.toons and Attune_DB.toons[attunelocal_charKey]
+	if t == nil then return end
+	if type(attunelocal_myFullName) == "string" and attunelocal_myFullName ~= "" then
+		t.name = attunelocal_myFullName
+	end
+	t.owner = 1
+	if UnitClass then
+		local _, classFile = UnitClass("player")
+		if type(classFile) == "string" and classFile ~= "" then t.class = classFile end
+	end
+	if UnitRace then
+		local _, raceFile = UnitRace("player")
+		if type(raceFile) == "string" and raceFile ~= "" then
+			t.race = raceFile
+			attunelocal_race = raceFile
+		end
+	end
+	Attune_RememberGuild()
+	if type(attunelocal_myguild) == "string" and attunelocal_myguild ~= "" then
+		t.guild = attunelocal_myguild
+	end
+	if UnitFactionGroup then
+		local faction = UnitFactionGroup("player")
+		if type(faction) == "string" and faction ~= "" then t.faction = faction end
+	end
+end
+
 Attune_GuildToastText = function(key, fallback)
 	local lang = AttuneLang and AttuneLang[key]
 	if lang and lang ~= "" then return lang end
@@ -2367,7 +2407,12 @@ function Attune:PLAYER_REGEN_ENABLED()
 end
 
 function Attune:PLAYER_GUILD_UPDATE()
-	Attune_RememberGuild()
+	local previousGuild = attunelocal_myguild
+	Attune_StampThisToon()
+	if previousGuild ~= attunelocal_myguild and attunelocal_frame and attunelocal_frame:IsShown() then
+		Attune_MemberRosterToken = (Attune_MemberRosterToken or 0) + 1
+		Attune_ForceAttuneTabRefresh()
+	end
 	if #Attune_GuildAnnounceQueue == 0 then return end
 	local frame = Attune_GuildAnnounceFrame
 	if frame == nil then return end
@@ -3274,7 +3319,7 @@ end
 -------------------------------------------------------------------------
 
 function Attune_CheckProgress()
-
+	Attune_StampThisToon()
 	Attune_SyncQuestLog()
 	local att = Attune_DB.toons[attunelocal_charKey]
 
@@ -6006,6 +6051,7 @@ function Attune_Select(attuneId, quiet)
 	end
 
 	-- Hiding all non-Ace frames (all attune steps basically)
+	Attune_MemberRosterToken = (Attune_MemberRosterToken or 0) + 1
 	for i, f in pairs(attunelocal_frames) do	_G[f]:Hide()	end
 	if _G["Attune_SideBox"] then _G["Attune_SideBox"]:Hide() end
 	if _G["Attune_SideBoxTitle"] then _G["Attune_SideBoxTitle"]:Hide() end
@@ -7514,6 +7560,173 @@ function Attune_ShowStepMarker(step, icon)
 	)
 end
 
+-- Who is on this step, and who has finished this attunement.
+-- On this step matches the Next window: predecessors are open and this step is not done.
+-- A finished attunement is listed on the End node only.
+-- A later part that still waits on an earlier part does not list those people.
+function Attune_StepMemberLists(step)
+	if step == nil or Attune_DB == nil or Attune_DB.toons == nil or Attune_DB.showList == false then
+		return 0, 0, "", ""
+	end
+	if step.SIDE or step.FOLLOW or step.TYPE == "Spacer" then
+		return 0, 0, "", ""
+	end
+
+	local token = Attune_MemberRosterToken or 0
+	local cache = Attune_MemberRosterCache
+	if cache == nil or cache.token ~= token or cache.attune ~= step.ID_ATTUNE then
+		Attune_StampThisToon()
+		cache = { token = token, attune = step.ID_ATTUNE, toons = {} }
+		Attune_MemberRosterCache = cache
+
+		local alts = Attune_DB.showListAlt
+		local guild = attunelocal_myguild
+		local attuneId = step.ID_ATTUNE
+		local requiredClass = Attune_AttuneClass(attuneId)
+		local attune = Attune_Data.attuneById and Attune_Data.attuneById[attuneId]
+		local attuneFaction = attune and attune.FACTION
+
+		local function raceFaction(race)
+			if race == "Orc" or race == "Scourge" or race == "Tauren" or race == "Troll" or race == "BloodElf" then
+				return "Horde"
+			end
+			if race == "Human" or race == "Dwarf" or race == "NightElf" or race == "Gnome" or race == "Draenei" then
+				return "Alliance"
+			end
+			return nil
+		end
+
+		local function shortName(key, toon)
+			local name = toon.name
+			if type(name) ~= "string" or name == "" then name = key end
+			if type(name) ~= "string" or name == "" then return nil end
+			local dash = string.find(name, "-", 1, true)
+			if dash and dash > 1 then name = string.sub(name, 1, dash - 1) end
+			if name == "" then return nil end
+			return name
+		end
+
+		for key, toon in pairs(Attune_DB.toons) do
+			local info = { skip = true }
+			if type(toon) == "table" then
+				local member = false
+				if alts then
+					member = toon.owner == 1
+				elseif type(guild) == "string" and guild ~= "" and toon.guild == guild then
+					member = true
+				end
+				local classOk = true
+				if requiredClass ~= nil then
+					local classFile = toon.class
+					classOk = type(classFile) == "string" and classFile ~= "" and classFile ~= "UNKNOWN" and string.upper(classFile) == requiredClass
+				end
+				local factionOk = true
+				if attuneFaction ~= nil and attuneFaction ~= "" and attuneFaction ~= "Both" then
+					local faction = raceFaction(toon.race)
+					if faction ~= nil then factionOk = faction == attuneFaction end
+				end
+				if member and classOk and factionOk then
+					local done = toon.done or {}
+					local memo = {}
+					local function isFinished(id)
+						local known = memo[id]
+						if known ~= nil then return known end
+						local result = false
+						local chain = Attune_Data.stepsByAttune and Attune_Data.stepsByAttune[id]
+						local sawEnd = false
+						if chain then
+							for _, s in ipairs(chain) do
+								if s.TYPE == "End" then
+									sawEnd = true
+									if done[s.ID_ATTUNE .. "-" .. s.ID] then
+										result = true
+										break
+									end
+								end
+							end
+						end
+						if not result and not sawEnd and toon.attuned and (tonumber(toon.attuned[id]) or 0) >= 100 then
+							result = true
+						end
+						memo[id] = result
+						return result
+					end
+					local view = setmetatable({}, {
+						__index = function(_, itemKey)
+							local value = done[itemKey]
+							if value then return value end
+							local id, stepId = string.match(itemKey, "^(%d+)%-(%d+)$")
+							if id == nil then return nil end
+							local s = Attune_FindStep(id, stepId)
+							if s and s.GATE and s.TYPE == "Attune" and isFinished(tostring(s.ID_WOWHEAD)) then
+								return 1
+							end
+							return nil
+						end,
+					})
+					local waits = false
+					local chain = Attune_Data.stepsByAttune and Attune_Data.stepsByAttune[attuneId]
+					if chain then
+						for _, s in ipairs(chain) do
+							if s.GATE and s.TYPE == "Attune" and Attune_StepShownForRace(s, toon.race) and not view[s.ID_ATTUNE .. "-" .. s.ID] then
+								waits = true
+								break
+							end
+						end
+					end
+					info.skip = false
+					info.view = view
+					info.finished = isFinished(attuneId)
+					info.waits = waits
+					info.name = shortName(key, toon)
+				end
+			end
+			cache.toons[key] = info
+		end
+	end
+
+	local sameNames = {}
+	local doneNames = {}
+	for key, toon in pairs(Attune_DB.toons) do
+		local info = cache.toons[key]
+		if info and not info.skip and info.name and type(toon) == "table" and Attune_StepShownForRace(step, toon.race) then
+			if info.finished then
+				if step.TYPE == "End" then
+					doneNames[#doneNames + 1] = info.name
+				end
+			elseif key ~= attunelocal_charKey and not info.waits and Attune_NextStepIsCurrent(step, info.view) then
+				sameNames[#sameNames + 1] = info.name
+			end
+		end
+	end
+
+	local function formatList(names, header)
+		if #names == 0 or header == nil or header == "" then return "" end
+		table.sort(names)
+		local maxList = tonumber(Attune_DB.maxListSize)
+		if maxList == nil or maxList < 0 then maxList = 20 end
+		local limit = #names
+		if maxList > 0 and limit > maxList then limit = maxList end
+		local text = "\n\n|cff00ff00" .. header .. ":|r"
+		for i = 1, limit do
+			text = text .. "\n" .. names[i]
+		end
+		if limit < #names then text = text .. "\n..." end
+		return text
+	end
+
+	local sameHeader, doneHeader
+	if Attune_DB.showListAlt then
+		sameHeader = AttuneLang["Alts on this step"]
+		doneHeader = AttuneLang["Attuned alts"]
+	else
+		sameHeader = AttuneLang["Guild members on this step"]
+		doneHeader = AttuneLang["Attuned guild members"]
+	end
+	return #sameNames, #doneNames, formatList(sameNames, sameHeader), formatList(doneNames, doneHeader)
+end
+
+
 function Attune_CreateNode(step, parent, posX, posY)
 	-- Generic look and feel for the node
 	local PaneBackdrop  = {
@@ -7524,89 +7737,11 @@ function Attune_CreateNode(step, parent, posX, posY)
 	}
 
 	-- Guild-member and alt lists for step tooltips and count badges.
-	--[[
-	local countSameStep = 0
-	local countCompleted = 0
-	local listSameStep = ""
-	local listCompleted = ""
-	local dots1 = false
-	local dots2 = false
-	-- On class quests, badges and the "on this step" list only count that class.
-	local requiredClass = Attune_AttuneClass(step.ID_ATTUNE)
-	--calculate guildmembers on this stage
-	for kt, t in Attune_spairs(Attune_DB.toons, function(t,a,b) return b > a end) do
-
-		local filter = false
-
-		if  Attune_DB.showListAlt then
-			--show alts
-			if t.owner == 1 then filter = true end
-		else
-			--show guildies
-			if t.guild == attunelocal_myguild then filter = true end
-		end
-
-		if filter and requiredClass then
-			local toonClass = t.class and string.upper(t.class) or ""
-			if toonClass ~= requiredClass then filter = false end
-		end
-
-		if filter and not step.SIDE and not step.FOLLOW then
-			-- calculate how many other toon has this step marked as IsNext
-			-- Inside reminders are not a current step, so they get no count badge.
-			if kt ~= attunelocal_charKey then
-				if t.next ~= nil then
-					if t.next[step.ID_ATTUNE .. "-" .. step.ID] ~= nil then
-						countSameStep = countSameStep + 1
-						if countSameStep <= tonumber(Attune_DB.maxListSize) then
-							listSameStep = listSameStep .. "\n" .. Attune_split(kt, "-")[1]
-						else
-							if dots1 == false then
-								listSameStep = listSameStep .. "\n..."
-								dots1 = true
-							end
-						end
-
-					end
-				end
-			end
-			-- calculate how many toons have completed this attune
-			if step.TYPE == "End" then
-				if t.attuned ~= nil then
-					if t.attuned[step.ID_ATTUNE] ~= nil then 
-						if t.attuned[step.ID_ATTUNE] >= 100 then
-							countCompleted = countCompleted + 1
-							if countCompleted <= tonumber(Attune_DB.maxListSize) then
-								listCompleted = listCompleted .. "\n" .. Attune_split(kt, "-")[1]
-							else
-								if dots2 == false then
-									listCompleted = listCompleted .. "\n..."
-									dots2 = true
-								end
-							end
-						end
-					end
-				end
-			end
-		end
+	local countSameStep, countCompleted, listSameStep, listCompleted = 0, 0, "", ""
+	if step.TYPE ~= "Spacer" then
+		countSameStep, countCompleted, listSameStep, listCompleted = Attune_StepMemberLists(step)
 	end
 
-	if  Attune_DB.showListAlt then
-		if listSameStep ~= "" then
-			listSameStep = "\n\n|cff00ff00"..AttuneLang["Alts on this step"]..":|r" .. listSameStep
-		end
-		if listCompleted ~= "" then
-			listCompleted = "\n\n|cff00ff00"..AttuneLang["Attuned alts"]..":|r" .. listCompleted
-		end
-	else
-		if listSameStep ~= "" then
-			listSameStep = "\n\n|cff00ff00"..AttuneLang["Guild members on this step"]..":|r" .. listSameStep
-		end
-		if listCompleted ~= "" then
-			listCompleted = "\n\n|cff00ff00"..AttuneLang["Attuned guild members"]..":|r" .. listCompleted
-		end
-	end
-	]]
 
 
 
@@ -7657,7 +7792,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			GameTooltip:SetOwner(fnode,"ANCHOR_NONE")
 			GameTooltip:SetPoint("TOPLEFT", fnode,"TOPRIGHT", 10, 0)
 			GameTooltip:SetText(AttuneLang["AttuneColors"])
-			-- if listCompleted ~= "" and Attune_DB.showList then GameTooltip:AddLine(listCompleted, 1, 1, 1, 1) end
+			if listCompleted ~= "" and Attune_DB.showList then GameTooltip:AddLine(listCompleted, 1, 1, 1, 1) end
 
 		elseif step.TYPE == "Level" then
 			GameTooltip:SetOwner(fnode,"ANCHOR_NONE")
@@ -7784,7 +7919,7 @@ function Attune_CreateNode(step, parent, posX, posY)
 			end
 		end
 
-		-- if listSameStep ~= "" and Attune_DB.showList then GameTooltip:AddLine(listSameStep, 1, 1, 1, 1) end
+		if listSameStep ~= "" and Attune_DB.showList then GameTooltip:AddLine(listSameStep, 1, 1, 1, 1) end
 		local markerKind = Attune_StepMarker(step)
 		if markerKind == "dungeon" then
 			local dr, dg, db = 0.65, 0.85, 1
@@ -8038,7 +8173,6 @@ function Attune_CreateNode(step, parent, posX, posY)
 
 
 		-- Guild-member count badges on steps (same step, or completed on the End node).
-		--[[
 		if (countSameStep > 0 or countCompleted > 0) and not step.SIDE then
 
 			--notification text
@@ -8051,17 +8185,17 @@ function Attune_CreateNode(step, parent, posX, posY)
 			end
 			notiftext:SetParent(fnode)
 			notiftext:SetWidth(32)
+			notiftext:SetJustifyH("CENTER")
+			notiftext:SetJustifyV("MIDDLE")
 			notiftext:SetFont(GameFontNormal:GetFont(), 10, "")
 			notiftext:SetText(""..((countSameStep > 0) and countSameStep or countCompleted))
 			notiftext:Show()
 
-
-
 			--notification icon
-			local exist = false
-			for _, f in ipairs(attunelocal_frames) do if f == "Attune_Notif_"..step.ID then exist = true end end
+			local existIcon = false
+			for _, f in ipairs(attunelocal_frames) do if f == "Attune_Notif_"..step.ID then existIcon = true end end
 			local notif
-			if exist then 	notif = _G["Attune_Notif_"..step.ID] -- reuse
+			if existIcon then 	notif = _G["Attune_Notif_"..step.ID] -- reuse
 			else			notif = CreateFrame("Button", "Attune_Notif_"..step.ID)
 							table.insert(attunelocal_frames, "Attune_Notif_"..step.ID) -- recording, to reuse
 			end
@@ -8077,8 +8211,12 @@ function Attune_CreateNode(step, parent, posX, posY)
 			notif:EnableMouse(false)
 			notif:Disable()
 			notif:Show()
+		else
+			local oldNotif = _G["Attune_Notif_"..step.ID]
+			if oldNotif then oldNotif:Hide() end
+			local oldText = _G["Attune_NotifText_"..step.ID]
+			if oldText then oldText:Hide() end
 		end
-		]]
 
 	else
 		--make spacer transparent
