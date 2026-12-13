@@ -11,7 +11,8 @@
 -- 16001-52
 --   - Fixed various issues with attunes quests
 --   - Brought back the guild progress badges
-
+--   - Progress scanning is now halted during BGs.
+--
 -- 16001-51
 --   - Removed the repeatable quests from the Blackmaw Hold
 --   - Removed a couple BRD and Dire Maul quests that were not available
@@ -749,11 +750,15 @@ local patch = 0
 -- Assigned further down. A local keeps the step loops off the global, which is what the taint log records.
 local showPatchStep
 
+-- Battlegrounds spam kill events. Declared here so the combat parser below can see it.
+local attunelocal_inBattleground = false
+
 -- This is to work around the fact that xpcall is quite costly and drops framerate when spammed for lots of little events
 -- Thanks @RoadBlock for this
 -- On Forever/Midnight, CLEU is forbidden; PARTY_KILL / UNIT_DIED replace kill detection.
 local cleu_parser = CreateFrame("Frame")
 cleu_parser.OnEvent = function(frame, event, ...)
+	if attunelocal_inBattleground then return end
 	if event == "COMBAT_LOG_EVENT_UNFILTERED" then
 		Attune.COMBAT_LOG_EVENT_UNFILTERED(Attune, event, ...)
 	elseif event == "PARTY_KILL" then
@@ -764,6 +769,55 @@ cleu_parser.OnEvent = function(frame, event, ...)
 end
 cleu_parser:SetScript("OnEvent", cleu_parser.OnEvent)
 -- End of xpcall workaround
+
+-- Battlegrounds spam kill, criteria, and honor events. None of that is attunement
+-- work, so the checks stay off until the player is back in the world.
+local function Attune_PlayerInBattleground()
+	if UnitInBattleground then
+		local bg = UnitInBattleground("player")
+		if type(bg) == "number" and bg > 0 then return true end
+	end
+	if IsInInstance then
+		local inInstance, instanceType = IsInInstance()
+		if inInstance and instanceType == "pvp" then return true end
+	end
+	if GetInstanceInfo then
+		local _, instanceType = GetInstanceInfo()
+		if instanceType == "pvp" then return true end
+	end
+	return false
+end
+
+local function Attune_RefreshBattleground()
+	attunelocal_inBattleground = Attune_PlayerInBattleground()
+	return attunelocal_inBattleground
+end
+
+-- Kill and honor events are the noisy ones. Other checks no-op on the same flag.
+local function Attune_SetCombatTracking(enabled)
+	if attunelocal_hasCombatLog then
+		if enabled then
+			cleu_parser:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+		else
+			cleu_parser:UnregisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
+		end
+	else
+		if enabled then
+			cleu_parser:RegisterEvent("PARTY_KILL")
+			cleu_parser:RegisterEvent("UNIT_DIED")
+		else
+			cleu_parser:UnregisterEvent("PARTY_KILL")
+			cleu_parser:UnregisterEvent("UNIT_DIED")
+		end
+	end
+	if enabled then
+		pcall(Attune.RegisterEvent, Attune, "CRITERIA_UPDATE")
+		pcall(Attune.RegisterEvent, Attune, "PLAYER_PVP_KILLS_CHANGED")
+	else
+		pcall(Attune.UnregisterEvent, Attune, "CRITERIA_UPDATE")
+		pcall(Attune.UnregisterEvent, Attune, "PLAYER_PVP_KILLS_CHANGED")
+	end
+end
 
 
 local IsQuestFlaggedCompleted = _G.IsQuestFlaggedCompleted or C_QuestLog.IsQuestFlaggedCompleted  -- This is to handle the changes in TBC (C_QuestLog)
@@ -1292,25 +1346,18 @@ function Attune:OnEnable()
 	self:RegisterEvent("GOSSIP_SHOW")
 	self:RegisterEvent("QUEST_DETAIL")
 	-- Statistics (kills, times camped, profession skill). Missing on clients without achievements.
-	pcall(self.RegisterEvent, self, "CRITERIA_UPDATE")
+	-- Kill and honor events are registered by Attune_SetCombatTracking, and dropped in a battleground.
 	pcall(self.RegisterEvent, self, "SKILL_LINES_CHANGED")
 	pcall(self.RegisterEvent, self, "CHAT_MSG_MONEY")
 	-- Gold steps follow the money in the bags.
 	pcall(self.RegisterEvent, self, "PLAYER_MONEY")
-	pcall(self.RegisterEvent, self, "PLAYER_PVP_KILLS_CHANGED")
 	pcall(self.RegisterEvent, self, "PLAYER_ENTERING_WORLD")
 	pcall(self.RegisterEvent, self, "PLAYER_LEAVING_WORLD")
 	pcall(self.RegisterEvent, self, "PLAYER_GUILD_UPDATE")
 --	self:RegisterEvent("ACHIEVEMENT_EARNED")
 
-	--self:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
-	if attunelocal_hasCombatLog then
-		cleu_parser:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED")
-	else
-		-- Forever / Midnight: CLEU registration is ADDON_ACTION_FORBIDDEN
-		cleu_parser:RegisterEvent("PARTY_KILL")
-		cleu_parser:RegisterEvent("UNIT_DIED")
-	end
+	Attune_RefreshBattleground()
+	Attune_SetCombatTracking(not attunelocal_inBattleground)
 
 	_, _, _, patch	 = GetBuildInfo()
 	
@@ -1451,8 +1498,13 @@ function Attune:OnEnable()
 
 	Attune_UpdateLogs()
 
-	Attune_CheckProgress() -- get your own standing
-	Attune:BAG_UPDATE(nil)
+	-- A reload inside a battleground keeps the saved progress and skips the scan.
+	Attune_RefreshBattleground()
+	Attune_SetCombatTracking(not attunelocal_inBattleground)
+	if not attunelocal_inBattleground then
+		Attune_CheckProgress() -- get your own standing
+		Attune:BAG_UPDATE(nil)
+	end
 
 
 	-- calculate how many steps this toon has done on the attune
@@ -2480,6 +2532,7 @@ local function Attune_MarkStepDone(s, typeLabel, stepLabel, checkComplete)
 end
 
 local function Attune_ProcessKill(npc_id)
+	if attunelocal_inBattleground then return end
 	-- Creature-killed statistics move even when this npc is not an attune target.
 	Attune_QueueStatScan()
 	if npc_id == nil or npc_id == -1 then return end
@@ -2524,6 +2577,7 @@ end
 -------------------------------------------------------------------------
 
 function Attune:PLAYER_LEVEL_UP(event, arg1)
+	if attunelocal_inBattleground then return end
 
 	local levels = Attune_Data.stepsByType and Attune_Data.stepsByType["Level"]
 	if levels == nil then
@@ -2548,22 +2602,27 @@ end
 
 -- Kills, looted gold, and profession skill move the character trials.
 function Attune:CRITERIA_UPDATE()
+	if attunelocal_inBattleground then return end
 	Attune_QueueStatScan()
 end
 
 function Attune:SKILL_LINES_CHANGED()
+	if attunelocal_inBattleground then return end
 	Attune_QueueStatScan()
 end
 
 function Attune:CHAT_MSG_MONEY()
+	if attunelocal_inBattleground then return end
 	Attune_QueueStatScan()
 end
 
 function Attune:PLAYER_MONEY()
+	if attunelocal_inBattleground then return end
 	Attune_QueueGoldScan()
 end
 
 function Attune:PLAYER_PVP_KILLS_CHANGED()
+	if attunelocal_inBattleground then return end
 	Attune_QueueStatScan()
 end
 
@@ -2581,16 +2640,27 @@ function Attune:PLAYER_LEAVING_WORLD()
 end
 
 function Attune:PLAYER_ENTERING_WORLD()
+	local wasInBg = attunelocal_inBattleground
+	Attune_RefreshBattleground()
+	Attune_SetCombatTracking(not attunelocal_inBattleground)
 	Attune_NoteWorldLoad()
 	Attune_RememberGuild()
+	-- Drop any scan still waiting from the previous zone.
+	Attune_WorldLoadGen = (Attune_WorldLoadGen or 0) + 1
+	local gen = Attune_WorldLoadGen
+	if attunelocal_inBattleground then return end
 	-- The login scan can run before the client knows how much gold the character has.
 	Attune_QueueGoldScan()
 	if C_Timer and C_Timer.After then
-		C_Timer.After(2, Attune_RememberGuild)
+		C_Timer.After(2, function()
+			if attunelocal_inBattleground then return end
+			Attune_RememberGuild()
+		end)
 		-- Quest completion flags can be unread during OnEnable. Check the
 		-- Razorfen chain again once the client can answer, and drop a saved
 		-- completion that the new steps do not support.
 		C_Timer.After(3, function()
+			if Attune_WorldLoadGen ~= gen or attunelocal_inBattleground then return end
 			Attune_ReopenRazorfenBloodChain()
 			Attune_ReopenMaraudonPylonChain()
 			-- Quest flags are often unread during the first login scan.
@@ -2598,20 +2668,24 @@ function Attune:PLAYER_ENTERING_WORLD()
 			Attune_SyncQuestDoneFlags()
 			-- A fee that was already paid shows up through those same quest flags.
 			Attune_ScanGoldSteps()
+			-- Bags and reputation can move during a battleground. Read them once we are out.
+			if wasInBg then
+				Attune:UPDATE_FACTION()
+				Attune:BAG_UPDATE(nil)
+			end
 			if attunelocal_frame and attunelocal_frame:IsShown() and Attune_ReloadAttuneTree then
 				Attune_ReloadAttuneTree()
 			end
 		end)
 		-- One more read after skill lines have settled. A new completion still
 		-- announces; a step that was already done does not.
-		Attune_WorldLoadGen = (Attune_WorldLoadGen or 0) + 1
-		local gen = Attune_WorldLoadGen
 		C_Timer.After(10, function()
-			if Attune_WorldLoadGen ~= gen then return end
+			if Attune_WorldLoadGen ~= gen or attunelocal_inBattleground then return end
 			Attune_ScanStatSteps(false)
 		end)
 	end
 	Attune_QueueStatScan()
+	if wasInBg then Attune_EnsureStatPoll() end
 	Attune_NextFrameUpdate()
 end
 
@@ -2691,6 +2765,7 @@ function Attune_RecountAttune(attuneId)
 end
 
 function Attune:QUEST_ACCEPTED(event, arg1, arg2)
+	if attunelocal_inBattleground then return end
 	-- Forever passes questID; Classic passes questLogIndex, questID.
 	local questID = tonumber(arg2) or tonumber(arg1)
 	if questID == nil then return end
@@ -2729,6 +2804,7 @@ end
 -- Abandon and turn-in both remove the quest from the log.
 -- Wait briefly so a turn-in can record completion before the cell drops back to grey.
 function Attune:QUEST_REMOVED(event, arg1)
+	if attunelocal_inBattleground then return end
 	local questID = tonumber(arg1)
 	if questID == nil or Attune_LogQuests == nil then return end
 	local stamp = Attune_LogQuests[questID]
@@ -2752,6 +2828,7 @@ end
 -------------------------------------------------------------------------
 
 function Attune:QUEST_TURNED_IN(event, arg1)
+	if attunelocal_inBattleground then return end
 	Attune_QueueStatScan()
 	local questID = tonumber(arg1)
 	if questID == nil then return end
@@ -2780,6 +2857,7 @@ function Attune:QUEST_DETAIL(event)
 end
 -------------------------------------------------------------------------
 function Attune:GOSSIP_SHOW(event)
+	if attunelocal_inBattleground then return end
 	-- Forever/Midnight: UnitGUID may be secret; never use it in a truthiness
 	-- check (that forces string conversion and errors when tainted).
 	local npc_id = Attune_GetInteractNpcID()
@@ -2807,6 +2885,7 @@ end
 local attuneItemScanQueued = false
 
 local function Attune_ScanItemSteps()
+	if attunelocal_inBattleground then return end
 	local items = Attune_Data.stepsByItem
 	if items == nil then return end
 	if Attune_DB == nil or Attune_DB.toons == nil then return end
@@ -2858,6 +2937,7 @@ local function Attune_ScanItemSteps()
 end
 
 function Attune:BAG_UPDATE(event)
+	if attunelocal_inBattleground then return end
 	-- Login counts items immediately so the first percent pass sees them.
 	-- Live bag events arrive in bursts (quest items included); fold them into one scan.
 	if event == nil then
@@ -2877,6 +2957,7 @@ end
 -------------------------------------------------------------------------
 
 function Attune:UPDATE_FACTION(event)
+	if attunelocal_inBattleground then return end
 	local reps = Attune_Data.stepsByType and Attune_Data.stepsByType["Rep"]
 	if reps == nil then return end
 
@@ -3202,6 +3283,7 @@ end
 
 -- silent: record progress without the completion sound (login and redraw).
 function Attune_ScanStatSteps(silent)
+	if attunelocal_inBattleground then return end
 	if Attune_StatScanRunning then return end
 	if Attune_DB == nil or Attune_DB.toons == nil or attunelocal_charKey == nil then return end
 	local toon = Attune_DB.toons[attunelocal_charKey]
@@ -3283,6 +3365,7 @@ function Attune_ScanStatSteps(silent)
 end
 
 function Attune_QueueStatScan()
+	if attunelocal_inBattleground then return end
 	-- The statistic often updates a moment after the kill, turn-in, or loot.
 	if not Attune_StatScanQueued then
 		Attune_StatScanQueued = true
@@ -3301,10 +3384,11 @@ end
 
 -- While a Character trial is on screen, reread statistics even if the kill event was missed.
 function Attune_EnsureStatPoll()
+	if attunelocal_inBattleground then return end
 	if Attune_StatPollActive then return end
 	Attune_StatPollActive = true
 	local function tick()
-		if not Attune_ViewingCharacterAttune() then
+		if attunelocal_inBattleground or not Attune_ViewingCharacterAttune() then
 			Attune_StatPollActive = false
 			return
 		end
@@ -3319,6 +3403,7 @@ end
 -------------------------------------------------------------------------
 
 function Attune_CheckProgress()
+	if attunelocal_inBattleground then return end
 	Attune_StampThisToon()
 	Attune_SyncQuestLog()
 	local att = Attune_DB.toons[attunelocal_charKey]
@@ -3489,8 +3574,12 @@ function Attune_ResetThisToon()
 
 	-- The rescan puts back steps the client can still see. Keep that quiet:
 	-- a trial that closes again is old progress, not a new completion.
+	-- This is the one scan allowed inside a battleground, because the player asked for it.
+	local pausedForBg = attunelocal_inBattleground
+	attunelocal_inBattleground = false
 	Attune_SuppressCompleteAnnounce = true
 	local progressOk, progressErr = pcall(Attune_CheckProgress)
+	attunelocal_inBattleground = pausedForBg
 	Attune_SuppressCompleteAnnounce = nil
 	if not progressOk then error(progressErr, 0) end
 	if Attune_Data and Attune_Data.attunes then
@@ -7366,6 +7455,7 @@ end
 
 -- Gold comes and goes, so these steps are set and cleared without a chat line.
 function Attune_ScanGoldSteps()
+	if attunelocal_inBattleground then return false end
 	local golds = Attune_Data and Attune_Data.stepsByType and Attune_Data.stepsByType["Gold"]
 	if golds == nil or Attune_DB == nil or Attune_DB.toons == nil or attunelocal_charKey == nil then return false end
 	local toon = Attune_DB.toons[attunelocal_charKey]
@@ -7396,6 +7486,7 @@ end
 
 -- Money events arrive in bursts (loot, vendor, mail). One scan a second is enough.
 function Attune_QueueGoldScan()
+	if attunelocal_inBattleground then return end
 	if Attune_GoldScanQueued then return end
 	if not (C_Timer and C_Timer.After) then
 		Attune_ScanGoldSteps()
