@@ -68,6 +68,7 @@ Attune_Data.attunes = 	{
     
     -- keys
 	{ID="159",NAME=AttuneLang["Tome of Dalaran"],SHORT="Dal Boss",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Both",ICON="Interface\\Icons\\inv_misc_book_04", DESC=AttuneLang["TD_Desc"]},
+	{ID="156",NAME=AttuneLang["Mallet of Zul'Farrak"],SHORT="ZF Mallet",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_19", DESC=AttuneLang["MZ_Desc"]},
 	{ID="154",NAME=AttuneLang["Dalaran Sewer Key"],SHORT="Dal Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_key_02", DESC=AttuneLang["Dal_Desc"]},
     {ID="155",NAME=AttuneLang["Dalaran Sewer Key"],SHORT="Dal Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_key_02", DESC=AttuneLang["Dal_Desc"]},
 	{ID="125",NAME=AttuneLang["Scarlet Key"],SHORT="SM Key",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['KEYS'], FACTION="Both",ICON="Interface\\Icons\\inv_misc_key_01", DESC=AttuneLang["SK_Desc"]},
@@ -408,6 +409,14 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="159",ID="40",TYPE="Interact",STEP="",LOCATION=AttuneLang["Silverpine Forest"],ID_WOWHEAD="ambermill",ICON="Interface\\Icons\\spell_arcane_starfire",FOLLOWS="30",STAGE="40"}, -- Ambermill Leyline Focus (63.4, 64.3); use the Black Tome
 	{ID_ATTUNE="159",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["Silverpine Forest"],ID_WOWHEAD="275989",ICON="Interface\\Icons\\inv_misc_book_04",FOLLOWS="40",STAGE="50"}, -- item: Tome of Dalaran
 	{ID_ATTUNE="159",ID="60",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_04",FOLLOWS="50",STAGE="60"},
+
+-- Mallet of Zul'Farrak (156): both factions. Kill Qiaga the Keeper, loot the Sacred Mallet, use it at the Jintha'Alor Altar.
+	{ID_ATTUNE="156",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 40",LOCATION="",ID_WOWHEAD="40",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
+	{ID_ATTUNE="156",ID="20",TYPE="Kill",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="7996",ICON="Interface\\Icons\\inv_misc_head_human_01",FOLLOWS="10",STAGE="20"}, -- npc: Qiaga the Keeper
+	{ID_ATTUNE="156",ID="30",TYPE="Item",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="9241",ICON="Interface\\Icons\\inv_hammer_19",FOLLOWS="20",STAGE="30"}, -- item: Sacred Mallet
+	{ID_ATTUNE="156",ID="40",TYPE="Interact",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="jinthaaltar",ICON="Interface\\Icons\\inv_hammer_19",FOLLOWS="30",STAGE="40"}, -- Jintha'Alor Altar; use the Sacred Mallet
+	{ID_ATTUNE="156",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="9240",ICON="Interface\\Icons\\inv_hammer_19",FOLLOWS="40",STAGE="50"}, -- item: Mallet of Zul'Farrak
+	{ID_ATTUNE="156",ID="60",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_hammer_19",FOLLOWS="50",STAGE="60"},
     
 --v250
 	{ID_ATTUNE="80",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 55",LOCATION="",ID_WOWHEAD="55",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
@@ -1417,11 +1426,11 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="300",ID="140",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Desolace"],ID_WOWHEAD="7067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="130",STAGE="40",MARKER="dungeon"}, -- quest: The Pariah's Instructions
 	-- STAGE 50 (Noxxion ‖ Lord Vyletongue)
 	{ID_ATTUNE="300",ID="470",TYPE="Quest",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="93016",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="440",STAGE="70"}, -- quest: A Brief History Lesson
-	-- {ID_ATTUNE="300",ID="750",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="740",STAGE="50"},
+	-- {ID_ATTUNE="300",ID="750",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
   	{ID_ATTUNE="300",ID="650",TYPE="Kill",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="13282",ICON="Interface\\Icons\\spell_nature_acid_01",FOLLOWS="640",STAGE="50",MARKER="dungeon"}, -- npc: Noxxion
 	{ID_ATTUNE="300",ID="450",TYPE="Kill",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="12236",ICON="Interface\\Icons\\spell_shadow_shadowwordpain",FOLLOWS="640",STAGE="50",MARKER="dungeon"}, -- npc: Lord Vyletongue
 	-- {ID_ATTUNE="300",ID="350",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
-	{ID_ATTUNE="300",ID="250",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
+    {ID_ATTUNE="300",ID="250",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	{ID_ATTUNE="300",ID="150",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	-- STAGE 60 (Celebrian Rod ‖ Celebrian Diamond)
 	{ID_ATTUNE="300",ID="880",TYPE="Quest",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="93394",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="470",STAGE="72"}, -- quest: Meeting the Magister
@@ -1473,7 +1482,7 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="300",ID="196",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="195",STAGE="120"},
 	-- SIDE reminders (inside dungeon) — left of End
 	{ID_ATTUNE="300",ID="820",TYPE="Quest",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="7066",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="80",SIDE=true,MARKER="dungeon"}, -- quest: Seed of Life (Inside — Zaetar's Spirit)
-	{ID_ATTUNE="300",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="7046",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="670",STAGE="80",SIDE=true,MARKER="dungeon"}, -- quest: The Scepter of Celebras (Inside)
+	{ID_ATTUNE="300",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="7046",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="80",SIDE=true,MARKER="dungeon"}, -- quest: The Scepter of Celebras (Inside)
 	{ID_ATTUNE="300",ID="760",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="796&696&496&396&296&196&830&820&810",STAGE="130"},
 
 --vForever dungeon attune 310
@@ -1513,7 +1522,7 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="310",ID="140",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Desolace"],ID_WOWHEAD="7067",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="130",STAGE="40",MARKER="dungeon"}, -- quest: The Pariah's Instructions
 	-- STAGE 50 (Noxxion ‖ Lord Vyletongue)
 	-- {ID_ATTUNE="310",ID="750",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="740",STAGE="50"},
-	-- {ID_ATTUNE="310",ID="650",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="640",STAGE="50"},
+	{ID_ATTUNE="310",ID="650",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	{ID_ATTUNE="310",ID="550",TYPE="Kill",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="13282",ICON="Interface\\Icons\\spell_nature_acid_01",FOLLOWS="540",STAGE="50",MARKER="dungeon"}, -- npc: Noxxion
 	{ID_ATTUNE="310",ID="450",TYPE="Kill",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="12236",ICON="Interface\\Icons\\spell_shadow_shadowwordpain",FOLLOWS="540",STAGE="50",MARKER="dungeon"}, -- npc: Lord Vyletongue
 	-- {ID_ATTUNE="310",ID="350",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="340",STAGE="50"},
@@ -1521,7 +1530,7 @@ Attune_Data.steps = 	{
 	-- {ID_ATTUNE="310",ID="150",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	-- STAGE 60 (Celebrian Rod ‖ Celebrian Diamond)
 	-- {ID_ATTUNE="310",ID="760",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="750",STAGE="60"},
-	-- {ID_ATTUNE="310",ID="660",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="650",STAGE="60"},
+	{ID_ATTUNE="310",ID="660",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
 	{ID_ATTUNE="310",ID="560",TYPE="Item",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="17702",ICON="Interface\\Icons\\inv_wand_07",FOLLOWS="550",STAGE="60",MARKER="dungeon"}, -- item: Celebrian Rod
 	{ID_ATTUNE="310",ID="460",TYPE="Item",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="17703",ICON="Interface\\Icons\\inv_misc_gem_diamond_02",FOLLOWS="450",STAGE="60",MARKER="dungeon"}, -- item: Celebrian Diamond
 	-- {ID_ATTUNE="310",ID="360",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="350",STAGE="60"},
@@ -1590,7 +1599,7 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="310",ID="196",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="195",STAGE="120"},
 	-- SIDE reminders (inside dungeon) — left of End
 	{ID_ATTUNE="310",ID="820",TYPE="Quest",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="7066",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: Seed of Life (Inside — Zaetar's Spirit)
-	{ID_ATTUNE="310",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="7046",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="570",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: The Scepter of Celebras (Inside)
+	{ID_ATTUNE="310",ID="810",TYPE="Quest",STEP="",LOCATION=AttuneLang["Maraudon"],ID_WOWHEAD="7046",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="70",SIDE=true,MARKER="dungeon"}, -- quest: The Scepter of Celebras (Inside)
 	{ID_ATTUNE="310",ID="780",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_book_09",FOLLOWS="796&696&596&396&296&196&830&820&810&1120",STAGE="130"},
 
 --vForever dungeon attune 320
@@ -4477,6 +4486,7 @@ Attune_Data.npcs = {
 	[7273] = { "46", AttuneLang["Elite"], AttuneLang["Beast"]}, -- Gahz'rilla
 	[7795] = { "46", AttuneLang["Elite"], AttuneLang["Troll"]}, -- Hydromancer Velratha
 	[7797] = { "40", AttuneLang["Elite"], AttuneLang["Troll"]}, -- Nekrum Gutchewer
+	[7996] = { "50", AttuneLang["Elite"], AttuneLang["Human"]}, -- Qiaga the Keeper
 	[9016] = { "54", AttuneLang["Elite"], AttuneLang["Elemental"]}, -- Bael'Gar
 	[9017] = { "55", AttuneLang["Elite"], AttuneLang["Elemental"]}, -- Lord Incendius
 	[9019] = { "??", AttuneLang["Boss"], AttuneLang["Dwarf"]}, -- Emperor Dagran Thaurissan

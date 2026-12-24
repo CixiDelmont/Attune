@@ -9,7 +9,9 @@
 -------------------------------------------------------------------------
 
 -- 16001-53
---   - Character trial counts on the chain stay current with fishing, honorable kills, and the other live reads.
+--   - Fixed an issue where PVP kills and Fishing counts were not refreshing in time.
+--   - Dungeon steps show the elite dragon frame around the step icon.
+--   - Fixed a whole bunch of discrepancies in the chains, thanks to NexGaming
 --
 -- 16001-52
 --   - Fixed various issues with attunes quests
@@ -7625,12 +7627,58 @@ function Attune_ProgressColor()
 	return 0.851, 0.608, 0.0 -- yellow
 end
 
--- Steps done inside a dungeon. Orange by default, purple in colorblind mode.
+-- Tooltip color for a dungeon step. Orange by default, purple in colorblind mode.
 function Attune_DungeonTintColor()
 	if Attune_DB and Attune_DB.colorblindMode then
 		return 0.68, 0.36, 0.95 -- purple
 	end
 	return 1, 0.5, 0.05 -- orange
+end
+
+-- Forever draws its own elite dragon. Fall back to the shared atlas name.
+function Attune_DragonAtlas(markerKind)
+	local forever = "ui-hud-unitframe-target-portraiton-boss-gold-c60"
+	local stock = "UI-HUD-UnitFrame-Target-PortraitOn-Boss-Gold"
+	if markerKind == "raid" then
+		forever = "ui-hud-unitframe-target-portraiton-boss-gold-winged-c60"
+		stock = "UI-HUD-UnitFrame-Target-PortraitOn-Boss-Gold-Winged"
+	end
+	if C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(forever) then
+		return forever
+	end
+	return stock
+end
+
+-- After SetAtlas, 0..1 is the dragon sprite itself. Mirror that sprite so the head stays on the right.
+-- Absolute coords keep a redraw from flipping it back.
+function Attune_FlipDragon(texture)
+	if texture == nil then return end
+	texture:SetTexCoord(1, 0, 0, 1)
+end
+
+function Attune_SetIconCircle(icon, enabled)
+	if icon == nil then return end
+	local normal = icon.GetNormalTexture and icon:GetNormalTexture()
+	local highlight = icon.GetHighlightTexture and icon:GetHighlightTexture()
+	if enabled then
+		if icon.attuneMask == nil and icon.CreateMaskTexture then
+			local mask = icon:CreateMaskTexture()
+			mask:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+			mask:SetAllPoints(icon)
+			icon.attuneMask = mask
+		end
+		if icon.attuneMask and normal and normal.AddMaskTexture then
+			if normal.GetNumMaskTextures == nil or normal:GetNumMaskTextures() == 0 then
+				normal:AddMaskTexture(icon.attuneMask)
+			end
+			if highlight and highlight.AddMaskTexture and (highlight.GetNumMaskTextures == nil or highlight:GetNumMaskTextures() == 0) then
+				highlight:AddMaskTexture(icon.attuneMask)
+			end
+		end
+	elseif icon.attuneMask then
+		if normal and normal.RemoveMaskTexture then normal:RemoveMaskTexture(icon.attuneMask) end
+		if highlight and highlight.RemoveMaskTexture then highlight:RemoveMaskTexture(icon.attuneMask) end
+	end
 end
 
 local function Attune_ApplyLineColor(line, curComplete, srcComplete, srcReady)
@@ -7678,23 +7726,46 @@ function Attune_ShowStepMarker(step, icon)
 	if oldGlow then oldGlow:Hide() end
 	local oldIcon = _G["Attune_Place_" .. step.ID]
 	if oldIcon then oldIcon:Hide() end
-	if markerKind ~= "dungeon" and markerKind ~= "raid" then return end
-	local node = icon:GetParent()
-	local tr, tg, tb = Attune_DungeonTintColor()
-	if markerKind == "raid" then
-		tr, tg, tb = 0.9, 0.15, 0.12
+	local frameName = "Attune_IconFrame_" .. step.ID
+	local rimName = "Attune_IconRim_" .. step.ID
+	local oldFrame = _G[frameName]
+	local oldRim = _G[rimName]
+	if oldRim then oldRim:Hide() end
+	if markerKind ~= "dungeon" and markerKind ~= "raid" then
+		if oldFrame then oldFrame:Hide() end
+		Attune_SetIconCircle(icon, false)
+		return
 	end
-	node:SetBackdropBorderColor(tr, tg, tb, 0.8)
-	-- Keep the done / ready / waiting fill, shifted a little toward the border color.
-	local br, bg, bb, ba = node:GetBackdropColor()
-	br, bg, bb, ba = br or 0.1, bg or 0.1, bb or 0.1, ba or 0.4
-	local mix = 0.15
-	node:SetBackdropColor(
-		br + (tr - br) * mix,
-		bg + (tg - bg) * mix,
-		bb + (tb - bb) * mix,
-		ba
-	)
+
+	-- Elite dragon around a round portrait, flipped so the head sits on the right like the classic elite frame.
+	local node = icon:GetParent()
+	local holder = oldFrame
+	if holder == nil then
+		holder = CreateFrame("Frame", frameName, node)
+		holder:EnableMouse(false)
+		table.insert(attunelocal_frames, frameName)
+	end
+	if holder.dragon == nil then
+		if holder.SetBackdrop then holder:SetBackdrop(nil) end
+		holder.dragon = holder:CreateTexture(nil, "OVERLAY")
+		holder.dragon:SetAllPoints(holder)
+	end
+	holder:SetParent(node)
+	holder:ClearAllPoints()
+	holder:SetSize(64, 64)
+	holder:SetPoint("CENTER", icon, "CENTER", -1, -2)
+	holder:SetFrameLevel((icon:GetFrameLevel() or node:GetFrameLevel() or 1) + 6)
+	holder.dragon:SetAtlas(Attune_DragonAtlas(markerKind), false, nil, true)
+	holder.dragon:SetAllPoints(holder)
+	Attune_FlipDragon(holder.dragon)
+	-- SetVertexColor writes alpha too, so the fade has to live in the fourth value.
+	if markerKind == "dungeon" and Attune_DB and Attune_DB.colorblindMode then
+		holder.dragon:SetVertexColor(0.78, 0.48, 1, 0.75)
+	else
+		holder.dragon:SetVertexColor(1, 1, 1, 0.75)
+	end
+	Attune_SetIconCircle(icon, true)
+	holder:Show()
 end
 
 -- Who is on this step, and who has finished this attunement.
