@@ -496,10 +496,10 @@ local classSteps = {
 	-- {ID_ATTUNE="5144",ID="41",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
 	-- {ID_ATTUNE="5144",ID="42",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
 	-- {ID_ATTUNE="5144",ID="43",TYPE="Item",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="6916",ICON="Interface\\Icons\\inv_misc_book_07",FOLLOWS="33",STAGE="40"}, -- Tome of Divinity
-	{ID_ATTUNE="5144",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="1642",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30&40",STAGE="50"}, -- The Tome of Divinity
+	{ID_ATTUNE="5144",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="1642",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="50"}, -- The Tome of Divinity
 	{ID_ATTUNE="5144",ID="51",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	{ID_ATTUNE="5144",ID="52",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
-	{ID_ATTUNE="5144",ID="53",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="1646",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="33&43",STAGE="50"}, -- The Tome of Divinity
+	{ID_ATTUNE="5144",ID="53",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="1646",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="33",STAGE="50"}, -- The Tome of Divinity
 	{ID_ATTUNE="5144",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="1643",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Tome of Divinity
 	{ID_ATTUNE="5144",ID="61",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
 	{ID_ATTUNE="5144",ID="62",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
@@ -532,7 +532,8 @@ local classSteps = {
 
 	-- Forsaken. 94434 through 94441 teaches Redemption.
 	{ID_ATTUNE="5145",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 12",LOCATION="",ID_WOWHEAD="12",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5145",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="94434",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- A Lesson in Divinity
+	{ID_ATTUNE="5145",ID="15",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="94427",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="15"}, -- A Lesson in Divinity
+	{ID_ATTUNE="5145",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="94434",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="15",STAGE="20"}, -- A Lesson in Divinity
 	{ID_ATTUNE="5145",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="94435",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- A Lesson in Divinity
 	{ID_ATTUNE="5145",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="94436",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- A Lesson in Divinity
 	{ID_ATTUNE="5145",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="94438",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- A Lesson in Divinity
@@ -609,7 +610,7 @@ local classSteps = {
 	{ID_ATTUNE="5154",ID="40",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_sword_25",FOLLOWS="30",STAGE="40"},
 
 	{ID_ATTUNE="5155",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 50",LOCATION="",ID_WOWHEAD="50",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5155",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8415",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Chillwind Point
+	{ID_ATTUNE="5155",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="8415",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Chillwind Point
 	{ID_ATTUNE="5155",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="8414",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- Dispelling Evil
 	{ID_ATTUNE="5155",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="8416",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Inert Scourgestones
 	{ID_ATTUNE="5155",ID="45",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="8418",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="45",MARKER="dungeon"}, -- Forging the Mightstone
@@ -633,8 +634,10 @@ local classSteps = {
 	
     {ID_ATTUNE="5156",ID="79",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="80"},
 	{ID_ATTUNE="5156",ID="81",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7648",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- Grimand's Finest Work
-	{ID_ATTUNE="5156",ID="83",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="7645",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="71",STAGE="80"}, -- Manna-Enriched Horse Feed
-    {ID_ATTUNE="5156",ID="85",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7643",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="83&81",STAGE="87",MARKER='dungeon'}, -- Ancient Equine Spirit
+	{ID_ATTUNE="5156",ID="82",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="71",STAGE="80"},
+    {ID_ATTUNE="5156",ID="84",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="7643",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="81",STAGE="82",MARKER='dungeon'}, -- Ancient Equine Spirit
+	{ID_ATTUNE="5156",ID="83",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="7645",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="84&82",STAGE="84"}, -- Manna-Enriched Horse Feed
+    {ID_ATTUNE="5156",ID="85",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7643",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="83",STAGE="87",MARKER='dungeon'}, -- Ancient Equine Spirit
 	{ID_ATTUNE="5156",ID="90",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7644",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="85",STAGE="90"}, -- Blessed Arcanite Barding
 	{ID_ATTUNE="5156",ID="100",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="7646",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="90",STAGE="100"}, -- The Divination Scryer
 	{ID_ATTUNE="5156",ID="110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Scholomance"],ID_WOWHEAD="7647",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="100",STAGE="110",MARKER='dungeon'}, -- Judgment and Redemption
@@ -866,7 +869,7 @@ local classSteps = {
 	{ID_ATTUNE="5226",ID="50",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_box_03",FOLLOWS="40",STAGE="50"},
 
 	{ID_ATTUNE="5227",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 50",LOCATION="",ID_WOWHEAD="50",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5227",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8233",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- A Simple Request
+	{ID_ATTUNE="5227",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8233",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- A Simple Request
 	{ID_ATTUNE="5227",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="8234",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- Sealed Azure Bag
 	{ID_ATTUNE="5227",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="8235",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Encoded Fragments
 	{ID_ATTUNE="5227",ID="50",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="8236",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50",MARKER="dungeon"}, -- The Azure Key
@@ -925,9 +928,9 @@ local classSteps = {
 	-- Columns left to right (higher ID = left): Skyborne | Horde. Spacers keep that column down to End.
 	{ID_ATTUNE="5233",ID="24",TYPE="Quest",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="97243",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Call of Fire
 	{ID_ATTUNE="5233",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1522",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Fire
-	{ID_ATTUNE="5233",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1523",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Fire
+	{ID_ATTUNE="5233",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1523",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Fire
 	{ID_ATTUNE="5233",ID="22",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="2983",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Fire
-	{ID_ATTUNE="5233",ID="23",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="2984",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Fire
+	{ID_ATTUNE="5233",ID="23",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="2984",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Fire
 	{ID_ATTUNE="5233",ID="34",TYPE="Quest",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="97244",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="24",STAGE="30"}, -- Call of Fire
 	{ID_ATTUNE="5233",ID="33",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
 	{ID_ATTUNE="5233",ID="32",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
@@ -961,23 +964,24 @@ local classSteps = {
 
 	{ID_ATTUNE="5234",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 20",LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	{ID_ATTUNE="5234",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1528",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Water
-	{ID_ATTUNE="5234",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1529",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Water
+	{ID_ATTUNE="5234",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1529",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Water
 	{ID_ATTUNE="5234",ID="22",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="2985",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Water
-	{ID_ATTUNE="5234",ID="23",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="2986",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Water
+	{ID_ATTUNE="5234",ID="23",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="2986",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Call of Water
 	{ID_ATTUNE="5234",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="1530",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20|23|22",STAGE="30"}, -- Call of Water
 	{ID_ATTUNE="5234",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1535",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Call of Water
 	{ID_ATTUNE="5234",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1536",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Call of Water
 	{ID_ATTUNE="5234",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1534",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- Call of Water
-	{ID_ATTUNE="5234",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="220",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70"}, -- Call of Water
+	{ID_ATTUNE="5234",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="220",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70"}, -- Call of Water
 	{ID_ATTUNE="5234",ID="80",TYPE="Quest",STEP="",LOCATION=AttuneLang["Silverpine Forest"],ID_WOWHEAD="63",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- Call of Water
 	{ID_ATTUNE="5234",ID="90",TYPE="Quest",STEP="",LOCATION=AttuneLang["Silverpine Forest"],ID_WOWHEAD="100",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="80",STAGE="90"}, -- Call of Water
-	{ID_ATTUNE="5234",ID="100",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="96",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="90",STAGE="100"}, -- Call of Water
+	{ID_ATTUNE="5234",ID="100",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="96",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="90",STAGE="100"}, -- Call of Water
 	-- {ID_ATTUNE="5234",ID="101",TYPE="Quest",STEP="",LOCATION=AttuneLang["Silverpine Forest"],ID_WOWHEAD="1103",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="90",STAGE="100"}, -- Call of Water
 	-- {ID_ATTUNE="5234",ID="110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="972",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="101",STAGE="110"}, -- Water Sapta
 	{ID_ATTUNE="5234",ID="120",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_elemental_primal_water",FOLLOWS="100",STAGE="120"},
 
 	{ID_ATTUNE="5244",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 20",LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5244",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Loch Modan"],ID_WOWHEAD="94495",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Call of Water
+	{ID_ATTUNE="5244",ID="15",TYPE="Quest",STEP="",LOCATION=AttuneLang["Loch Modan"],ID_WOWHEAD="94494",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="15"}, -- Call of Water
+	{ID_ATTUNE="5244",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Loch Modan"],ID_WOWHEAD="94495",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="15",STAGE="20"}, -- Call of Water
 	{ID_ATTUNE="5244",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Wetlands"],ID_WOWHEAD="94497",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- Call of Water
 	{ID_ATTUNE="5244",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Wetlands"],ID_WOWHEAD="94499",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Call of Water
 	{ID_ATTUNE="5244",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Wetlands"],ID_WOWHEAD="94500",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Call of Water
@@ -1011,24 +1015,24 @@ local classSteps = {
 
 	{ID_ATTUNE="5239",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 50",LOCATION="",ID_WOWHEAD="50",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	-- {ID_ATTUNE="5239,ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8410",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Elemental Mastery
-	{ID_ATTUNE="5239",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8411",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Mastering the Elements
-	{ID_ATTUNE="5239",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8412",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21",STAGE="30"}, -- Spirit Totem
-	{ID_ATTUNE="5239",ID="40",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40",MARKER="dungeon"}, -- Da Voodoo
-	{ID_ATTUNE="5239",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["Zul'Gurub"],ID_WOWHEAD="20608",ICON="Interface\\Icons\\inv_feather_12",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Green Voodoo Feather
-	{ID_ATTUNE="5239",ID="51",TYPE="Item",STEP="",LOCATION=AttuneLang["Zul'Gurub"],ID_WOWHEAD="20607",ICON="Interface\\Icons\\inv_feather_13",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Blue Voodoo Feather
-	{ID_ATTUNE="5239",ID="52",TYPE="Item",STEP="",LOCATION=AttuneLang["Zul'Gurub"],ID_WOWHEAD="20606",ICON="Interface\\Icons\\inv_feather_14",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Amber Voodoo Feather
-	{ID_ATTUNE="5239",ID="60",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="52&51&50",STAGE="60",MARKER="dungeon"}, -- Da Voodoo
+	{ID_ATTUNE="5239",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8411",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Mastering the Elements
+	{ID_ATTUNE="5239",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8412",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21",STAGE="30"}, -- Spirit Totem
+	{ID_ATTUNE="5239",ID="40",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40",MARKER="dungeon"}, -- Da Voodoo
+	{ID_ATTUNE="5239",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["The Temple of Atal'Hakkar"],ID_WOWHEAD="20608",ICON="Interface\\Icons\\inv_feather_12",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Green Voodoo Feather
+	{ID_ATTUNE="5239",ID="51",TYPE="Item",STEP="",LOCATION=AttuneLang["The Temple of Atal'Hakkar"],ID_WOWHEAD="20607",ICON="Interface\\Icons\\inv_feather_13",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Blue Voodoo Feather
+	{ID_ATTUNE="5239",ID="52",TYPE="Item",STEP="",LOCATION=AttuneLang["The Temple of Atal'Hakkar"],ID_WOWHEAD="20606",ICON="Interface\\Icons\\inv_feather_14",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Amber Voodoo Feather
+	{ID_ATTUNE="5239",ID="60",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="52&51&50",STAGE="60",MARKER="dungeon"}, -- Da Voodoo
 	{ID_ATTUNE="5239",ID="70",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_feather_14",FOLLOWS="60",STAGE="70"},
 
 	{ID_ATTUNE="5237",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 50",LOCATION="",ID_WOWHEAD="50",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5237",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8410",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Elemental Mastery
-	{ID_ATTUNE="5237",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8411",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Mastering the Elements
-	{ID_ATTUNE="5237",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8412",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21&20",STAGE="30"}, -- Spirit Totem
-	{ID_ATTUNE="5237",ID="40",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40",MARKER="dungeon"}, -- Da Voodoo
-	{ID_ATTUNE="5237",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["Zul'Gurub"],ID_WOWHEAD="20608",ICON="Interface\\Icons\\inv_feather_12",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Green Voodoo Feather
-	{ID_ATTUNE="5237",ID="51",TYPE="Item",STEP="",LOCATION=AttuneLang["Zul'Gurub"],ID_WOWHEAD="20607",ICON="Interface\\Icons\\inv_feather_13",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Blue Voodoo Feather
-	{ID_ATTUNE="5237",ID="52",TYPE="Item",STEP="",LOCATION=AttuneLang["Zul'Gurub"],ID_WOWHEAD="20606",ICON="Interface\\Icons\\inv_feather_14",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Amber Voodoo Feather
-	{ID_ATTUNE="5237",ID="60",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="52&51&50",STAGE="60",MARKER="dungeon"}, -- Da Voodoo
+	{ID_ATTUNE="5237",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8410",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Elemental Mastery
+	{ID_ATTUNE="5237",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8411",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Mastering the Elements
+	{ID_ATTUNE="5237",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8412",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Spirit Totem
+	{ID_ATTUNE="5237",ID="40",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40",MARKER="dungeon"}, -- Da Voodoo
+	{ID_ATTUNE="5237",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["The Temple of Atal'Hakkar"],ID_WOWHEAD="20608",ICON="Interface\\Icons\\inv_feather_12",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Green Voodoo Feather
+	{ID_ATTUNE="5237",ID="51",TYPE="Item",STEP="",LOCATION=AttuneLang["The Temple of Atal'Hakkar"],ID_WOWHEAD="20607",ICON="Interface\\Icons\\inv_feather_13",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Blue Voodoo Feather
+	{ID_ATTUNE="5237",ID="52",TYPE="Item",STEP="",LOCATION=AttuneLang["The Temple of Atal'Hakkar"],ID_WOWHEAD="20606",ICON="Interface\\Icons\\inv_feather_14",FOLLOWS="40",STAGE="50", COUNT=2,MARKER="dungeon"}, -- Amber Voodoo Feather
+	{ID_ATTUNE="5237",ID="60",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="8413",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="52&51&50",STAGE="60",MARKER="dungeon"}, -- Da Voodoo
 	{ID_ATTUNE="5237",ID="70",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_feather_14",FOLLOWS="60",STAGE="70"},
 
 	{ID_ATTUNE="5238",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 58",LOCATION="",ID_WOWHEAD="58",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
@@ -1074,13 +1078,16 @@ local classSteps = {
 	{ID_ATTUNE="5257",ID="60",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\spell_shadow_summonsuccubus",FOLLOWS="50",STAGE="60"},
 
 	{ID_ATTUNE="5258",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 20",LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5258",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="65602",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- What Is Love?
+	{ID_ATTUNE="5258",ID="15",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1716",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="15"}, -- Devourer of Souls
+	{ID_ATTUNE="5258",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="65602",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="15",STAGE="20"}, -- What Is Love?
 	{ID_ATTUNE="5258",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="65603",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- The Binding
 	{ID_ATTUNE="5258",ID="40",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_warlock_incubus",FOLLOWS="30",STAGE="40"},
 
 	{ID_ATTUNE="5259",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 20",LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5259",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="65593",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Hearts of the Lovers
-	{ID_ATTUNE="5259",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="65601",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Love Hurts
+	{ID_ATTUNE="5259",ID="16",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="1507",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="15",OR=true}, -- Devourer of Souls
+	{ID_ATTUNE="5259",ID="15",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="1472",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="15",OR=true}, -- Devourer of Souls
+	{ID_ATTUNE="5259",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="65593",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="15",STAGE="20"}, -- Hearts of the Lovers
+	{ID_ATTUNE="5259",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="65601",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="16",STAGE="20"}, -- Love Hurts
 	{ID_ATTUNE="5259",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Undercity"],ID_WOWHEAD="65597",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- The Binding
 	{ID_ATTUNE="5259",ID="31",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="65610",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21",STAGE="30"}, -- Wish You Were Here
 	{ID_ATTUNE="5259",ID="40",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="30",STAGE="40"},
@@ -1114,82 +1121,82 @@ local classSteps = {
 	{ID_ATTUNE="5263",ID="50",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_orb_03",FOLLOWS="40",STAGE="50"},
 
 	{ID_ATTUNE="5266",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 30",LOCATION="",ID_WOWHEAD="30",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5266",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1798",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Seeking Strahad
+	{ID_ATTUNE="5266",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1798",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Seeking Strahad
 	{ID_ATTUNE="5266",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dun Morogh"],ID_WOWHEAD="1758",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- Tome of the Cabal
 	{ID_ATTUNE="5266",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Ironforge"],ID_WOWHEAD="1802",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Tome of the Cabal
-	{ID_ATTUNE="5266",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1804",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Tome of the Cabal
-	{ID_ATTUNE="5266",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1795",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Binding
+	{ID_ATTUNE="5266",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1804",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Tome of the Cabal
+	{ID_ATTUNE="5266",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1795",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Binding
 	{ID_ATTUNE="5266",ID="70",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\spell_shadow_summonfelhunter",FOLLOWS="60",STAGE="70"},
 
 	{ID_ATTUNE="5267",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 30",LOCATION="",ID_WOWHEAD="30",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5267",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="2996",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Seeking Strahad
-	{ID_ATTUNE="5267",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="3001",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Seeking Strahad
+	{ID_ATTUNE="5267",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="2996",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Seeking Strahad
+	{ID_ATTUNE="5267",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="3001",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Seeking Strahad
 	{ID_ATTUNE="5267",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1801",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Tome of the Cabal
 	{ID_ATTUNE="5267",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1803",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Tome of the Cabal
 	{ID_ATTUNE="5267",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1805",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Tome of the Cabal
-	{ID_ATTUNE="5267",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1795",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Binding
+	{ID_ATTUNE="5267",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1795",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Binding
 	{ID_ATTUNE="5267",ID="70",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\spell_shadow_summonfelhunter",FOLLOWS="60",STAGE="70"},
 
 	{ID_ATTUNE="5268",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 31",LOCATION="",ID_WOWHEAD="31",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5268",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4736",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
-	{ID_ATTUNE="5268",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4738",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
-	{ID_ATTUNE="5268",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1796",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Components for the Enchanted Gold Bloodrobe
+	{ID_ATTUNE="5268",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4736",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
+	{ID_ATTUNE="5268",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4738",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
+	{ID_ATTUNE="5268",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1796",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5268",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stranglethorn Vale"],ID_WOWHEAD="4781",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Components for the Enchanted Gold Bloodrobe
-	{ID_ATTUNE="5268",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4782",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Components for the Enchanted Gold Bloodrobe
+	{ID_ATTUNE="5268",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4782",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5268",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4783",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5268",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4784",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5268",ID="80",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4786",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- The Completed Robe
 	{ID_ATTUNE="5268",ID="90",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_chest_cloth_25",FOLLOWS="80",STAGE="90"},
 
 	{ID_ATTUNE="5269",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 31",LOCATION="",ID_WOWHEAD="31",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5269",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4737",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
-	{ID_ATTUNE="5269",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4739",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
-	{ID_ATTUNE="5269",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1796",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Components for the Enchanted Gold Bloodrobe
+	{ID_ATTUNE="5269",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4737",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
+	{ID_ATTUNE="5269",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4739",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- In Search of Menara Voidrender
+	{ID_ATTUNE="5269",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1796",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5269",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stranglethorn Vale"],ID_WOWHEAD="4781",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Components for the Enchanted Gold Bloodrobe
-	{ID_ATTUNE="5269",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4782",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Components for the Enchanted Gold Bloodrobe
+	{ID_ATTUNE="5269",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4782",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5269",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4783",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5269",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4784",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70"}, -- Components for the Enchanted Gold Bloodrobe
 	{ID_ATTUNE="5269",ID="80",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4786",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- The Completed Robe
 	{ID_ATTUNE="5269",ID="90",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_chest_cloth_25",FOLLOWS="80",STAGE="90"},
 
 	{ID_ATTUNE="5270",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 35",LOCATION="",ID_WOWHEAD="35",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5270",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4965",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
-	{ID_ATTUNE="5270",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4967",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
+	{ID_ATTUNE="5270",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4965",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
+	{ID_ATTUNE="5270",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4968",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
 	{ID_ATTUNE="5270",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="1799",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Fragments of the Orb of Orahil
 	{ID_ATTUNE="5270",ID="41",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4962",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40", OR=true}, -- Shard of a Felhound
 	{ID_ATTUNE="5270",ID="42",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4963",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40", OR=true}, -- Shard of an Infernal
 	{ID_ATTUNE="5270",ID="45",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="4961",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="41",STAGE="45"}, -- Cleansing of the Orb of Orahil
 	{ID_ATTUNE="5270",ID="46",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="4961",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="42",STAGE="45"}, -- Cleansing of the Orb of Orahil
-    {ID_ATTUNE="5270",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="45",STAGE="50"}, -- Returning the Cleansed Orb
-    {ID_ATTUNE="5270",ID="51",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="46",STAGE="50"}, -- Returning the Cleansed Orb
+    {ID_ATTUNE="5270",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="45",STAGE="50"}, -- Returning the Cleansed Orb
+    {ID_ATTUNE="5270",ID="51",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="46",STAGE="50"}, -- Returning the Cleansed Orb
 	{ID_ATTUNE="5270",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4964",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Completed Orb of Dar'Orahil
 	{ID_ATTUNE="5270",ID="61",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4975",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="51",STAGE="60"}, -- The Completed Orb of Noh'Orahil
 	{ID_ATTUNE="5270",ID="70",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_orb_03",FOLLOWS="61|60",STAGE="70"},
 
 	{ID_ATTUNE="5271",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 35",LOCATION="",ID_WOWHEAD="35",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5271",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4968",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
-	{ID_ATTUNE="5271",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4969",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
+	{ID_ATTUNE="5271",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4967",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
+	{ID_ATTUNE="5271",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4969",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Knowledge of the Orb of Orahil
 	{ID_ATTUNE="5271",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="1799",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Fragments of the Orb of Orahil
 	{ID_ATTUNE="5271",ID="41",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4962",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40", OR=true}, -- Shard of a Felhound
 	{ID_ATTUNE="5271",ID="42",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4963",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40", OR=true}, -- Shard of an Inferna
     {ID_ATTUNE="5271",ID="45",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="4961",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="41",STAGE="45"}, -- Cleansing of the Orb of Orahill
     {ID_ATTUNE="5271",ID="46",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dustwallow Marsh"],ID_WOWHEAD="4961",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="42",STAGE="45"}, -- Cleansing of the Orb of Orahill
-	{ID_ATTUNE="5271",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="45",STAGE="50"}, -- Returning the Cleansed Orb
-	{ID_ATTUNE="5271",ID="51",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="46",STAGE="50"}, -- Returning the Cleansed Orb
+	{ID_ATTUNE="5271",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="45",STAGE="50"}, -- Returning the Cleansed Orb
+	{ID_ATTUNE="5271",ID="51",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4976",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="46",STAGE="50"}, -- Returning the Cleansed Orb
 	{ID_ATTUNE="5271",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4964",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="60"}, -- The Completed Orb of Dar'Orahil
 	{ID_ATTUNE="5271",ID="61",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4975",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="51",STAGE="60"}, -- The Completed Orb of Noh'Orahil
 	{ID_ATTUNE="5271",ID="70",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_orb_03",FOLLOWS="61|60",STAGE="70"},
 
 	{ID_ATTUNE="5272",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 40",LOCATION="",ID_WOWHEAD="40",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5272",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4487",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
-	{ID_ATTUNE="5272",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4488",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
-	{ID_ATTUNE="5272",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4490",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Summon Felsteed
+	{ID_ATTUNE="5272",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4487",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
+	{ID_ATTUNE="5272",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4488",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
+	{ID_ATTUNE="5272",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4490",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="21|20",STAGE="30"}, -- Summon Felsteed
 	{ID_ATTUNE="5272",ID="40",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\spell_nature_swiftness",FOLLOWS="30",STAGE="40"},
 
 	{ID_ATTUNE="5273",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 40",LOCATION="",ID_WOWHEAD="40",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
-	{ID_ATTUNE="5273",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="3631",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
-	{ID_ATTUNE="5273",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4489",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
-	{ID_ATTUNE="5273",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="4490",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20|21",STAGE="30"}, -- Summon Felsteed
+	{ID_ATTUNE="5273",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="3631",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
+	{ID_ATTUNE="5273",ID="21",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4489",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- Summon Felsteed
+	{ID_ATTUNE="5273",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="4490",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20|21",STAGE="30"}, -- Summon Felsteed
 	{ID_ATTUNE="5273",ID="40",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\spell_nature_swiftness",FOLLOWS="30",STAGE="40"},
 
 	{ID_ATTUNE="5274",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 50",LOCATION="",ID_WOWHEAD="50",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
@@ -1244,19 +1251,19 @@ local classSteps = {
 	{ID_ATTUNE="5287",ID="24",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
 	{ID_ATTUNE="5287",ID="25",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="94003",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20", OR=true}, -- The Skybreaker Bulwark
 	{ID_ATTUNE="5287",ID="29",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
-	{ID_ATTUNE="5287",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1498",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- Path of Defense
+	{ID_ATTUNE="5287",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1498",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- Path of Defense
 	{ID_ATTUNE="5287",ID="31",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
 	{ID_ATTUNE="5287",ID="33",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1819",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="23",STAGE="30"}, -- Ulag the Cleaver
 	{ID_ATTUNE="5287",ID="34",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="30"},
 	{ID_ATTUNE="5287",ID="35",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="263993",ICON="Interface\\Icons\\inv_shield_13",FOLLOWS="25",STAGE="30"}, -- item: Skybreaker Bulwark
 	{ID_ATTUNE="5287",ID="39",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
-	{ID_ATTUNE="5287",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1502",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Thun'grim Firegaze
+	{ID_ATTUNE="5287",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1502",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Thun'grim Firegaze
 	{ID_ATTUNE="5287",ID="41",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
 	{ID_ATTUNE="5287",ID="43",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1820",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="33",STAGE="40"}, -- Speak with Coleman
 	{ID_ATTUNE="5287",ID="44",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="40"},
 	{ID_ATTUNE="5287",ID="45",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="94003",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="35",STAGE="40"}, -- The Skybreaker Bulwark
 	{ID_ATTUNE="5287",ID="49",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
-	{ID_ATTUNE="5287",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1503",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Forged Steel
+	{ID_ATTUNE="5287",ID="50",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1503",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Forged Steel
 	{ID_ATTUNE="5287",ID="51",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	{ID_ATTUNE="5287",ID="53",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="43",STAGE="50"}, -- Agamand Heirlooms
 	{ID_ATTUNE="5287",ID="54",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
@@ -1318,26 +1325,24 @@ local classSteps = {
 	{ID_ATTUNE="5291",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 20",LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	{ID_ATTUNE="5291",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1823",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Speak with Ruga
 	{ID_ATTUNE="5291",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1824",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- Trial at the Field of Giants
-	{ID_ATTUNE="5291",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1825",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Speak with Thun'grim
-	{ID_ATTUNE="5291",ID="50",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1838",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Brutal Armor
+	{ID_ATTUNE="5291",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1825",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- Speak with Thun'grim
+	{ID_ATTUNE="5291",ID="50",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1838",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="40",STAGE="50"}, -- Brutal Armor
 	{ID_ATTUNE="5291",ID="51",TYPE="Item",STEP="",LOCATION=AttuneLang["Stonetalon Mountains"],ID_WOWHEAD="7126",ICON="Interface\\Icons\\inv_ore_tin_01",FOLLOWS="50",STAGE="55", COUNT=15}, -- Smoky Iron Ingot
 	{ID_ATTUNE="5291",ID="52",TYPE="Item",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="7127",ICON="Interface\\Icons\\inv_misc_dust_02",FOLLOWS="50",STAGE="55", COUNT=10}, -- Powdered Azurite
 	{ID_ATTUNE="5291",ID="53",TYPE="Item",STEP="",LOCATION="",ID_WOWHEAD="3575",ICON="Interface\\Icons\\inv_ingot_iron",FOLLOWS="50",STAGE="55", COUNT=10}, -- Iron Bar
 	{ID_ATTUNE="5291",ID="54",TYPE="Item",STEP="",LOCATION=AttuneLang["Razorfen Kraul"],ID_WOWHEAD="6841",ICON="Interface\\Icons\\inv_potion_01",FOLLOWS="50",STAGE="55",MARKER='dungeon'}, -- Vial of Phlogiston
-    {ID_ATTUNE="5291",ID="57",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1838",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="51&52&53&54",STAGE="57"}, -- Brutal Armor
-	{ID_ATTUNE="5291",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1839",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Ula'elek and the Brutal Gauntlets
-	{ID_ATTUNE="5291",ID="61",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1840",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Orm Stonehoof and the Brutal Helm
-	{ID_ATTUNE="5291",ID="62",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1841",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Velora Nitely and the Brutal Legguards
-	{ID_ATTUNE="5291",ID="63",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1848",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Brutal Hauberk
+    {ID_ATTUNE="5291",ID="57",TYPE="Turn In",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1838",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="51&52&53&54",STAGE="57"}, -- Brutal Armor
+	{ID_ATTUNE="5291",ID="63",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1848",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="58"}, -- Brutal Hauberk
+	{ID_ATTUNE="5291",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1839",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="63",STAGE="60"}, -- Ula'elek and the Brutal Gauntlets
+	{ID_ATTUNE="5291",ID="61",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1840",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="63",STAGE="60"}, -- Orm Stonehoof and the Brutal Helm
+	{ID_ATTUNE="5291",ID="62",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1841",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="63",STAGE="60"}, -- Velora Nitely and the Brutal Legguards
 	{ID_ATTUNE="5291",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1842",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70"}, -- Satyr Hooves
 	{ID_ATTUNE="5291",ID="71",TYPE="Quest",STEP="",LOCATION=AttuneLang["Thunder Bluff"],ID_WOWHEAD="1844",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="61",STAGE="70"}, -- Chimaeric Horn
 	{ID_ATTUNE="5291",ID="72",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1846",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="62",STAGE="70"}, -- Dragonmaw Shinbones
-    {ID_ATTUNE="5291",ID="73",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="63",STAGE="70"},
 	{ID_ATTUNE="5291",ID="80",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1843",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- Brutal Gauntlets
 	{ID_ATTUNE="5291",ID="81",TYPE="Quest",STEP="",LOCATION=AttuneLang["Thunder Bluff"],ID_WOWHEAD="1845",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="71",STAGE="80"}, -- Brutal Helm
 	{ID_ATTUNE="5291",ID="82",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tirisfal Glades"],ID_WOWHEAD="1847",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="72",STAGE="80"}, -- Brutal Legguards
-    {ID_ATTUNE="5291",ID="83",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="73",STAGE="80"},
-	{ID_ATTUNE="5291",ID="90",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_chest_chain_07",FOLLOWS="80&83&82&81",STAGE="90"},
+	{ID_ATTUNE="5291",ID="90",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_chest_chain_07",FOLLOWS="80&82&81",STAGE="90"},
 
 	{ID_ATTUNE="5292",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 20",LOCATION="",ID_WOWHEAD="20",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	{ID_ATTUNE="5292",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Redridge Mountains"],ID_WOWHEAD="1698",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- Yorus Barleybrew
@@ -1349,23 +1354,23 @@ local classSteps = {
 	{ID_ATTUNE="5292",ID="53",TYPE="Item",STEP="",LOCATION=AttuneLang["Stonetalon Mountains"],ID_WOWHEAD="6840",ICON="Interface\\Icons\\inv_misc_horn_02",FOLLOWS="50",STAGE="55"}, -- Galvanized Horn
 	{ID_ATTUNE="5292",ID="54",TYPE="Item",STEP="",LOCATION=AttuneLang["Razorfen Kraul"],ID_WOWHEAD="6841",ICON="Interface\\Icons\\inv_potion_01",FOLLOWS="50",STAGE="55",MARKER='dungeon'}, -- Vial of Phlogiston
 	{ID_ATTUNE="5292",ID="57",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="1701",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="51&52&53&54",STAGE="57"}, -- Fire Hardened Mail
-	{ID_ATTUNE="5292",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dun Morogh"],ID_WOWHEAD="1704",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Klockmort Spannerspan
-	{ID_ATTUNE="5292",ID="61",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="1700",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Grimand Elmore
-	{ID_ATTUNE="5292",ID="62",TYPE="Quest",STEP="",LOCATION=AttuneLang["Teldrassil"],ID_WOWHEAD="1703",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Mathiel
-	{ID_ATTUNE="5292",ID="63",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="1782",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="60"}, -- Furen's Armor
+	{ID_ATTUNE="5292",ID="63",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="1782",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="57",STAGE="58"}, -- Furen's Armor
+	{ID_ATTUNE="5292",ID="60",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dun Morogh"],ID_WOWHEAD="1704",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="63",STAGE="60"}, -- Klockmort Spannerspan
+	{ID_ATTUNE="5292",ID="61",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="1700",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="63",STAGE="60"}, -- Grimand Elmore
+	{ID_ATTUNE="5292",ID="62",TYPE="Quest",STEP="",LOCATION=AttuneLang["Teldrassil"],ID_WOWHEAD="1703",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="63",STAGE="60"}, -- Mathiel
 	{ID_ATTUNE="5292",ID="70",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dun Morogh"],ID_WOWHEAD="1708",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="70"}, -- Iron Coral
 	{ID_ATTUNE="5292",ID="71",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="1705",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="61",STAGE="70"}, -- Burning Blood
 	{ID_ATTUNE="5292",ID="72",TYPE="Quest",STEP="",LOCATION=AttuneLang["Teldrassil"],ID_WOWHEAD="1710",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="62",STAGE="70"}, -- Sunscorched Shells
-	{ID_ATTUNE="5292",ID="73",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="63",STAGE="70"},
 	{ID_ATTUNE="5292",ID="80",TYPE="Quest",STEP="",LOCATION=AttuneLang["Dun Morogh"],ID_WOWHEAD="1709",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="80"}, -- Klockmort's Creation
 	{ID_ATTUNE="5292",ID="81",TYPE="Quest",STEP="",LOCATION=AttuneLang["Elwynn Forest"],ID_WOWHEAD="1706",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="71",STAGE="80"}, -- Grimand's Armor
 	{ID_ATTUNE="5292",ID="82",TYPE="Quest",STEP="",LOCATION=AttuneLang["Teldrassil"],ID_WOWHEAD="1711",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="72",STAGE="80"}, -- Mathiel's Armor
-	{ID_ATTUNE="5292",ID="83",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="73",STAGE="80"},
-	{ID_ATTUNE="5292",ID="90",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_warrior_savageblow",FOLLOWS="80&83&82&81",STAGE="90"},
+	{ID_ATTUNE="5292",ID="90",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\ability_warrior_savageblow",FOLLOWS="80&82&81",STAGE="90"},
 
 	{ID_ATTUNE="5293",ID="10",TYPE="Level",STEP=AttuneLang["Reach level"].." 30",LOCATION="",ID_WOWHEAD="30",ICON="Interface\\Icons\\spell_holy_innerfire",FOLLOWS="0",STAGE="10"},
 	{ID_ATTUNE="5293",ID="20",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1718",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- The Islander
-	{ID_ATTUNE="5293",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["Durotar"],ID_WOWHEAD="1719",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- The Affray
+	{ID_ATTUNE="5293",ID="30",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Barrens"],ID_WOWHEAD="1719",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="20",STAGE="30"}, -- The Affray
+    {ID_ATTUNE="5293",ID="44",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1791",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- The Windwatcher
+    {ID_ATTUNE="5293",ID="64",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1712",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="44",STAGE="45"}, -- Cyclonian
 	
     -- {ID_ATTUNE="5293",ID="40",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="1791",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="40"}, -- The Windwatcher
 	-- Essence of the Exile stays on the left. One empty column, then liferoot and the tusks on the same row as the essence item.
@@ -1373,36 +1378,36 @@ local classSteps = {
 	-- {ID_ATTUNE="5293",ID="40",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
     {ID_ATTUNE="5293",ID="41",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 	{ID_ATTUNE="5293",ID="42",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
+	{ID_ATTUNE="5293",ID="45",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="64",STAGE="50"},
 	-- {ID_ATTUNE="5293",ID="52",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
-    {ID_ATTUNE="5293",ID="44",TYPE="Quest",STEP="",LOCATION=AttuneLang["Hillsbrad Foothills"],ID_WOWHEAD="1791",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="30",STAGE="50"}, -- The Windwatcher
 	{ID_ATTUNE="5293",ID="46",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
-	{ID_ATTUNE="5293",ID="48",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1714",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="50"}, -- Essence of the Exile
+	{ID_ATTUNE="5293",ID="48",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1714",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="64",STAGE="50"}, -- Essence of the Exile
 	-- {ID_ATTUNE="5293",ID="49",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
     -- {ID_ATTUNE="5293",ID="50",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="50"},
 
 	{ID_ATTUNE="5293",ID="49",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="55"},
 	{ID_ATTUNE="5293",ID="50",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="55"},
 	{ID_ATTUNE="5293",ID="51",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="55"},
-    {ID_ATTUNE="5293",ID="52",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="55"},
+    {ID_ATTUNE="5293",ID="52",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="45",STAGE="55"},
 	{ID_ATTUNE="5293",ID="59",TYPE="Item",STEP="",LOCATION=AttuneLang["Arathi Highlands"],ID_WOWHEAD="4480",ICON="Interface\\Icons\\inv_jewelry_talisman_02",FOLLOWS="48",STAGE="55", COUNT=8}, -- Thundering Charm
 	{ID_ATTUNE="5293",ID="60",TYPE="Item",STEP="",LOCATION=AttuneLang["Arathi Highlands"],ID_WOWHEAD="4479",ICON="Interface\\Icons\\inv_jewelry_talisman_01",FOLLOWS="48",STAGE="55", COUNT=8}, -- Burning Charm
 	{ID_ATTUNE="5293",ID="61",TYPE="Item",STEP="",LOCATION=AttuneLang["Arathi Highlands"],ID_WOWHEAD="4481",ICON="Interface\\Icons\\inv_jewelry_talisman_05",FOLLOWS="48",STAGE="55", COUNT=8}, -- Cresting Charm
     
 	-- {ID_ATTUNE="5293",ID="62",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
 	{ID_ATTUNE="5293",ID="62",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
-    {ID_ATTUNE="5293",ID="63",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
-    {ID_ATTUNE="5293",ID="64",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1712",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="44",STAGE="60"}, -- Cyclonian
+	{ID_ATTUNE="5293",ID="58",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
+    {ID_ATTUNE="5293",ID="63",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="52",STAGE="60"},
     {ID_ATTUNE="5293",ID="65",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
     {ID_ATTUNE="5293",ID="66",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1714",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="61&60&59",STAGE="60"}, -- Essence of the Exile
     -- {ID_ATTUNE="5293",ID="67",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
 	-- {ID_ATTUNE="5293",ID="67",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="60"},
 
     {ID_ATTUNE="5293",ID="68",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="65"},
-	{ID_ATTUNE="5293",ID="69",TYPE="Item",STEP="",LOCATION=AttuneLang["Wetlands"],ID_WOWHEAD="3357",ICON="Interface\\Icons\\inv_misc_root_02",FOLLOWS="64",STAGE="65", COUNT=8}, -- Liferoot
-	{ID_ATTUNE="5293",ID="70",TYPE="Item",STEP="",LOCATION=AttuneLang["Stranglethorn Vale"],ID_WOWHEAD="3901",ICON="Interface\\Icons\\inv_misc_bone_06",FOLLOWS="64",STAGE="65", COUNT=30}, -- Bloodscalp Tusk
+	{ID_ATTUNE="5293",ID="69",TYPE="Item",STEP="",LOCATION=AttuneLang["Wetlands"],ID_WOWHEAD="3357",ICON="Interface\\Icons\\inv_misc_root_02",FOLLOWS="63",STAGE="65", COUNT=8}, -- Liferoot
+	{ID_ATTUNE="5293",ID="70",TYPE="Item",STEP="",LOCATION=AttuneLang["Stranglethorn Vale"],ID_WOWHEAD="3901",ICON="Interface\\Icons\\inv_misc_bone_06",FOLLOWS="63",STAGE="65", COUNT=30}, -- Bloodscalp Tusk
 	-- {ID_ATTUNE="5293",ID="70",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="65"},
 	{ID_ATTUNE="5293",ID="71",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="65"},
-	{ID_ATTUNE="5293",ID="72",TYPE="Item",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="6851",ICON="Interface\\Icons\\inv_stone_01",FOLLOWS="66&64",STAGE="65"}, -- Essence of the Exile
+	{ID_ATTUNE="5293",ID="72",TYPE="Item",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="6851",ICON="Interface\\Icons\\inv_stone_01",FOLLOWS="66",STAGE="65"}, -- Essence of the Exile
 	-- {ID_ATTUNE="5293",ID="73",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="65"},
 	{ID_ATTUNE="5293",ID="80",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1712",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="72&69&70",STAGE="70"}, -- Cyclonian
 	{ID_ATTUNE="5293",ID="90",TYPE="Quest",STEP="",LOCATION=AttuneLang["Alterac Mountains"],ID_WOWHEAD="1713",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="80",STAGE="80"}, -- The Summoning
@@ -1618,6 +1623,7 @@ local classQuestInfo = {
 	[1806]={20,1},
 	[1794]={20,1},
 	[1793]={20,1},
+	[94427]={12,1},
 	[94434]={12,1},
 	[94435]={12,1},
 	[94436]={12,1},
@@ -1833,36 +1839,37 @@ local classQuestInfo = {
 	[1532]={30,1},
 	[1531]={30,1},
 	[94789]={30,1},
-	[96264]={33,1},
-	[79358]={40,1},
-	[96135]={40,1},
-	[96016]={40,1},
-	[79360]={33,1},
-	[79364]={33,1},
-	[79361]={40,1},
-	[79366]={40,1},
-	[79442]={40,1},
-	[96243]={10,1},
+	[96264]={30,1},
+	[79358]={30,1},
+	[96135]={30,1},
+	[96016]={30,1},
+	[79360]={30,1},
+	[79364]={30,1},
+	[79361]={30,1},
+	[79366]={30,1},
+	[79442]={30,1},
+	[96243]={4,1},
 	[94373]={4,1},
 	[94374]={4,1},
 	[94375]={4,1},
 	[94449]={10,1},
-	[94465]={11,1},
-	[94466]={14,1},
-	[94467]={14,1},
-	[94468]={14,1},
+	[94465]={10,1},
+	[94466]={10,1},
+	[94467]={10,1},
+	[94468]={10,1},
 	[97243]={10,1},
 	[97244]={10,1},
 	[97245]={10,1},
 	[97257]={10,1},
-	[94495]={22,1},
-	[94497]={22,1},
-	[94499]={22,1},
-	[94500]={23,1},
-	[94501]={23,1},
-	[94502]={23,1},
-	[94503]={23,1},
-	[94505]={23,1},
+	[94494]={20,1},
+	[94495]={20,1},
+	[94497]={20,1},
+	[94499]={20,1},
+	[94500]={20,1},
+	[94501]={20,1},
+	[94502]={20,1},
+	[94503]={20,1},
+	[94505]={20,1},
 	[8410]={50,1},
 	[8411]={50,1},
 	[8412]={50,1},
@@ -2257,6 +2264,7 @@ local classQuestGivers = {
 	[91861] = {1421, 65.0, 34.2, "Charred Remains"}, -- Charred Remains, Fenris Isle
 	[91862] = {1421, 65.7, 27.4, "Lumina Windsinger"}, -- Lumina Windsinger, Fenris Keep. Also pinned nearby, including 65.6, 23.2.
 	[96204] = {1421, 65.7, 27.4, "Lumina Windsinger"}, -- Lumina Windsinger, Fenris Keep. Turn-in is the Sepulcher at 43.2, 41.0.
+	[94427] = {1420, 22.0, 44.6, "Danitha Morr"}, -- Danitha Morr, Bandarion Keep. Turn in to Tanis Alderwood in Undercity.
 	[94434] = {1458, 65.4, 37.8, "Tanis Alderwood"}, -- Tanis Alderwood, Undercity. Also pinned nearby in the Trade Quarter.
 	[94435] = {1458, 65.4, 37.8, "Tanis Alderwood"}, -- Tanis Alderwood
 	[94436] = {1420, 22.0, 44.6, "Danitha Morr"}, -- Danitha Morr, Bandarion Keep
@@ -2485,6 +2493,7 @@ local classQuestGivers = {
 	[97244] = {2991, 51.2, 86.0, "Olariaan Swiftburn"}, -- Olariaan Swiftburn, Shrine of Flames, Gustberry Lowlands
 	[97245] = {2991, 51.2, 86.0, "Olariaan Swiftburn"}, -- Olariaan Swiftburn, Shrine of Flames, Gustberry Lowlands
 	[97257] = {2991, 51.2, 86.0, "Olariaan Swiftburn"}, -- Olariaan Swiftburn, Shrine of Flames. Turn in to Sessaria Skystride, Valanaar 58.2, 78.4.
+	[94494] = {1426, 47.4, 52, "Ingrid Dunwald"}, -- Ingrid Dunwald, Dun Morogh. Also starts from Eldrun Stormbreaker, Ironforge 47.4, 13.6.
 	[94495] = {1432, 41.8, 19, "Norric Lochthane"}, -- Norric Lochthane, Loch Modan
 	[94497] = {1437, 65.6, 76.4, "Hervdana Saegrund"}, -- Hervdana Saegrund, Wetlands
 	[94499] = {1437, 65.6, 76.4, "Hervdana Saegrund"}, -- Hervdana Saegrund, Wetlands

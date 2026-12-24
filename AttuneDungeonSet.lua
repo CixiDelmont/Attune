@@ -16,10 +16,12 @@ local DUNGEON = "dungeon"
 local QUEST_ICON = "Interface\\Icons\\inv_scroll_03"
 
 -- Alliance / Horde: An Earnest Proposition, Just Compensation, Anthion's Parting Words, Saving the Best for Last.
+-- Forever replaced the Classic hand-in quests (8905-8959, 8999-9022) with 84147-84210; 97411-97414 and
+-- 97447-97450 are the Horde paladin and Alliance shaman versions. Bodley's Unfortunate Fate only opens after the new ones.
 -- gear: the Dungeon Set 1 pieces each of those quests takes, as {item id, icon}.
 local classes = {
 	{ CLASS = "DRUID",
-		Alliance = {8905, 8926, 8951, 8999}, Horde = {8913, 8927, 9016, 9007},
+		Alliance = {84147, 84163, 84179, 84195}, Horde = {84155, 84171, 84187, 84203},
 		gear = {
 			{ {16714, "inv_bracer_09"} }, -- Wildheart Bracers
 			{ {16716, "inv_belt_15"}, {16717, "inv_gauntlets_17"} }, -- Wildheart Belt, Wildheart Gloves
@@ -28,7 +30,7 @@ local classes = {
 		},
 	},
 	{ CLASS = "HUNTER",
-		Alliance = {8906, 8931, 8952, 9000}, Horde = {8914, 8938, 9017, 9008},
+		Alliance = {84148, 84164, 84180, 84196}, Horde = {84156, 84172, 84188, 84204},
 		gear = {
 			{ {16681, "inv_bracer_17"} }, -- Beaststalker's Bindings
 			{ {16680, "inv_belt_28"}, {16676, "inv_gauntlets_10"} }, -- Beaststalker's Belt, Beaststalker's Gloves
@@ -37,7 +39,7 @@ local classes = {
 		},
 	},
 	{ CLASS = "MAGE",
-		Alliance = {8907, 8932, 8953, 9001}, Horde = {8915, 8939, 9018, 9014},
+		Alliance = {84149, 84165, 84181, 84197}, Horde = {84157, 84173, 84189, 84205},
 		gear = {
 			{ {16683, "inv_jewelry_ring_23"} }, -- Magister's Bindings
 			{ {16685, "inv_belt_08"}, {16684, "inv_gauntlets_17"} }, -- Magister's Belt, Magister's Gloves
@@ -45,9 +47,8 @@ local classes = {
 			{ {16686, "inv_crown_02"}, {16688, "inv_chest_cloth_25"} }, -- Magister's Crown, Magister's Robes
 		},
 	},
-	-- Horde paladins use Forever quests 97411-97414. Each offers a choice of three rewards.
 	{ CLASS = "PALADIN",
-		Alliance = {8908, 8933, 8954, 9002}, Horde = {97411, 97412, 97413, 97414},
+		Alliance = {84150, 84166, 84182, 84198}, Horde = {97411, 97412, 97413, 97414},
 		gear = {
 			{ {16722, "inv_bracer_14"} }, -- Lightforge Bracers
 			{ {16723, "inv_belt_11"}, {16724, "inv_gauntlets_19"} }, -- Lightforge Belt, Lightforge Gauntlets
@@ -56,7 +57,7 @@ local classes = {
 		},
 	},
 	{ CLASS = "PRIEST",
-		Alliance = {8909, 8934, 8955, 9003}, Horde = {8916, 8940, 9019, 9009},
+		Alliance = {84151, 84167, 84183, 84199}, Horde = {84158, 84174, 84190, 84206},
 		gear = {
 			{ {16697, "inv_belt_31"} }, -- Devout Bracers
 			{ {16696, "inv_belt_10"}, {16692, "inv_gauntlets_14"} }, -- Devout Belt, Devout Gloves
@@ -65,7 +66,7 @@ local classes = {
 		},
 	},
 	{ CLASS = "ROGUE",
-		Alliance = {8910, 8935, 8956, 9004}, Horde = {8917, 8941, 9020, 9010},
+		Alliance = {84152, 84168, 84184, 84200}, Horde = {84159, 84175, 84191, 84207},
 		gear = {
 			{ {16710, "inv_bracer_07"} }, -- Shadowcraft Bracers
 			{ {16713, "inv_belt_03"}, {16712, "inv_gauntlets_24"} }, -- Shadowcraft Belt, Shadowcraft Gloves
@@ -73,9 +74,8 @@ local classes = {
 			{ {16707, "inv_helmet_41"}, {16721, "inv_chest_leather_07"} }, -- Shadowcraft Cap, Shadowcraft Tunic
 		},
 	},
-	-- Alliance shamans use Forever quests 97447-97450. Each offers a choice of three rewards.
 	{ CLASS = "SHAMAN",
-		Alliance = {97447, 97448, 97449, 97450}, Horde = {8918, 8942, 8957, 9011},
+		Alliance = {97447, 97448, 97449, 97450}, Horde = {84160, 84176, 84192, 84208},
 		gear = {
 			{ {16671, "inv_bracer_02"} }, -- Bindings of Elements
 			{ {16673, "inv_belt_16"}, {16672, "inv_gauntlets_11"} }, -- Cord of Elements, Gauntlets of Elements
@@ -84,7 +84,7 @@ local classes = {
 		},
 	},
 	{ CLASS = "WARLOCK",
-		Alliance = {8911, 8936, 8958, 9005}, Horde = {8919, 8943, 9021, 9012},
+		Alliance = {84153, 84169, 84185, 84201}, Horde = {84161, 84177, 84193, 84209},
 		gear = {
 			{ {16703, "inv_bracer_13"} }, -- Dreadmist Bracers
 			{ {16702, "inv_belt_12"}, {16705, "inv_gauntlets_32"} }, -- Dreadmist Belt, Dreadmist Wraps
@@ -93,7 +93,7 @@ local classes = {
 		},
 	},
 	{ CLASS = "WARRIOR",
-		Alliance = {8912, 8937, 8959, 9006}, Horde = {8920, 8944, 9022, 9013},
+		Alliance = {84154, 84170, 84186, 84202}, Horde = {84162, 84178, 84194, 84210},
 		gear = {
 			{ {16735, "inv_bracer_18"} }, -- Bracers of Valor
 			{ {16736, "inv_belt_34"}, {16737, "inv_gauntlets_26"} }, -- Belt of Valor, Gauntlets of Valor
@@ -122,33 +122,32 @@ local factions = {
 	},
 }
 
--- Bodley gives each player one version of these four quests. Wowhead limits some versions to
--- certain classes, and lists no class on the others. Each class gets the versions limited to it
--- plus the versions open to everyone, drawn side by side as OR steps.
+-- Bodley gives each player one version of these four quests. Which one depends on the class
+-- (class lists from the Questie database; every class has exactly one version per quest).
 -- {quest id, where the objective is, classes (nil for everyone)}
 local components = {
-	{8962, L["Silithus"], {WARRIOR = true, MAGE = true}},            -- Druidical Remains, Hive'Regal
-	{8963, L["Winterspring"], {WARLOCK = true, DRUID = true}},       -- Starbreeze Village Relic, Frostwhisper Gorge
+	{8962, L["Silithus"], {WARRIOR = true, MAGE = true}}, -- Druidical Remains, Hive'Regal
+	{8963, L["Winterspring"], {WARLOCK = true, DRUID = true}}, -- Starbreeze Village Relic, Frostwhisper Gorge
 	{8964, L["Eastern Plaguelands"], {HUNTER = true, ROGUE = true}}, -- Brilliant Sword of Zealotry, Tyr's Hand
-	{8965, L["Hillsbrad Foothills"]},                                -- Soul Ashes of the Banished, Purgation Isle
+	{8965, L["Hillsbrad Foothills"], {PALADIN = true, PRIEST = true, SHAMAN = true}}, -- Soul Ashes of the Banished, Purgation Isle
 }
 local leftPiece = {
-	{8966, L["Lower Blackrock Spire"]},                     -- Mor Grayhoof
-	{8967, L["Dire Maul"]},                                 -- Isalien, Dire Maul East
+	{8966, L["Lower Blackrock Spire"], {WARRIOR = true, MAGE = true}}, -- Mor Grayhoof
+	{8967, L["Dire Maul"], {WARLOCK = true, DRUID = true}}, -- Isalien, Dire Maul East
 	{8968, L["Stratholme"], {HUNTER = true, ROGUE = true}}, -- Jarien and Sothos
-	{8969, L["Scholomance"]},                               -- Kormok
+	{8969, L["Scholomance"], {PALADIN = true, PRIEST = true, SHAMAN = true}}, -- Kormok
 }
 local moreComponents = {
 	{8985, L["Winterspring"], {WARRIOR = true, ROGUE = true}}, -- Starbreeze Village Relic
-	{8986, L["Silithus"]},                                     -- Druidical Remains
-	{8987, L["Eastern Plaguelands"]},                          -- Brilliant Sword of Zealotry
-	{8988, L["Hillsbrad Foothills"]},                          -- Soul Ashes of the Banished
+	{8986, L["Silithus"], {PALADIN = true, SHAMAN = true, DRUID = true}}, -- Druidical Remains
+	{8987, L["Eastern Plaguelands"], {PRIEST = true, MAGE = true}}, -- Brilliant Sword of Zealotry
+	{8988, L["Hillsbrad Foothills"], {HUNTER = true, WARLOCK = true}}, -- Soul Ashes of the Banished
 }
 local rightPiece = {
 	{8989, L["Lower Blackrock Spire"], {PALADIN = true, SHAMAN = true, DRUID = true}}, -- Mor Grayhoof
-	{8990, L["Dire Maul"], {WARRIOR = true, ROGUE = true}},                           -- Isalien, Dire Maul East
-	{8991, L["Stratholme"]},                                                          -- Jarien and Sothos
-	{8992, L["Scholomance"]},                                                         -- Kormok
+	{8990, L["Dire Maul"], {WARRIOR = true, ROGUE = true}}, -- Isalien, Dire Maul East
+	{8991, L["Stratholme"], {PRIEST = true, MAGE = true}}, -- Jarien and Sothos
+	{8992, L["Scholomance"], {HUNTER = true, WARLOCK = true}}, -- Kormok
 }
 
 -------------------------------------------------------------------------
@@ -399,16 +398,16 @@ local setQuestInfo = {
 
 -- {uiMapID, x, y, NPC}. Givers inside a dungeon are stored at its entrance, like AttuneQuestGivers.lua.
 local setQuestGivers = {
-	[8922] = {1455, 43.4, 52.2, "Deliana"}, -- Deliana, Ironforge; shamans: Deliana (npc 230319) at 43.4, 51.4. Ends at Mux Manascrambler, Tanaris
-	[8923] = {1454, 34.8, 38.0, "Mokvar"}, -- Mokvar, Orgrimmar; paladins: Mokvar (npc 230317), same spot. Ends at Mux Manascrambler, Tanaris
+	[8922] = {1455, 43.4, 52.2, "Deliana"}, -- Deliana, Ironforge (npc 230319). Ends at Mux Manascrambler, Tanaris
+	[8923] = {1454, 34.8, 38.0, "Mokvar"}, -- Mokvar, Orgrimmar (npc 230317). Ends at Mux Manascrambler, Tanaris
 	[8921] = {1446, 52.4, 27.2, "Mux Manascrambler"}, -- Mux Manascrambler, Tanaris
 	[8924] = {1446, 52.4, 27.2, "Mux Manascrambler"}, -- Mux Manascrambler, Tanaris
 	[8925] = {1446, 52.4, 27.2, "Mux Manascrambler"}, -- Mux Manascrambler, Tanaris
 	[8928] = {1446, 52.4, 27.2, "Mux Manascrambler"}, -- Mux Manascrambler, Tanaris
 	[8977] = {1446, 52.4, 27.2, "Mux Manascrambler"}, -- Mux Manascrambler, Tanaris; turn in to Deliana, Ironforge
 	[8978] = {1446, 52.4, 27.2, "Mux Manascrambler"}, -- Mux Manascrambler, Tanaris; turn in to Mokvar, Orgrimmar
-	[8929] = {1455, 43.4, 52.2, "Deliana"}, -- Deliana, Ironforge; shamans: Deliana (npc 230319) at 43.4, 51.4. Ends at Anthion Harmon, Eastern Plaguelands
-	[8930] = {1454, 34.8, 38.0, "Mokvar"}, -- Mokvar, Orgrimmar; paladins: Mokvar (npc 230317), same spot. Ends at Anthion Harmon, Eastern Plaguelands
+	[8929] = {1455, 43.4, 52.2, "Deliana"}, -- Deliana, Ironforge (npc 230319). Ends at Anthion Harmon, Eastern Plaguelands
+	[8930] = {1454, 34.8, 38.0, "Mokvar"}, -- Mokvar, Orgrimmar (npc 230317). Ends at Anthion Harmon, Eastern Plaguelands
 	[8945] = {1423, 26.0, 11.6, "Anthion Harmon"}, -- Anthion Harmon, Eastern Plaguelands; turn in to Ysida Harmon inside Stratholme
 	[8946] = {1423, nil, nil, "Ysida Harmon"}, -- Ysida Harmon, inside Stratholme. Wowhead lists no coordinates. Turn in to Anthion Harmon
 	[8947] = {1423, 26.0, 11.6, "Anthion Harmon"}, -- Anthion Harmon, Eastern Plaguelands
@@ -444,14 +443,11 @@ local setQuestGivers = {
 
 -- Hand-in quests. Parts 1, 2 and 4 start and end at Deliana (Ironforge) or Mokvar (Orgrimmar).
 -- Part 3, Anthion's Parting Words, starts at Anthion Harmon and ends in the city.
--- Alliance shamans talk to a second Deliana (npc 230319) and Horde paladins to a second Mokvar (npc 230317).
--- Wowhead has no start pin for 8952, 8955, 9000, 9012, 9014 and 9021, on /forever/ or /classic/.
--- They get the giver every other class has for the same quest.
-local function handInGiver(class, f, part)
+-- Forever uses Deliana npc 230319 and Mokvar npc 230317 (Classic: 16013 and 16012).
+local function handInGiver(f, part)
 	if part == 3 then
 		return {1423, 26.0, 11.6, "Anthion Harmon"}
 	elseif f.FACTION == "Alliance" then
-		if class == "SHAMAN" then return {1455, 43.4, 51.4, "Deliana"} end
 		return {1455, 43.4, 52.2, "Deliana"}
 	end
 	return {1454, 34.8, 38.0, "Mokvar"}
@@ -483,7 +479,7 @@ for classIndex, c in ipairs(classes) do
 			setAttunes[#setAttunes + 1] = a
 			addChain(a, part.rows(a, c.CLASS, f, gear, handIn, before))
 			setQuestInfo[handIn] = {58, 1}
-			setQuestGivers[handIn] = handInGiver(c.CLASS, f, partIndex)
+			setQuestGivers[handIn] = handInGiver(f, partIndex)
 			before = a
 		end
 	end
