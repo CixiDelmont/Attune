@@ -1184,6 +1184,12 @@ Attune_Data.questRewards = {
 	[84178] = { choice = {{227356, 1}, {227357, 1}} }, -- Just Compensation: Immoveable Gloves and Belt Set, Unstoppable Gloves and Belt Set
 	[84194] = { choice = {{227381, 1}, {227382, 1}} }, -- Anthion's Parting Words: Immoveable Boots, Legs, and Shoulders Set, Unstoppable Boots, Legs, and Shoulders Set
 	[84210] = { choice = {{227403, 1}, {227404, 1}} }, -- Saving the Best for Last: Immoveable Helm and Chestpiece Set, Unstoppable Helm and Chestpiece Set
+	[92460] = { fixed = {{264908, 1}} }, -- Coming of Age: Ancient Heirloom
+	[93161] = { fixed = {{282315, 1}} }, -- The Ancient Hilt: Ancient Hilt (returned)
+	[97029] = { fixed = {{276188, 1}} }, -- Eluvi'ana
+	[98028] = { choice = {{281291, 1}, {281292, 1}} }, -- Baron Marinous: Mathystra Channeling Orb, Onu's Patience
+	[98685] = { fixed = {{282707, 1}} }, -- Libram of Binding: Arcanum of Binding
+	[3510] = {}, -- The Name of the Beast
 }
 
 -- name, icon file, quality. Used when the client has not cached the item.
@@ -1768,6 +1774,29 @@ Attune_Data.rewardItems = {
 	[227397] = {"Relief's Helm and Chestpiece Set", "inv_box_01", 4},
 	[227398] = {"Eruption's Helm and Chestpiece Set", "inv_box_01", 4},
 	[227399] = {"Impact's Helm and Chestpiece Set", "inv_box_01", 4},
+	[12363] = {"Arcane Crystal", "inv_misc_gem_topaz_01", 2},
+	[18249] = {"Crescent Key", "inv_misc_key_10", 1},
+	[18335] = {"Pristine Black Diamond", "inv_misc_gem_02", 3},
+	[264501] = {"Ancient Skyborne Blade", "inv_sword_1h_skybornec60_b_01", 2},
+	[264908] = {"Ancient Heirloom", "inv_jewelry_ring_118", 1},
+	[276188] = {"Eluvi'ana", "inv_sword_1h_skybornec60_b_01", 2},
+	[279275] = {"Clouded Water Globe", "spell_shadow_teleport", 2},
+	[279276] = {"Mathystral Amulet Fragment", "trade_archaeology_highborne_artifactfragment", 1},
+	[279277] = {"Mathystral Amulet", "inv_jewelry_amulet_04", 1},
+	[280612] = {"Night Watchman's Torch", "inv_torch_lit", 2},
+	[281291] = {"Mathystra Channeling Orb", "inv_misc_orb_01", 3},
+	[281292] = {"Onu's Patience", "inv_jewelry_talisman_03", 3},
+	[282315] = {"Ancient Hilt", "trade_archaeology_engravedscimitarpommel", 2},
+	[282337] = {"Befouled Water Globe", "spell_shadow_teleport", 2},
+	[282404] = {"Narassin's Tome", "inv_misc_book_01", 1},
+	[282406] = {"Azsharan Key", "item_pyriumkey", 1},
+	[282431] = {"Tears of Anguish", "inv_tradeskillitem_lessersorcererswater", 1},
+	[282547] = {"Abyssal Mote", "ability_shawaterelemental_split", 1},
+	[282548] = {"Star of Elune", "inv_jewelcrafting_starofelune_01", 1},
+	[282699] = {"Cleansed Water Globe", "inv_misc_orb_01", 2},
+	[282707] = {"Arcanum of Binding", "inv_misc_gem_02", 2},
+	[282712] = {"Libram of Binding", "inv_misc_book_07", 2},
+	[284042] = {"Eluvi'tor", "trade_archaeology_engravedscimitarpommel", 4},
 }
 
 -- name, icon file. Used when the client has not cached the spell.

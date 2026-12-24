@@ -589,4 +589,11 @@ Attune_Data.questGivers = {
 	[596] = {1434, 32.2, 27.8, "Kin'weelay"}, -- Kin'weelay (Grom'gol)
 	[598] = {1434, 32.2, 27.8, "Kin'weelay"}, -- Kin'weelay (Grom'gol)
 	[3765] = {1453, 21.4, 55.6, "Argos Nightwhisper"}, -- Argos Nightwhisper (Stormwind City)
+	-- Dawn Waker
+	[92460] = {2521, 42.8, 23.4, "Ailee Farheart"}, -- Ailee Farheart (Thendal Village); turn in to Rorian the Dayseeker (42.0, 23.4)
+	[93161] = {2521, 65.9, 74.4, "Ealaane Nimbuswalker"}, -- started by the Ancient Hilt; turn in to Ealaane Nimbuswalker
+	[97029] = {2521, 65.9, 74.4, "Ealaane Nimbuswalker"}, -- Ealaane Nimbuswalker, once you have the Ancient Skyborne Blade
+	[98028] = {1439, 59.2, 22.6, "Baron Marinous"}, -- Clouded Water Globe, from Baron Marinous; turn in to Onu (43.6, 76.4)
+	[3510] = {1447, 77.2, 42.8, "Lord Arkkoroc"}, -- Lord Arkkoroc (Bay of Storms)
+	[98685] = {1444, 62.0, 33.3, "Lorekeeper Lydros"}, -- started by Libram of Binding; Lorekeeper Lydros is in the Dire Maul library
 }

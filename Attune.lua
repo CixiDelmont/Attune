@@ -8,6 +8,9 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-53
+--   - Character trial counts on the chain stay current with fishing, honorable kills, and the other live reads.
+--
 -- 16001-52
 --   - Fixed various issues with attunes quests
 --   - Brought back the guild progress badges
@@ -810,13 +813,10 @@ local function Attune_SetCombatTracking(enabled)
 			cleu_parser:UnregisterEvent("UNIT_DIED")
 		end
 	end
-	if enabled then
-		pcall(Attune.RegisterEvent, Attune, "CRITERIA_UPDATE")
-		pcall(Attune.RegisterEvent, Attune, "PLAYER_PVP_KILLS_CHANGED")
-	else
-		pcall(Attune.UnregisterEvent, Attune, "CRITERIA_UPDATE")
-		pcall(Attune.UnregisterEvent, Attune, "PLAYER_PVP_KILLS_CHANGED")
-	end
+	-- Keep the statistic events in a battleground. The handlers only refresh the
+	-- open trial labels there; recording still waits until the player is out.
+	pcall(Attune.RegisterEvent, Attune, "CRITERIA_UPDATE")
+	pcall(Attune.RegisterEvent, Attune, "PLAYER_PVP_KILLS_CHANGED")
 end
 
 
@@ -2602,12 +2602,18 @@ end
 
 -- Kills, looted gold, and profession skill move the character trials.
 function Attune:CRITERIA_UPDATE()
-	if attunelocal_inBattleground then return end
+	if attunelocal_inBattleground then
+		Attune_RefreshOpenStatLabels()
+		return
+	end
 	Attune_QueueStatScan()
 end
 
 function Attune:SKILL_LINES_CHANGED()
-	if attunelocal_inBattleground then return end
+	if attunelocal_inBattleground then
+		Attune_RefreshOpenStatLabels()
+		return
+	end
 	Attune_QueueStatScan()
 end
 
@@ -2622,7 +2628,10 @@ function Attune:PLAYER_MONEY()
 end
 
 function Attune:PLAYER_PVP_KILLS_CHANGED()
-	if attunelocal_inBattleground then return end
+	if attunelocal_inBattleground then
+		Attune_RefreshOpenStatLabels()
+		return
+	end
 	Attune_QueueStatScan()
 end
 
@@ -2648,7 +2657,10 @@ function Attune:PLAYER_ENTERING_WORLD()
 	-- Drop any scan still waiting from the previous zone.
 	Attune_WorldLoadGen = (Attune_WorldLoadGen or 0) + 1
 	local gen = Attune_WorldLoadGen
-	if attunelocal_inBattleground then return end
+	if attunelocal_inBattleground then
+		Attune_EnsureStatPoll()
+		return
+	end
 	-- The login scan can run before the client knows how much gold the character has.
 	Attune_QueueGoldScan()
 	if C_Timer and C_Timer.After then
@@ -2685,7 +2697,7 @@ function Attune:PLAYER_ENTERING_WORLD()
 		end)
 	end
 	Attune_QueueStatScan()
-	if wasInBg then Attune_EnsureStatPoll() end
+	Attune_EnsureStatPoll()
 	Attune_NextFrameUpdate()
 end
 
@@ -3127,6 +3139,11 @@ function Attune_StatDisplayValue(step)
 end
 
 function Attune_CurrentAttuneId()
+	-- The chain on screen is the one Attune_Select last drew. lastViewed can lag
+	-- behind that, and a stale id stops the trial labels from being rewritten.
+	if Attune_OpenAttuneId ~= nil and Attune_OpenAttuneId ~= "" then
+		return Attune_OpenAttuneId
+	end
 	local last = Attune_GetLastViewed()
 	if last ~= nil and last ~= "" then
 		local _, _, sel = strsplit("\001", last)
@@ -3249,6 +3266,12 @@ function Attune_ShowStatTooltip(step, fnode)
 	local value = Attune_StatDisplayValue(step)
 	local shown = value
 	if goal > 0 and shown > goal then shown = goal end
+	-- Hover already reads the live count. Write it onto the node as well so the
+	-- chain cannot keep an older number beside the tooltip.
+	if step ~= nil then
+		local title = _G["Attune_Title_" .. step.ID]
+		if title then title:SetText(shown .. "/" .. goal) end
+	end
 	if attunelocal_frame then
 		attunelocal_frame:SetStatusText(shown .. "/" .. goal .. " " .. (step.STEP or ""))
 	end
@@ -3283,7 +3306,11 @@ end
 
 -- silent: record progress without the completion sound (login and redraw).
 function Attune_ScanStatSteps(silent)
-	if attunelocal_inBattleground then return end
+	-- Battlegrounds skip recording, but the open chain still has to show the live count.
+	if attunelocal_inBattleground then
+		if not silent then Attune_RefreshOpenStatLabels() end
+		return
+	end
 	if Attune_StatScanRunning then return end
 	if Attune_DB == nil or Attune_DB.toons == nil or attunelocal_charKey == nil then return end
 	local toon = Attune_DB.toons[attunelocal_charKey]
@@ -3341,10 +3368,20 @@ function Attune_ScanStatSteps(silent)
 		end
 	end
 
-	consider(byType["Stat"])
-	consider(byType["Prof"])
-	local listChanged = Attune_SyncCharacterEnds(toon, silent)
+	local scanOk, scanErr = pcall(function()
+		consider(byType["Stat"])
+		consider(byType["Prof"])
+		return Attune_SyncCharacterEnds(toon, silent)
+	end)
 	Attune_StatScanRunning = false
+	if not scanOk then
+		geterrorhandler()(scanErr)
+		if not silent and attunelocal_frame and attunelocal_frame:IsShown() then
+			Attune_RefreshOpenStatLabels()
+		end
+		return
+	end
+	local listChanged = scanErr
 
 	-- Silent redraws record the finish after the tree was built. Refresh the list once that draw returns.
 	if (listChanged or structural) and not attunelocal_initial then
@@ -3357,10 +3394,13 @@ function Attune_ScanStatSteps(silent)
 
 	if silent then return end
 	if not (attunelocal_frame and attunelocal_frame:IsShown()) then return end
+	-- Rewrite the open counts even when the saved number was already current.
+	-- The node text can lag behind that saved number.
+	if Attune_ViewingCharacterAttune() then
+		Attune_RefreshOpenStatLabels()
+	end
 	if structural then
 		Attune_ForceAttuneTabRefresh()
-	elseif progressChanged and Attune_ViewingCharacterAttune() then
-		Attune_RefreshOpenStatLabels()
 	end
 end
 
@@ -3383,12 +3423,13 @@ function Attune_QueueStatScan()
 end
 
 -- While a Character trial is on screen, reread statistics even if the kill event was missed.
+-- The poll keeps going in a battleground so the node can follow honorable kills.
 function Attune_EnsureStatPoll()
-	if attunelocal_inBattleground then return end
 	if Attune_StatPollActive then return end
+	if not Attune_ViewingCharacterAttune() then return end
 	Attune_StatPollActive = true
 	local function tick()
-		if attunelocal_inBattleground or not Attune_ViewingCharacterAttune() then
+		if not Attune_ViewingCharacterAttune() then
 			Attune_StatPollActive = false
 			return
 		end
@@ -5687,6 +5728,10 @@ function Attune_Frame()
 	end)
 	attunelocal_frame.frame:HookScript("OnShow", function()
 		if attunelocal_panelDirty then Attune_RefreshAttunePanel() end
+		-- Showing the window does not redraw the chain. Catch the counts up and
+		-- start the poll again; hiding the window stops that poll.
+		Attune_RefreshOpenStatLabels()
+		Attune_EnsureStatPoll()
 	end)
 
 
@@ -6051,6 +6096,7 @@ end
 
 function Attune_Select(attuneId, quiet)
 	if not quiet then Attune_PlaySound(856) end --igMainMenuOptionCheckBoxOn
+	Attune_OpenAttuneId = attuneId
 	Attune_UpdateSkipCheck(attuneId)
 	local keepPan = quiet and (attunelocal_graphPanX or 0) or 0
 	local keepScroll

@@ -87,7 +87,8 @@ Attune_Data.attunes = 	{
 	{ID="95",NAME=AttuneLang["Cozy Sleeping Bag"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_bag_bigbagofenchantments", DESC=AttuneLang["CSB_Desc"]},
 	{ID="80",NAME=AttuneLang["Aqual Quintessence"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Both",ICON="Interface\\Icons\\inv_potion_76", DESC=AttuneLang["MC2_Desc"]},
 	{ID="100",NAME=AttuneLang["Scepter of the Shifting Sands"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_25", DESC=AttuneLang["AQ_Desc"]},
-	
+	-- {ID="105",NAME=AttuneLang["Dawn Waker"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Alliance",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01", DESC=AttuneLang["DW_Desc"]},
+	-- {ID="106",NAME=AttuneLang["Dawn Waker"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Horde",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01", DESC=AttuneLang["DW_Desc"]},
 
 }
 
@@ -3477,8 +3478,8 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="365",ID="1300",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5160",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",SIDE=true,MARKER="dungeon"}, -- quest: The Matron Protectorate (Inside)
 	{ID_ATTUNE="365",ID="1200",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5047",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="120",SIDE=true,MARKER="dungeon"}, -- quest: Finkle Einhorn, At Your Service! (Inside)
 	{ID_ATTUNE="365",ID="700",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_head_dragon_black",FOLLOWS="660&591&290&172&91&1300&1200",STAGE="110"},
-	{ID_ATTUNE="365",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5126",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="120",FOLLOW=true}, -- quest: Lorax's Tale (blacksmith)
-	{ID_ATTUNE="365",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5127",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="130",FOLLOW=true,MARKER="dungeon"}, -- quest: The Demon Forge (blacksmith)
+	-- {ID_ATTUNE="365",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5126",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="120",FOLLOW=true}, -- quest: Lorax's Tale (blacksmith)
+	-- {ID_ATTUNE="365",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5127",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="130",FOLLOW=true,MARKER="dungeon"}, -- quest: The Demon Forge (blacksmith)
 	{ID_ATTUNE="365",ID="1520",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1300",STAGE="140",FOLLOW=true}, -- quest: Wrath of the Blue Flight
 	{ID_ATTUNE="365",ID="1530",TYPE="Quest",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="5162",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1520",STAGE="150",FOLLOW=true}, -- quest: Wrath of the Blue Flight
 	{ID_ATTUNE="365",ID="1540",TYPE="Quest",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="5164",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1530",STAGE="160",FOLLOW=true}, -- quest: Catalogue of the Wayward
@@ -3522,8 +3523,8 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="366",ID="1300",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5160",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Matron Protectorate (Inside)
 	{ID_ATTUNE="366",ID="1200",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5047",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",SIDE=true,MARKER="dungeon"}, -- quest: Finkle Einhorn, At Your Service! (Inside)
 	{ID_ATTUNE="366",ID="700",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_head_dragon_black",FOLLOWS="655&590&280&170&1300&1200",STAGE="100"},
-	{ID_ATTUNE="366",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5126",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",FOLLOW=true}, -- quest: Lorax's Tale (blacksmith)
-	{ID_ATTUNE="366",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5127",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="120",FOLLOW=true,MARKER="dungeon"}, -- quest: The Demon Forge (blacksmith)
+	-- {ID_ATTUNE="366",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5126",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",FOLLOW=true}, -- quest: Lorax's Tale (blacksmith)
+	-- {ID_ATTUNE="366",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5127",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="120",FOLLOW=true,MARKER="dungeon"}, -- quest: The Demon Forge (blacksmith)
 	{ID_ATTUNE="366",ID="1520",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1300",STAGE="130",FOLLOW=true}, -- quest: Wrath of the Blue Flight
 	{ID_ATTUNE="366",ID="1530",TYPE="Quest",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="5162",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1520",STAGE="140",FOLLOW=true}, -- quest: Wrath of the Blue Flight
 	{ID_ATTUNE="366",ID="1540",TYPE="Quest",STEP="",LOCATION=AttuneLang["Western Plaguelands"],ID_WOWHEAD="5164",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1530",STAGE="150",FOLLOW=true}, -- quest: Catalogue of the Wayward
@@ -3970,6 +3971,88 @@ Attune_Data.steps = 	{
 	-- JOG="low": Moist Crystal is one column over, so its link drops beside the offset crystals and turns under that row.
 	{ID_ATTUNE="417",ID="400",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Mulgore"],ID_WOWHEAD="95928",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="440&430&420&410",STAGE="50",MARKER="dungeon",JOG="low"}, -- quest: Crystalline Elements
 	{ID_ATTUNE="417",ID="100",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_gem_crystal_02",FOLLOWS="400&403&402",STAGE="60"},
+
+	-- Dawn Waker (Alliance). Skyborne accept Coming of Age; other races skip those two steps.
+	-- Part 2 is Baron Marinous. The Horde chain is 106.
+	{ID_ATTUNE="105",ID="10",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="92460",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="10",NORACE="Human|Dwarf|NightElf|Gnome|Draenei|Orc|Scourge|Tauren|Troll|BloodElf"}, -- quest: Coming of Age
+	{ID_ATTUNE="105",ID="20",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="92460",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",NORACE="Human|Dwarf|NightElf|Gnome|Draenei|Orc|Scourge|Tauren|Troll|BloodElf"}, -- quest: Coming of Age
+	{ID_ATTUNE="105",ID="30",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="264908",ICON="Interface\\Icons\\inv_jewelry_ring_118",FOLLOWS="20",STAGE="30"}, -- item: Ancient Heirloom
+	{ID_ATTUNE="105",ID="40",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="280612",ICON="Interface\\Icons\\inv_torch_lit",FOLLOWS="0",STAGE="10"}, -- item: Night Watchman's Torch
+	{ID_ATTUNE="105",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="282315",ICON="Interface\\Icons\\trade_archaeology_engravedscimitarpommel",FOLLOWS="40",STAGE="20"}, -- item: Ancient Hilt
+	{ID_ATTUNE="105",ID="60",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="93161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="30"}, -- quest: The Ancient Hilt (started by the hilt)
+	{ID_ATTUNE="105",ID="62",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="93161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="40"}, -- quest: The Ancient Hilt (Ealaane Nimbuswalker)
+	{ID_ATTUNE="105",ID="70",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="264501",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01",FOLLOWS="62",STAGE="50"}, -- item: Ancient Skyborne Blade
+	{ID_ATTUNE="105",ID="80",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="97029",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="60"}, -- quest: Eluvi'ana
+	{ID_ATTUNE="105",ID="82",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="97029",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="80",STAGE="70"}, -- quest: Eluvi'ana (Ealaane Nimbuswalker)
+	{ID_ATTUNE="105",ID="90",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="276188",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01",FOLLOWS="82",STAGE="80"}, -- item: Eluvi'ana
+	{ID_ATTUNE="105",ID="100",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="279276",ICON="Interface\\Icons\\trade_archaeology_highborne_artifactfragment",FOLLOWS="0",STAGE="10",COUNT=20}, -- item: Mathystral Amulet Fragment
+	{ID_ATTUNE="105",ID="110",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="279277",ICON="Interface\\Icons\\inv_jewelry_amulet_04",FOLLOWS="100",STAGE="20"}, -- item: Mathystral Amulet
+	{ID_ATTUNE="105",ID="120",TYPE="Kill",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="270294",ICON="Interface\\Icons\\spell_frost_summonwaterelemental",FOLLOWS="110",STAGE="30"}, -- npc: Baron Marinous
+	{ID_ATTUNE="105",ID="130",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="279275",ICON="Interface\\Icons\\spell_shadow_teleport",FOLLOWS="120",STAGE="40"}, -- item: Clouded Water Globe
+	{ID_ATTUNE="105",ID="140",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="98028",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="130",STAGE="50"}, -- quest: Baron Marinous
+	{ID_ATTUNE="105",ID="150",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="98028",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="140",STAGE="60"}, -- quest: Baron Marinous
+	{ID_ATTUNE="105",ID="160",TYPE="Interact",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="3616",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="150",STAGE="70"}, -- npc: Onu
+	{ID_ATTUNE="105",ID="170",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="282337",ICON="Interface\\Icons\\spell_shadow_teleport",FOLLOWS="160",STAGE="80"}, -- item: Befouled Water Globe
+	{ID_ATTUNE="105",ID="180",TYPE="Interact",STEP="",LOCATION=AttuneLang["Ashenvale"],ID_WOWHEAD="273642",ICON="Interface\\Icons\\spell_shadow_twilight",FOLLOWS="30&170",STAGE="90"}, -- npc: Highborne Spirit
+	{ID_ATTUNE="105",ID="190",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="282406",ICON="Interface\\Icons\\item_pyriumkey",FOLLOWS="180",STAGE="190"}, -- item: Azsharan Key
+	{ID_ATTUNE="105",ID="200",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="282404",ICON="Interface\\Icons\\inv_misc_book_01",FOLLOWS="190",STAGE="200"}, -- item: Narassin's Tome
+	{ID_ATTUNE="105",ID="210",TYPE="Interact",STEP="",LOCATION=AttuneLang["Ashenvale"],ID_WOWHEAD="273642",ICON="Interface\\Icons\\spell_shadow_twilight",FOLLOWS="200",STAGE="210"}, -- npc: Highborne Spirit
+	{ID_ATTUNE="105",ID="220",TYPE="Interact",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="253471",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="210&90",STAGE="220"}, -- npc: Mordent Evenshade
+	{ID_ATTUNE="105",ID="230",TYPE="Item",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="282548",ICON="Interface\\Icons\\inv_jewelcrafting_starofelune_01",FOLLOWS="220",STAGE="230"}, -- item: Star of Elune
+	{ID_ATTUNE="105",ID="240",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="3510",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="220",STAGE="230"}, -- quest: The Name of the Beast
+	{ID_ATTUNE="105",ID="250",TYPE="Item",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="282431",ICON="Interface\\Icons\\inv_tradeskillitem_lessersorcererswater",FOLLOWS="220",STAGE="230",COUNT=20}, -- item: Tears of Anguish
+	{ID_ATTUNE="105",ID="260",TYPE="Item",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="282547",ICON="Interface\\Icons\\ability_shawaterelemental_split",FOLLOWS="240",STAGE="240"}, -- item: Abyssal Mote
+	{ID_ATTUNE="105",ID="270",TYPE="Interact",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="253471",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="230&260&250",STAGE="250"}, -- npc: Mordent Evenshade
+	{ID_ATTUNE="105",ID="280",TYPE="Item",STEP="",LOCATION=AttuneLang["Mount Hyjal"],ID_WOWHEAD="282699",ICON="Interface\\Icons\\inv_misc_orb_01",FOLLOWS="270",STAGE="260"}, -- item: Cleansed Water Globe
+	{ID_ATTUNE="105",ID="290",TYPE="Interact",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="253471",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="280",STAGE="270"}, -- npc: Mordent Evenshade
+	{ID_ATTUNE="105",ID="300",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="18249",ICON="Interface\\Icons\\inv_misc_key_10",FOLLOWS="290",STAGE="280",MARKER="dungeon"}, -- item: Crescent Key
+	{ID_ATTUNE="105",ID="310",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7482",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="290",STAGE="280",MARKER="dungeon"}, -- quest: Elven Legends
+	{ID_ATTUNE="105",ID="320",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="282712",ICON="Interface\\Icons\\inv_misc_book_07",FOLLOWS="300&310",STAGE="290",MARKER="dungeon"}, -- item: Libram of Binding
+	{ID_ATTUNE="105",ID="330",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="18335",ICON="Interface\\Icons\\inv_misc_gem_02",FOLLOWS="290",STAGE="280"}, -- item: Pristine Black Diamond
+	{ID_ATTUNE="105",ID="340",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="14344",ICON="Interface\\Icons\\inv_enchant_shardbrilliantlarge",FOLLOWS="290",STAGE="280",COUNT=2}, -- item: Large Brilliant Shard
+	{ID_ATTUNE="105",ID="350",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="12363",ICON="Interface\\Icons\\inv_misc_gem_topaz_01",FOLLOWS="290",STAGE="280"}, -- item: Arcane Crystal
+	{ID_ATTUNE="105",ID="360",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="98685",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="320&330&340&350",STAGE="300",MARKER="dungeon"}, -- quest: Libram of Binding
+	{ID_ATTUNE="105",ID="370",TYPE="Interact",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="11486",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="360",STAGE="310",MARKER="dungeon"}, -- npc: Prince Tortheldrin
+	{ID_ATTUNE="105",ID="380",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="284042",ICON="Interface\\Icons\\trade_archaeology_engravedscimitarpommel",FOLLOWS="370",STAGE="320"}, -- item: Eluvi'tor
+	{ID_ATTUNE="105",ID="390",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01",FOLLOWS="380",STAGE="330"},
+
+	-- Dawn Waker (Horde). Part 2 is Baron Aquanis in Blackfathom Deeps.
+	{ID_ATTUNE="106",ID="10",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="92460",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="10",NORACE="Human|Dwarf|NightElf|Gnome|Draenei|Orc|Scourge|Tauren|Troll|BloodElf"}, -- quest: Coming of Age
+	{ID_ATTUNE="106",ID="20",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="92460",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",NORACE="Human|Dwarf|NightElf|Gnome|Draenei|Orc|Scourge|Tauren|Troll|BloodElf"}, -- quest: Coming of Age
+	{ID_ATTUNE="106",ID="30",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="264908",ICON="Interface\\Icons\\inv_jewelry_ring_118",FOLLOWS="20",STAGE="30"}, -- item: Ancient Heirloom
+	{ID_ATTUNE="106",ID="40",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="280612",ICON="Interface\\Icons\\inv_torch_lit",FOLLOWS="0",STAGE="10"}, -- item: Night Watchman's Torch
+	{ID_ATTUNE="106",ID="50",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="282315",ICON="Interface\\Icons\\trade_archaeology_engravedscimitarpommel",FOLLOWS="40",STAGE="20"}, -- item: Ancient Hilt
+	{ID_ATTUNE="106",ID="60",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="93161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="50",STAGE="30"}, -- quest: The Ancient Hilt (started by the hilt)
+	{ID_ATTUNE="106",ID="62",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="93161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="60",STAGE="40"}, -- quest: The Ancient Hilt (Ealaane Nimbuswalker)
+	{ID_ATTUNE="106",ID="70",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="264501",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01",FOLLOWS="62",STAGE="50"}, -- item: Ancient Skyborne Blade
+	{ID_ATTUNE="106",ID="80",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="97029",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="70",STAGE="60"}, -- quest: Eluvi'ana
+	{ID_ATTUNE="106",ID="82",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="97029",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="80",STAGE="70"}, -- quest: Eluvi'ana (Ealaane Nimbuswalker)
+	{ID_ATTUNE="106",ID="90",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="276188",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01",FOLLOWS="82",STAGE="80"}, -- item: Eluvi'ana
+	{ID_ATTUNE="106",ID="100",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Blackfathom Deeps"],ID_WOWHEAD="6922",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="10",MARKER="dungeon"}, -- quest: Baron Aquanis
+	{ID_ATTUNE="106",ID="110",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Ashenvale"],ID_WOWHEAD="6922",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="100",STAGE="20",MARKER="dungeon"}, -- quest: Baron Aquanis
+	{ID_ATTUNE="106",ID="170",TYPE="Item",STEP="",LOCATION=AttuneLang["Ashenvale"],ID_WOWHEAD="282337",ICON="Interface\\Icons\\spell_shadow_teleport",FOLLOWS="110",STAGE="30"}, -- item: Befouled Water Globe
+	{ID_ATTUNE="106",ID="180",TYPE="Interact",STEP="",LOCATION=AttuneLang["Ashenvale"],ID_WOWHEAD="273642",ICON="Interface\\Icons\\spell_shadow_twilight",FOLLOWS="30&170",STAGE="90"}, -- npc: Highborne Spirit
+	{ID_ATTUNE="106",ID="190",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="282406",ICON="Interface\\Icons\\item_pyriumkey",FOLLOWS="180",STAGE="190"}, -- item: Azsharan Key
+	{ID_ATTUNE="106",ID="200",TYPE="Item",STEP="",LOCATION=AttuneLang["Darkshore"],ID_WOWHEAD="282404",ICON="Interface\\Icons\\inv_misc_book_01",FOLLOWS="190",STAGE="200"}, -- item: Narassin's Tome
+	{ID_ATTUNE="106",ID="210",TYPE="Interact",STEP="",LOCATION=AttuneLang["Ashenvale"],ID_WOWHEAD="273642",ICON="Interface\\Icons\\spell_shadow_twilight",FOLLOWS="200",STAGE="210"}, -- npc: Highborne Spirit
+	{ID_ATTUNE="106",ID="220",TYPE="Interact",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="253471",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="210&90",STAGE="220"}, -- npc: Mordent Evenshade
+	{ID_ATTUNE="106",ID="230",TYPE="Item",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="282548",ICON="Interface\\Icons\\inv_jewelcrafting_starofelune_01",FOLLOWS="220",STAGE="230"}, -- item: Star of Elune
+	{ID_ATTUNE="106",ID="240",TYPE="Quest",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="3510",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="220",STAGE="230"}, -- quest: The Name of the Beast
+	{ID_ATTUNE="106",ID="250",TYPE="Item",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="282431",ICON="Interface\\Icons\\inv_tradeskillitem_lessersorcererswater",FOLLOWS="220",STAGE="230",COUNT=20}, -- item: Tears of Anguish
+	{ID_ATTUNE="106",ID="260",TYPE="Item",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="282547",ICON="Interface\\Icons\\ability_shawaterelemental_split",FOLLOWS="240",STAGE="240"}, -- item: Abyssal Mote
+	{ID_ATTUNE="106",ID="270",TYPE="Interact",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="253471",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="230&260&250",STAGE="250"}, -- npc: Mordent Evenshade
+	{ID_ATTUNE="106",ID="280",TYPE="Item",STEP="",LOCATION=AttuneLang["Mount Hyjal"],ID_WOWHEAD="282699",ICON="Interface\\Icons\\inv_misc_orb_01",FOLLOWS="270",STAGE="260"}, -- item: Cleansed Water Globe
+	{ID_ATTUNE="106",ID="290",TYPE="Interact",STEP="",LOCATION=AttuneLang["Shen'dralas"],ID_WOWHEAD="253471",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="280",STAGE="270"}, -- npc: Mordent Evenshade
+	{ID_ATTUNE="106",ID="300",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="18249",ICON="Interface\\Icons\\inv_misc_key_10",FOLLOWS="290",STAGE="280",MARKER="dungeon"}, -- item: Crescent Key
+	{ID_ATTUNE="106",ID="310",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="7481",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="290",STAGE="280",MARKER="dungeon"}, -- quest: Elven Legends
+	{ID_ATTUNE="106",ID="320",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="282712",ICON="Interface\\Icons\\inv_misc_book_07",FOLLOWS="300&310",STAGE="290",MARKER="dungeon"}, -- item: Libram of Binding
+	{ID_ATTUNE="106",ID="330",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="18335",ICON="Interface\\Icons\\inv_misc_gem_02",FOLLOWS="290",STAGE="280"}, -- item: Pristine Black Diamond
+	{ID_ATTUNE="106",ID="340",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="14344",ICON="Interface\\Icons\\inv_enchant_shardbrilliantlarge",FOLLOWS="290",STAGE="280",COUNT=2}, -- item: Large Brilliant Shard
+	{ID_ATTUNE="106",ID="350",TYPE="Item",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="12363",ICON="Interface\\Icons\\inv_misc_gem_topaz_01",FOLLOWS="290",STAGE="280"}, -- item: Arcane Crystal
+	{ID_ATTUNE="106",ID="360",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="98685",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="320&330&340&350",STAGE="300",MARKER="dungeon"}, -- quest: Libram of Binding
+	{ID_ATTUNE="106",ID="370",TYPE="Interact",STEP="",LOCATION=AttuneLang["Dire Maul"],ID_WOWHEAD="11486",ICON="Interface\\Icons\\spell_nature_wispsplode",FOLLOWS="360",STAGE="310",MARKER="dungeon"}, -- npc: Prince Tortheldrin
+	{ID_ATTUNE="106",ID="380",TYPE="Item",STEP="",LOCATION=AttuneLang["Zephras Isle"],ID_WOWHEAD="284042",ICON="Interface\\Icons\\trade_archaeology_engravedscimitarpommel",FOLLOWS="370",STAGE="320"}, -- item: Eluvi'tor
+	{ID_ATTUNE="106",ID="390",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01",FOLLOWS="380",STAGE="330"},
 }
 
 -- Character trials. Most requirements read a statistic (GetStatistic):
@@ -4252,6 +4335,8 @@ Attune_Data.quests = {
 	[96337]={48,5},			[96369]={48,1},			[96391]={9,1},
 	[96770]={39,5},			[96775]={42,5},			[96776]={43,5},			[97197]={46,5},
 	[97289]={15,1},			[97290]={15,1},			[97291]={15,1},			[97292]={15,1},
+	[92460]={1,1},			[93161]={1,1},			[97029]={1,1},
+	[98028]={17,1},			[98685]={54,5},			[3510]={45,3},
 }
 
 
@@ -4415,4 +4500,9 @@ Attune_Data.npcs = {
 	[247126] = { "32", AttuneLang["Elite"], AttuneLang["Undead"]}, -- Atrexis the Grave Knight
 	[246016] = { "??", AttuneLang["Elite"], AttuneLang["Elemental"]}, -- Arcanic Enigma
 	[268423] = { "??", AttuneLang["Boss"], AttuneLang["Night-Elf"]}, -- Zalfan Moonshadow
+	[259012] = { "??", "", AttuneLang["Night-Elf"]}, -- Ealaane Nimbuswalker
+	[270294] = { "21", AttuneLang["Elite"], AttuneLang["Elemental"]}, -- Baron Marinous
+	[3616] = { "??", "", AttuneLang["Night-Elf"]}, -- Onu
+	[273642] = { "21", AttuneLang["Elite"], AttuneLang["Undead"]}, -- Highborne Spirit
+	[253471] = { "60", AttuneLang["Elite"], AttuneLang["Night-Elf"]}, -- Mordent Evenshade
 }
