@@ -8,6 +8,9 @@
 --
 -------------------------------------------------------------------------
 
+-- 16001-54
+--   - Removed some chains linked to MC, BWL and Naxxramas which are not in the game yet
+--
 -- 16001-53
 --   - Fixed an issue where PVP kills and Fishing counts were not refreshing in time.
 --   - Dungeon steps show the elite dragon frame around the step icon.

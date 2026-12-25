@@ -80,14 +80,14 @@ Attune_Data.attunes = 	{
     -- {ID="20",NAME=AttuneLang["Molten Core"],SHORT="MC",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_unique_sulfuras", DESC=AttuneLang["MC_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
 	{ID="30",NAME=AttuneLang["Onyxia's Lair"],SHORT="Ony",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_head_dragon_01", DESC=AttuneLang["Ony_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
 	{ID="40",NAME=AttuneLang["Onyxia's Lair"],SHORT="Ony",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_head_dragon_01", DESC=AttuneLang["Ony_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
-	{ID="50",NAME=AttuneLang["Blackwing Lair"],SHORT="BWL",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_misc_head_dragon_black", DESC=AttuneLang["BWL_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
-	{ID="60",NAME=AttuneLang["Naxxramas"],SHORT="Naxx",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_trinket_naxxramas06", DESC=AttuneLang["All_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
+	-- {ID="50",NAME=AttuneLang["Blackwing Lair"],SHORT="BWL",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_misc_head_dragon_black", DESC=AttuneLang["BWL_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
+	-- {ID="60",NAME=AttuneLang["Naxxramas"],SHORT="Naxx",EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['RAIDS'], FACTION="Both",ICON="Interface\\Icons\\inv_trinket_naxxramas06", DESC=AttuneLang["All_Desc"], GROUPSIZE=40, SHOWRAIDPLANNER=1},
 
     -- misc
 	{ID="90",NAME=AttuneLang["Cozy Sleeping Bag"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Horde",ICON="Interface\\Icons\\inv_misc_bag_bigbagofenchantments", DESC=AttuneLang["CSB_Desc"]},
 	{ID="95",NAME=AttuneLang["Cozy Sleeping Bag"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Alliance",ICON="Interface\\Icons\\inv_misc_bag_bigbagofenchantments", DESC=AttuneLang["CSB_Desc"]},
-	{ID="80",NAME=AttuneLang["Aqual Quintessence"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Both",ICON="Interface\\Icons\\inv_potion_76", DESC=AttuneLang["MC2_Desc"]},
-	{ID="100",NAME=AttuneLang["Scepter of the Shifting Sands"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_25", DESC=AttuneLang["AQ_Desc"]},
+	-- {ID="80",NAME=AttuneLang["Aqual Quintessence"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Both",ICON="Interface\\Icons\\inv_potion_76", DESC=AttuneLang["MC2_Desc"]},
+	-- {ID="100",NAME=AttuneLang["Scepter of the Shifting Sands"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Both",ICON="Interface\\Icons\\inv_hammer_25", DESC=AttuneLang["AQ_Desc"]},
 	-- {ID="105",NAME=AttuneLang["Dawn Waker"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Alliance",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01", DESC=AttuneLang["DW_Desc"]},
 	-- {ID="106",NAME=AttuneLang["Dawn Waker"],EXPAC=AttuneLang["World of Warcraft"], GROUP=AttuneLang['MISC'], FACTION="Horde",ICON="Interface\\Icons\\inv_sword_1h_skybornec60_b_01", DESC=AttuneLang["DW_Desc"]},
 
@@ -3433,7 +3433,7 @@ Attune_Data.steps = 	{
 
 
 -- --vForever: Upper Blackrock Spire (Alliance 365)
--- 	-- Shared columns: Eggs | Blackhand's Command | Eye of the Emberseer | Drakkisath | Doomrigger's Clasp
+-- 	-- Shared columns: Eggs | Blackhand's Command (commented) | Eye of the Emberseer (commented) | Drakkisath | Doomrigger's Clasp
 -- 	-- SIDE: 5160 The Matron Protectorate, 5047 Finkle Einhorn (Inside)
 -- 	-- FOLLOW: Wrath of the Blue Flight (5161, 5162), Catalogue of the Wayward (5164)
 -- 	-- Drakefire Amulet stays on the Onyxia attune. Mayara Brightwing (4766→4764) moved here from Lower Spire 345.
@@ -3447,24 +3447,26 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="365",ID="640",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Burning Steppes"],ID_WOWHEAD="4735",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="630",STAGE="80",MARKER="dungeon"}, -- quest: Egg Collection
 	{ID_ATTUNE="365",ID="650",TYPE="Item",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="12241",ICON="Interface\\Icons\\inv_misc_gem_sapphire_02",FOLLOWS="640",STAGE="90", COUNT=8,MARKER="dungeon"}, -- item: Collected Dragon Egg
 	{ID_ATTUNE="365",ID="660",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Burning Steppes"],ID_WOWHEAD="4735",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="650",STAGE="100",MARKER="dungeon"}, -- quest: Egg Collection
-	{ID_ATTUNE="365",ID="520",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="18987",ICON="Interface\\Icons\\inv_letter_17",FOLLOWS="10",STAGE="20"}, -- item: Blackhand's Command
-	{ID_ATTUNE="365",ID="530",TYPE="Pick Up",STEP=" Command",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="520",STAGE="30",MARKER="dungeon"}, -- quest: Blackhand's Command
-	{ID_ATTUNE="365",ID="540",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="10363",ICON="Interface\\Icons\\achievement_boss_generaldrakkisath",FOLLOWS="530",STAGE="40",MARKER="dungeon"}, -- npc: General Drakkisath
-	{ID_ATTUNE="365",ID="550",TYPE="Click",STEP=AttuneLang["Drakkisath's Brand"],LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="1",ICON="Interface\\Icons\\inv_misc_orb_05",FOLLOWS="540",STAGE="50",MARKER="dungeon"},
-	{ID_ATTUNE="365",ID="560",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="550",STAGE="60",MARKER="dungeon"}, -- quest: Blackhand's Command
-	{ID_ATTUNE="365",ID="570",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="560",STAGE="70"},
-	{ID_ATTUNE="365",ID="580",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="570",STAGE="80"},
-	{ID_ATTUNE="365",ID="590",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="580",STAGE="90"},
-	{ID_ATTUNE="365",ID="591",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="590",STAGE="100"},
-	{ID_ATTUNE="365",ID="210",TYPE="Quest",STEP="",LOCATION=AttuneLang["Silithus"],ID_WOWHEAD="6805",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Stormers and Rumblers
-	{ID_ATTUNE="365",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="210",STAGE="30",MARKER="dungeon"}, -- quest: Eye of the Emberseer
-	{ID_ATTUNE="365",ID="230",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="9816",ICON="Interface\\Icons\\spell_fire_lavaspawn",FOLLOWS="220",STAGE="40",MARKER="dungeon"}, -- npc: Pyroguard Emberseer
-	{ID_ATTUNE="365",ID="240",TYPE="Item",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="17322",ICON="Interface\\Icons\\inv_misc_gem_pearl_04",FOLLOWS="230",STAGE="50",MARKER="dungeon"}, -- item: Eye of the Emberseer
-	{ID_ATTUNE="365",ID="250",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="240",STAGE="60",MARKER="dungeon"}, -- quest: Eye of the Emberseer
-	{ID_ATTUNE="365",ID="260",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="250",STAGE="70"},
-	{ID_ATTUNE="365",ID="270",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="260",STAGE="80"},
-	{ID_ATTUNE="365",ID="280",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="270",STAGE="90"},
-	{ID_ATTUNE="365",ID="290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="280",STAGE="100"},
+	-- Blackhand's Command is not in the game yet. The column is commented out below.
+	-- {ID_ATTUNE="365",ID="520",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="18987",ICON="Interface\\Icons\\inv_letter_17",FOLLOWS="10",STAGE="20"}, -- item: Blackhand's Command
+	-- {ID_ATTUNE="365",ID="530",TYPE="Pick Up",STEP=" Command",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="520",STAGE="30",MARKER="dungeon"}, -- quest: Blackhand's Command
+	-- {ID_ATTUNE="365",ID="540",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="10363",ICON="Interface\\Icons\\achievement_boss_generaldrakkisath",FOLLOWS="530",STAGE="40",MARKER="dungeon"}, -- npc: General Drakkisath
+	-- {ID_ATTUNE="365",ID="550",TYPE="Click",STEP=AttuneLang["Drakkisath's Brand"],LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="1",ICON="Interface\\Icons\\inv_misc_orb_05",FOLLOWS="540",STAGE="50",MARKER="dungeon"},
+	-- {ID_ATTUNE="365",ID="560",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="550",STAGE="60",MARKER="dungeon"}, -- quest: Blackhand's Command
+	-- {ID_ATTUNE="365",ID="570",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="560",STAGE="70"},
+	-- {ID_ATTUNE="365",ID="580",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="570",STAGE="80"},
+	-- {ID_ATTUNE="365",ID="590",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="580",STAGE="90"},
+	-- {ID_ATTUNE="365",ID="591",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="590",STAGE="100"},
+	-- Stormers and Rumblers / Eye of the Emberseer is not in the game yet. The column is commented out below.
+	-- {ID_ATTUNE="365",ID="210",TYPE="Quest",STEP="",LOCATION=AttuneLang["Silithus"],ID_WOWHEAD="6805",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Stormers and Rumblers
+	-- {ID_ATTUNE="365",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="210",STAGE="30",MARKER="dungeon"}, -- quest: Eye of the Emberseer
+	-- {ID_ATTUNE="365",ID="230",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="9816",ICON="Interface\\Icons\\spell_fire_lavaspawn",FOLLOWS="220",STAGE="40",MARKER="dungeon"}, -- npc: Pyroguard Emberseer
+	-- {ID_ATTUNE="365",ID="240",TYPE="Item",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="17322",ICON="Interface\\Icons\\inv_misc_gem_pearl_04",FOLLOWS="230",STAGE="50",MARKER="dungeon"}, -- item: Eye of the Emberseer
+	-- {ID_ATTUNE="365",ID="250",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="240",STAGE="60",MARKER="dungeon"}, -- quest: Eye of the Emberseer
+	-- {ID_ATTUNE="365",ID="260",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="250",STAGE="70"},
+	-- {ID_ATTUNE="365",ID="270",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="260",STAGE="80"},
+	-- {ID_ATTUNE="365",ID="280",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="270",STAGE="90"},
+	-- {ID_ATTUNE="365",ID="290",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="280",STAGE="100"},
 	{ID_ATTUNE="365",ID="110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Lower Blackrock Spire"],ID_WOWHEAD="5089",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: General Drakkisath's Command
 	{ID_ATTUNE="365",ID="120",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Burning Steppes"],ID_WOWHEAD="5102",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="110",STAGE="30",MARKER="dungeon"}, -- quest: General Drakkisath's Demise
 	{ID_ATTUNE="365",ID="130",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="10363",ICON="Interface\\Icons\\achievement_boss_generaldrakkisath",FOLLOWS="120",STAGE="40",MARKER="dungeon"}, -- npc: General Drakkisath
@@ -3486,7 +3488,7 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="365",ID="91",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="90",STAGE="100"},
 	{ID_ATTUNE="365",ID="1300",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5160",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",SIDE=true,MARKER="dungeon"}, -- quest: The Matron Protectorate (Inside)
 	{ID_ATTUNE="365",ID="1200",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5047",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="120",SIDE=true,MARKER="dungeon"}, -- quest: Finkle Einhorn, At Your Service! (Inside)
-	{ID_ATTUNE="365",ID="700",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_head_dragon_black",FOLLOWS="660&591&290&172&91&1300&1200",STAGE="110"},
+	{ID_ATTUNE="365",ID="700",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_head_dragon_black",FOLLOWS="660&172&91&1300&1200",STAGE="110"},
 	-- {ID_ATTUNE="365",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5126",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="120",FOLLOW=true}, -- quest: Lorax's Tale (blacksmith)
 	-- {ID_ATTUNE="365",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5127",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="130",FOLLOW=true,MARKER="dungeon"}, -- quest: The Demon Forge (blacksmith)
 	{ID_ATTUNE="365",ID="1520",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1300",STAGE="140",FOLLOW=true}, -- quest: Wrath of the Blue Flight
@@ -3505,22 +3507,24 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="366",ID="640",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Burning Steppes"],ID_WOWHEAD="4735",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="620",STAGE="70",MARKER="dungeon"}, -- quest: Egg Collection
 	{ID_ATTUNE="366",ID="650",TYPE="Item",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="12241",ICON="Interface\\Icons\\inv_misc_gem_sapphire_02",FOLLOWS="640",STAGE="80", COUNT=8,MARKER="dungeon"}, -- item: Collected Dragon Egg
 	{ID_ATTUNE="366",ID="655",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Burning Steppes"],ID_WOWHEAD="4735",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="650",STAGE="90",MARKER="dungeon"}, -- quest: Egg Collection
-	{ID_ATTUNE="366",ID="520",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="18987",ICON="Interface\\Icons\\inv_letter_17",FOLLOWS="10",STAGE="20"}, -- item: Blackhand's Command
-	{ID_ATTUNE="366",ID="530",TYPE="Pick Up",STEP=" Command",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="520",STAGE="30",MARKER="dungeon"}, -- quest: Blackhand's Command
-	{ID_ATTUNE="366",ID="540",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="10363",ICON="Interface\\Icons\\achievement_boss_generaldrakkisath",FOLLOWS="530",STAGE="40",MARKER="dungeon"}, -- npc: General Drakkisath
-	{ID_ATTUNE="366",ID="550",TYPE="Click",STEP=AttuneLang["Drakkisath's Brand"],LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="1",ICON="Interface\\Icons\\inv_misc_orb_05",FOLLOWS="540",STAGE="50",MARKER="dungeon"},
-	{ID_ATTUNE="366",ID="560",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="550",STAGE="60",MARKER="dungeon"}, -- quest: Blackhand's Command
-	{ID_ATTUNE="366",ID="570",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="560",STAGE="70"},
-	{ID_ATTUNE="366",ID="580",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="570",STAGE="80"},
-	{ID_ATTUNE="366",ID="590",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="580",STAGE="90"},
-	{ID_ATTUNE="366",ID="210",TYPE="Quest",STEP="",LOCATION=AttuneLang["Silithus"],ID_WOWHEAD="6805",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Stormers and Rumblers
-	{ID_ATTUNE="366",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="210",STAGE="30",MARKER="dungeon"}, -- quest: Eye of the Emberseer
-	{ID_ATTUNE="366",ID="230",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="9816",ICON="Interface\\Icons\\spell_fire_lavaspawn",FOLLOWS="220",STAGE="40",MARKER="dungeon"}, -- npc: Pyroguard Emberseer
-	{ID_ATTUNE="366",ID="240",TYPE="Item",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="17322",ICON="Interface\\Icons\\inv_misc_gem_pearl_04",FOLLOWS="230",STAGE="50",MARKER="dungeon"}, -- item: Eye of the Emberseer
-	{ID_ATTUNE="366",ID="250",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="240",STAGE="60",MARKER="dungeon"}, -- quest: Eye of the Emberseer
-	{ID_ATTUNE="366",ID="260",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="250",STAGE="70"},
-	{ID_ATTUNE="366",ID="270",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="260",STAGE="80"},
-	{ID_ATTUNE="366",ID="280",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="270",STAGE="90"},
+	-- Blackhand's Command is not in the game yet. The column is commented out below.
+	-- {ID_ATTUNE="366",ID="520",TYPE="Item",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="18987",ICON="Interface\\Icons\\inv_letter_17",FOLLOWS="10",STAGE="20"}, -- item: Blackhand's Command
+	-- {ID_ATTUNE="366",ID="530",TYPE="Pick Up",STEP=" Command",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="520",STAGE="30",MARKER="dungeon"}, -- quest: Blackhand's Command
+	-- {ID_ATTUNE="366",ID="540",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="10363",ICON="Interface\\Icons\\achievement_boss_generaldrakkisath",FOLLOWS="530",STAGE="40",MARKER="dungeon"}, -- npc: General Drakkisath
+	-- {ID_ATTUNE="366",ID="550",TYPE="Click",STEP=AttuneLang["Drakkisath's Brand"],LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="1",ICON="Interface\\Icons\\inv_misc_orb_05",FOLLOWS="540",STAGE="50",MARKER="dungeon"},
+	-- {ID_ATTUNE="366",ID="560",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Blackrock Mountain"],ID_WOWHEAD="7761",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="550",STAGE="60",MARKER="dungeon"}, -- quest: Blackhand's Command
+	-- {ID_ATTUNE="366",ID="570",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="560",STAGE="70"},
+	-- {ID_ATTUNE="366",ID="580",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="570",STAGE="80"},
+	-- {ID_ATTUNE="366",ID="590",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="580",STAGE="90"},
+	-- Stormers and Rumblers / Eye of the Emberseer is not in the game yet. The column is commented out below.
+	-- {ID_ATTUNE="366",ID="210",TYPE="Quest",STEP="",LOCATION=AttuneLang["Silithus"],ID_WOWHEAD="6805",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20"}, -- quest: Stormers and Rumblers
+	-- {ID_ATTUNE="366",ID="220",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="210",STAGE="30",MARKER="dungeon"}, -- quest: Eye of the Emberseer
+	-- {ID_ATTUNE="366",ID="230",TYPE="Kill",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="9816",ICON="Interface\\Icons\\spell_fire_lavaspawn",FOLLOWS="220",STAGE="40",MARKER="dungeon"}, -- npc: Pyroguard Emberseer
+	-- {ID_ATTUNE="366",ID="240",TYPE="Item",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="17322",ICON="Interface\\Icons\\inv_misc_gem_pearl_04",FOLLOWS="230",STAGE="50",MARKER="dungeon"}, -- item: Eye of the Emberseer
+	-- {ID_ATTUNE="366",ID="250",TYPE="Turn In",STEP="",LOCATION=AttuneLang["Azshara"],ID_WOWHEAD="6821",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="240",STAGE="60",MARKER="dungeon"}, -- quest: Eye of the Emberseer
+	-- {ID_ATTUNE="366",ID="260",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="250",STAGE="70"},
+	-- {ID_ATTUNE="366",ID="270",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="260",STAGE="80"},
+	-- {ID_ATTUNE="366",ID="280",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="270",STAGE="90"},
 	{ID_ATTUNE="366",ID="100",TYPE="Quest",STEP="",LOCATION=AttuneLang["Badlands"],ID_WOWHEAD="4903",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="10",STAGE="20",MARKER="dungeon"}, -- quest: Warlord's Command
 	{ID_ATTUNE="366",ID="110",TYPE="Quest",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="4941",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="100",STAGE="30"}, -- quest: Eitrigg's Wisdom
 	{ID_ATTUNE="366",ID="120",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Orgrimmar"],ID_WOWHEAD="4974",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="110",STAGE="40",MARKER="dungeon"}, -- quest: For The Horde!
@@ -3531,7 +3535,7 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="366",ID="170",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="160",STAGE="90"},
 	{ID_ATTUNE="366",ID="1300",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5160",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="100",SIDE=true,MARKER="dungeon"}, -- quest: The Matron Protectorate (Inside)
 	{ID_ATTUNE="366",ID="1200",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5047",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",SIDE=true,MARKER="dungeon"}, -- quest: Finkle Einhorn, At Your Service! (Inside)
-	{ID_ATTUNE="366",ID="700",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_head_dragon_black",FOLLOWS="655&590&280&170&1300&1200",STAGE="100"},
+	{ID_ATTUNE="366",ID="700",TYPE="End",STEP="Attuned",LOCATION="",ID_WOWHEAD="0",ICON="Interface\\Icons\\inv_misc_head_dragon_black",FOLLOWS="655&170&1300&1200",STAGE="100"},
 	-- {ID_ATTUNE="366",ID="1510",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5126",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="0",STAGE="110",FOLLOW=true}, -- quest: Lorax's Tale (blacksmith)
 	-- {ID_ATTUNE="366",ID="1500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Upper Blackrock Spire"],ID_WOWHEAD="5127",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1510",STAGE="120",FOLLOW=true,MARKER="dungeon"}, -- quest: The Demon Forge (blacksmith)
 	{ID_ATTUNE="366",ID="1520",TYPE="Quest",STEP="",LOCATION=AttuneLang["Winterspring"],ID_WOWHEAD="5161",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="1300",STAGE="130",FOLLOW=true}, -- quest: Wrath of the Blue Flight
