@@ -2388,48 +2388,48 @@ Attune_Data.steps = 	{
 	{ID_ATTUNE="370",ID="690",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="10",STAGE="12"},
 	{ID_ATTUNE="370",ID="490",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="10",STAGE="12"},
 	{ID_ATTUNE="370",ID="295",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="10",STAGE="12"},
-	{ID_ATTUNE="370",ID="190",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="10",STAGE="12"},
+	{ID_ATTUNE="370",ID="190",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="12"},
 	{ID_ATTUNE="370",ID="85",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="10",STAGE="12"},
 	-- STAGE 13
 	{ID_ATTUNE="370",ID="885",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="1449",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="895",STAGE="13"}, -- quest: To The Hinterlands
 	{ID_ATTUNE="370",ID="680",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="690",STAGE="13"},
 	{ID_ATTUNE="370",ID="480",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="490",STAGE="13"},
 	{ID_ATTUNE="370",ID="285",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="295",STAGE="13"},
-	{ID_ATTUNE="370",ID="180",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="190",STAGE="13"},
+	{ID_ATTUNE="370",ID="180",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="13"},
 	{ID_ATTUNE="370",ID="84",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="85",STAGE="13"},
 	-- STAGE 14
 	{ID_ATTUNE="370",ID="875",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="1450",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="885",STAGE="14"}, -- quest: Gryphon Master Talonaxe
 	{ID_ATTUNE="370",ID="670",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="680",STAGE="14"},
 	{ID_ATTUNE="370",ID="470",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="480",STAGE="14"},
 	{ID_ATTUNE="370",ID="275",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="285",STAGE="14"},
-	{ID_ATTUNE="370",ID="94",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="180",STAGE="14"},
+	{ID_ATTUNE="370",ID="94",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="14"},
 	{ID_ATTUNE="370",ID="83",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="84",STAGE="14"},
 	-- STAGE 15
 	{ID_ATTUNE="370",ID="865",TYPE="Quest",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="1451",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="875",STAGE="15"}, -- quest: Rhapsody Shindigger
 	{ID_ATTUNE="370",ID="660",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="670",STAGE="15"},
 	{ID_ATTUNE="370",ID="460",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="470",STAGE="15"},
 	{ID_ATTUNE="370",ID="265",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="275",STAGE="15"},
-	{ID_ATTUNE="370",ID="93",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="94",STAGE="15"},
+	{ID_ATTUNE="370",ID="93",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="15"},
 	{ID_ATTUNE="370",ID="82",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="83",STAGE="15"},
 	-- STAGE 16
 	{ID_ATTUNE="370",ID="855",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="1452",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="865",STAGE="16"}, -- quest: Rhapsody's Kalimdor Kocktail
 	{ID_ATTUNE="370",ID="650",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="660",STAGE="16"},
 	{ID_ATTUNE="370",ID="450",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="460",STAGE="16"},
 	{ID_ATTUNE="370",ID="255",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="265",STAGE="16"},
-	{ID_ATTUNE="370",ID="92",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="93",STAGE="16"},
+	{ID_ATTUNE="370",ID="92",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="16"},
 	{ID_ATTUNE="370",ID="81",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="82",STAGE="16"},
 	-- STAGE 17
 	{ID_ATTUNE="370",ID="845",TYPE="Quest",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="1469",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="855",STAGE="17"}, -- quest: Rhapsody's Tale
 	{ID_ATTUNE="370",ID="640",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="650",STAGE="17"},
 	{ID_ATTUNE="370",ID="440",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="450",STAGE="17"},
 	{ID_ATTUNE="370",ID="245",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="255",STAGE="17"},
-	{ID_ATTUNE="370",ID="91",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="92",STAGE="17"},
+	{ID_ATTUNE="370",ID="91",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="17"},
 	{ID_ATTUNE="370",ID="79",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="81",STAGE="17"},
 	{ID_ATTUNE="370",ID="900",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["Stormwind City"],ID_WOWHEAD="1475",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="845",STAGE="20",MARKER="dungeon"}, -- quest: Into The Temple of Atal'Hakkar
 	{ID_ATTUNE="370",ID="700",TYPE="Pick Up",STEP="",LOCATION=AttuneLang["The Hinterlands"],ID_WOWHEAD="1446",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="640",STAGE="20",MARKER="dungeon"}, -- quest: Jammal'an the Prophet
 	{ID_ATTUNE="370",ID="500",TYPE="Quest",STEP="",LOCATION=AttuneLang["Feralas"],ID_WOWHEAD="3520",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="440",STAGE="20"}, -- quest: Screecher Spirits
 	{ID_ATTUNE="370",ID="300",TYPE="Quest",STEP="",LOCATION=AttuneLang["Tanaris"],ID_WOWHEAD="3445",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="245",STAGE="20"}, -- quest: The Sunken Temple
-	{ID_ATTUNE="370",ID="100",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="91",STAGE="20"},
+	{ID_ATTUNE="370",ID="100",TYPE="Spacer",STEP="Spacer",LOCATION="",ID_WOWHEAD="",ICON="",FOLLOWS="0",STAGE="20"},
 	{ID_ATTUNE="370",ID="90",TYPE="Quest",STEP="",LOCATION=AttuneLang["Un'Goro Crater"],ID_WOWHEAD="4141",ICON="Interface\\Icons\\inv_scroll_03",FOLLOWS="79",STAGE="20"}, -- quest: Muigin and Larion
 	-- STAGE 30
 	{ID_ATTUNE="370",ID="910",TYPE="Item",STEP="",LOCATION=AttuneLang["The Temple of Atal'Hakkar"],ID_WOWHEAD="6288",ICON="Interface\\Icons\\inv_misc_stonetablet_04",FOLLOWS="900",STAGE="30",COUNT=10,MARKER="dungeon"}, -- item: Atal'ai Tablet

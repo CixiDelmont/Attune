@@ -7,9 +7,11 @@
 --	but WITHOUT ANY WARRANTY. Use at your own risk.
 --
 -------------------------------------------------------------------------
-
--- 16001-54
+--
+-- 16001-55
 --   - Removed some chains linked to MC, BWL and Naxxramas which are not in the game yet
+--   - Holding Virulent Blood of Agamaggan no longer reprints the Razorfen Downs item step on every bag update.
+--   - Sunken Temple reopens when a required quest is still in the log. There was a conflict between the dungeon chains and the class chains
 --
 -- 16001-53
 --   - Fixed an issue where PVP kills and Fishing counts were not refreshing in time.
@@ -1540,7 +1542,8 @@ function Attune:OnEnable()
 	for i, d in pairs(t.done) do
 		if not spacerDone[i] then
 			local step = Attune_Data.stepsByKey and Attune_Data.stepsByKey[i]
-			if not (step and (step.FOLLOW or Attune_RaceBlocksStep(step, attunelocal_race))) then
+			-- Leftover keys from a removed step are not current progress.
+			if step and not (step.FOLLOW or Attune_RaceBlocksStep(step, attunelocal_race)) then
 				local Ids = Attune_split(i, "-")
 				if attuneDone[Ids[1]] == nil then attuneDone[Ids[1]] = 0 end
 				attuneDone[Ids[1]] = attuneDone[Ids[1]] +1
@@ -1551,11 +1554,16 @@ function Attune:OnEnable()
 	for i, a in pairs(Attune_Data.attunes) do
 		if attuneDone[a.ID] == nil then attuneDone[a.ID] = 0 end
 		if (attuneSteps[a.ID] or 0) > 0 then
-			t.attuned[a.ID] = math.floor(100*(attuneDone[a.ID]/attuneSteps[a.ID]))
+			t.attuned[a.ID] = math.min(100, math.floor(100*(attuneDone[a.ID]/attuneSteps[a.ID])))
 		else
 			t.attuned[a.ID] = 0
 		end
 
+	end
+	-- A saved End is not enough if a required step opened again, such as a quest still in the log.
+	if not attunelocal_inBattleground then
+		Attune_AutoUncompleteSpacers(attunelocal_charKey)
+		Attune_ReopenUnsatisfiedEnds()
 	end
 	-- End step done means fully attuned (Kill/Interact may lag behind in the done map)
 	Attune_ApplyCompletedEndSteps(t)
@@ -3726,6 +3734,91 @@ function Attune_AutoCompleteSpacers(who)
 	end
 end
 
+-- Spacers are only marked done. If a step under them opens again, clear the spacer
+-- so End can see that the column is no longer finished.
+function Attune_AutoUncompleteSpacers(who)
+	local t = Attune_DB.toons[who]
+	if t == nil or t.done == nil then return end
+
+	local changed = true
+	local spacers = (Attune_Data.stepsByType and Attune_Data.stepsByType["Spacer"]) or Attune_Data.steps
+	while changed do
+		changed = false
+		for _, s in pairs(spacers) do
+			if showPatchStep(s) and s.TYPE == "Spacer" and s.FOLLOWS ~= nil and s.FOLLOWS ~= "0" and Attune_MayRecordAttuneProgress(t, s.ID_ATTUNE) then
+				local key = s.ID_ATTUNE .. "-" .. s.ID
+				if t.done[key] then
+					local allDone = true
+					local followOR = false
+					local fIDs = Attune_split(s.FOLLOWS, "&")
+					if string.find(s.FOLLOWS, "|") then fIDs = Attune_split(s.FOLLOWS, "|"); followOR = true end
+					if followOR then
+						allDone = false
+						for _, flw in pairs(fIDs) do
+							if Attune_FollowSatisfied(s.ID_ATTUNE, flw, t.done) then allDone = true; break end
+						end
+					else
+						for _, flw in pairs(fIDs) do
+							if not Attune_FollowSatisfied(s.ID_ATTUNE, flw, t.done) then allDone = false; break end
+						end
+					end
+					if not allDone then
+						t.done[key] = nil
+						changed = true
+					end
+				end
+			end
+		end
+	end
+end
+
+function Attune_AttuneEndStep(attuneId)
+	local chain = Attune_Data.stepsByAttune and Attune_Data.stepsByAttune[attuneId]
+	if chain == nil then return nil end
+	for _, s in pairs(chain) do
+		if s.TYPE == "End" then return s end
+	end
+	return nil
+end
+
+-- Same rule CheckComplete uses to close End.
+function Attune_EndFollowsSatisfied(s, done)
+	if s == nil or done == nil then return false end
+	if s.FOLLOWS == nil or s.FOLLOWS == "0" then return false end
+	if string.find(s.FOLLOWS, "|", 1, true) then
+		for _, flw in pairs(Attune_split(s.FOLLOWS, "|")) do
+			if done[s.ID_ATTUNE .. "-" .. flw] then return true end
+		end
+		return false
+	end
+	for _, flw in pairs(Attune_split(s.FOLLOWS, "&")) do
+		if not Attune_FollowSatisfied(s.ID_ATTUNE, flw, done) then return false end
+	end
+	return true
+end
+
+-- A saved End used to keep the attunement at 100% even after a required quest
+-- returned to the log. Clear End and recount so the chain can open again.
+function Attune_ReopenUnsatisfiedEnds()
+	local att = Attune_DB and attunelocal_charKey and Attune_DB.toons[attunelocal_charKey]
+	if att == nil or att.done == nil then return end
+	if att.attuned == nil then att.attuned = {} end
+	local faction = UnitFactionGroup("player")
+	local ends = (Attune_Data.stepsByType and Attune_Data.stepsByType["End"]) or Attune_Data.steps
+	for _, s in pairs(ends) do
+		if showPatchStep(s) and s.TYPE == "End" and Attune_MayRecordAttuneProgress(att, s.ID_ATTUNE) then
+			local a = Attune_Data.attuneById and Attune_Data.attuneById[s.ID_ATTUNE]
+			if a and (a.FACTION == faction or a.FACTION == "Both") and (a.DEPRECATED == nil or Attune_DB.showDeprecatedAttunes) then
+				local key = s.ID_ATTUNE .. "-" .. s.ID
+				if att.done[key] and not Attune_EndFollowsSatisfied(s, att.done) then
+					att.done[key] = nil
+					Attune_RecountAttune(s.ID_ATTUNE)
+				end
+			end
+		end
+	end
+end
+
 -------------------------------------------------------------------------
 -- Razorfen Downs gained Strange Pylons through Agamaggan's Blood after some
 -- characters were already attuned. A saved End step would keep the attunement
@@ -3797,28 +3890,33 @@ function Attune_ReopenRazorfenBloodChain()
 	for _, flag in pairs(known) do
 		if not flag then chainDone = false end
 	end
+	-- A finished chain stays open until each quest is turned in. Clearing the
+	-- same steps on an open chain wipes live progress: the blood is still in
+	-- the bags, the next bag scan marks the item done again, and chat repeats.
+	if chainDone then return end
 	for attuneId, endId in pairs(Attune_RazorfenBloodEnd) do
-		local changed = false
-		for qid, steps in pairs(Attune_RazorfenBloodSteps) do
-			if not known[qid] then
-				for _, stepId in ipairs(steps) do
-					local key = attuneId .. "-" .. stepId
-					if t.done[key] then
-						t.done[key] = nil
-						changed = true
+		local endKey = attuneId .. "-" .. endId
+		local wasFinished = t.done[endKey] or (t.attuned and t.attuned[attuneId] or 0) >= 100
+		if wasFinished then
+			local changed = false
+			for qid, steps in pairs(Attune_RazorfenBloodSteps) do
+				if not known[qid] then
+					for _, stepId in ipairs(steps) do
+						local key = attuneId .. "-" .. stepId
+						if t.done[key] then
+							t.done[key] = nil
+							changed = true
+						end
 					end
 				end
 			end
-		end
-		if not chainDone then
-			local endKey = attuneId .. "-" .. endId
 			if t.done[endKey] then
 				t.done[endKey] = nil
 				changed = true
 			end
 			if (t.attuned and t.attuned[attuneId] or 0) >= 100 then changed = true end
+			if changed then Attune_RecountAttune(attuneId) end
 		end
-		if changed then Attune_RecountAttune(attuneId) end
 	end
 end
 
@@ -4006,20 +4104,30 @@ function Attune_FillCompletedAttune(att)
 		local a = Attune_Data.attuneById and Attune_Data.attuneById[attuneId]
 		local chain = Attune_Data.stepsByAttune[attuneId]
 		if a and chain and (pct or 0) >= 100 and (a.FACTION == faction or a.FACTION == "Both") and Attune_MayRecordAttuneProgress(att, attuneId) then
-			local pylonSteps = Attune_MaraudonPylonStepQuest[attuneId]
-			for _, s in pairs(chain) do
-				if not s.FOLLOW and Attune_StepShownForRace(s, race) then
-					-- These chains reopen a finished attunement until each quest is turned in.
-					local leaveOpen = false
-					local bloodQuest = Attune_RazorfenBloodEnd[attuneId] and Attune_RazorfenBloodStepQuest[s.ID]
-					if bloodQuest and Attune_QuestFlagKnown(bloodQuest) ~= true then leaveOpen = true end
-					local pylonQuest = pylonSteps and pylonSteps[s.ID]
-					if pylonQuest and Attune_QuestFlagKnown(pylonQuest) ~= true then leaveOpen = true end
-					if not leaveOpen then
-						local key = s.ID_ATTUNE .. "-" .. s.ID
-						if att.done[key] ~= 1 then
-							att.done[key] = 1
-							changed = true
+			local endStep = Attune_AttuneEndStep(attuneId)
+			-- Do not paint the chain closed while End's requirements are open again.
+			if endStep == nil or Attune_EndFollowsSatisfied(endStep, att.done) then
+				local pylonSteps = Attune_MaraudonPylonStepQuest[attuneId]
+				for _, s in pairs(chain) do
+					if not s.FOLLOW and Attune_StepShownForRace(s, race) then
+						-- These chains reopen a finished attunement until each quest is turned in.
+						local leaveOpen = false
+						local bloodQuest = Attune_RazorfenBloodEnd[attuneId] and Attune_RazorfenBloodStepQuest[s.ID]
+						if bloodQuest and Attune_QuestFlagKnown(bloodQuest) ~= true then leaveOpen = true end
+						local pylonQuest = pylonSteps and pylonSteps[s.ID]
+						if pylonQuest and Attune_QuestFlagKnown(pylonQuest) ~= true then leaveOpen = true end
+						if not leaveOpen and (s.TYPE == "Quest" or s.TYPE == "Turn In") then
+							local qIDs = Attune_split(s.ID_WOWHEAD, "|")
+							for i = 1, #qIDs do
+								if Attune_QuestInLog(qIDs[i]) then leaveOpen = true; break end
+							end
+						end
+						if not leaveOpen then
+							local key = s.ID_ATTUNE .. "-" .. s.ID
+							if att.done[key] ~= 1 then
+								att.done[key] = 1
+								changed = true
+							end
 						end
 					end
 				end
@@ -4078,6 +4186,10 @@ function Attune_CheckComplete(newComplete, quiet)
 	Attune_ReopenRazorfenBloodChain()
 	Attune_ReopenMaraudonPylonChain()
 	Attune_SwapBrd400Columns()
+	-- Turn-in steps already in the log were cleared above. Drop the spacers and
+	-- End that still sit on top of those open steps, then close columns that are done.
+	Attune_AutoUncompleteSpacers(attunelocal_charKey)
+	Attune_ReopenUnsatisfiedEnds()
 	Attune_AutoCompleteSpacers(attunelocal_charKey)
 
 	-- WoW
@@ -9858,7 +9970,8 @@ function Attune_ShowResultList(title)
 			for i, d in pairs(t.done) do
 				if not spacerDone[i] then
 					local step = Attune_Data.stepsByKey and Attune_Data.stepsByKey[i]
-					if not (step and (step.FOLLOW or Attune_RaceBlocksStep(step, t.race))) then
+					-- Leftover keys from a removed step are not current progress.
+					if step and not (step.FOLLOW or Attune_RaceBlocksStep(step, t.race)) then
 						local Ids = Attune_split(i, "-")
 						if attuneDone[Ids[1]] == nil then attuneDone[Ids[1]] = 0 end
 						attuneDone[Ids[1]] = attuneDone[Ids[1]] +1
@@ -9871,7 +9984,7 @@ function Attune_ShowResultList(title)
 				if (a.DEPRECATED == nil or Attune_DB.showDeprecatedAttunes) then 
 					if attuneDone[a.ID] == nil then attuneDone[a.ID] = 0 end
 					if (attuneSteps[a.ID] or 0) > 0 then
-						t.attuned[a.ID] = math.floor(100*(attuneDone[a.ID]/attuneSteps[a.ID]))
+						t.attuned[a.ID] = math.min(100, math.floor(100*(attuneDone[a.ID]/attuneSteps[a.ID])))
 					else
 						t.attuned[a.ID] = 0
 					end
